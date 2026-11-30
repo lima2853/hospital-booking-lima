@@ -5,6 +5,7 @@ import {
   getUserProfileById,
   loginUser,
   registerPatient,
+  registerStaffAccount,
   requestPasswordReset,
   resetUserPassword,
 } from '../services/auth.service.ts';
@@ -12,7 +13,7 @@ import { sendSuccess } from '../utils/ApiResponse.ts';
 
 function buildAuthCookieOptions(req: Request): CookieOptions & { partitioned?: boolean } {
   const forwardedProto = req.get('X-Forwarded-Proto');
-  const isHttps = req.secure || forwardedProto === 'https' || env.isProd;
+  const isHttps = req.secure || forwardedProto === 'https';
 
   return {
     httpOnly: true,
@@ -37,6 +38,36 @@ export async function register(req: Request, res: Response, next: NextFunction):
   } catch (error) {
     next(error);
   }
+}
+
+export async function registerStaff(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const { user, token } = await registerStaffAccount(req.body);
+    res.cookie(AUTH_COOKIE_NAME, token, buildAuthCookieOptions(req));
+
+    sendSuccess(res, {
+      statusCode: 201,
+      message: `${user.role === 'doctor' ? 'Doctor' : 'Manager'} account created successfully`,
+      data: { user },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export function getAuthConfig(_req: Request, res: Response): void {
+  sendSuccess(res, {
+    statusCode: 200,
+    message: 'Authentication configuration retrieved',
+    data: {
+      staffCodeRequired: Boolean(env.staffRegistrationCode),
+      staffSelfRegistrationEnabled: true,
+    },
+  });
 }
 
 export async function login(req: Request, res: Response, next: NextFunction): Promise<void> {

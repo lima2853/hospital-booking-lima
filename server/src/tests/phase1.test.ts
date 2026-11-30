@@ -4,6 +4,7 @@ import { connectDatabase, disconnectDatabase } from '../config/db.ts';
 import { attachApiErrorHandler, createApiApp } from '../app.ts';
 import { User } from '../models/User.model.ts';
 import { PatientProfile } from '../models/PatientProfile.model.ts';
+import { DoctorProfile } from '../models/DoctorProfile.model.ts';
 import { generateBookingReference } from '../utils/bookingRef.ts';
 
 const app = createApiApp();
@@ -15,6 +16,7 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
   });
 
   beforeEach(async () => {
+    await DoctorProfile.deleteMany({});
     await PatientProfile.deleteMany({});
     await User.deleteMany({});
   });
@@ -53,6 +55,32 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
     expect(dbUser!.passwordHash.startsWith('$2')).toBe(true);
   });
 
+  it('POST /api/v1/auth/register-staff creates doctor (with DoctorProfile) and manager accounts', async () => {
+    const docRes = await request(app).post('/api/v1/auth/register-staff').send({
+      name: 'Dr. Sarah Jenkins',
+      email: 'dr.jenkins@oakhaven.med',
+      password: 'Password123',
+      role: 'doctor',
+      specialty: 'Cardiology',
+      qualifications: 'MD, FACC',
+      yearsOfExperience: 14,
+    });
+
+    expect(docRes.status).toBe(201);
+    expect(docRes.body.data.user.role).toBe('doctor');
+    expect(docRes.body.data.user.profile?.specialty).toBe('Cardiology');
+
+    const mgrRes = await request(app).post('/api/v1/auth/register-staff').send({
+      name: 'Marcus Vance',
+      email: 'manager@oakhaven.med',
+      password: 'Password123',
+      role: 'manager',
+    });
+
+    expect(mgrRes.status).toBe(201);
+    expect(mgrRes.body.data.user.role).toBe('manager');
+  });
+
   it('rejects duplicate email registration with 409', async () => {
     await request(app).post('/api/v1/auth/register').send({
       name: 'Clara Henderson',
@@ -70,7 +98,7 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
     expect(dupRes.body.success).toBe(false);
   });
 
-  it('supports login, session persistence via /me, and logout', async () => {
+  it('supports login with role portal verification, session persistence via /me, and logout', async () => {
     const agent = request.agent(app);
 
     await agent.post('/api/v1/auth/register').send({
@@ -86,9 +114,17 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
     expect(meRes.status).toBe(200);
     expect(meRes.body.data.user.email).toBe('daniel@example.com');
 
+    const wrongRoleLogin = await request(app).post('/api/v1/auth/login').send({
+      email: 'daniel@example.com',
+      password: 'Password123',
+      expectedRole: 'manager',
+    });
+    expect(wrongRoleLogin.status).toBe(403);
+
     const badLogin = await request(app).post('/api/v1/auth/login').send({
       email: 'daniel@example.com',
       password: 'WrongPassword1',
+      expectedRole: 'patient',
     });
     expect(badLogin.status).toBe(401);
 

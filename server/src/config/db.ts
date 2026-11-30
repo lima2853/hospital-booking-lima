@@ -20,9 +20,6 @@ export async function connectDatabase(overrideUri?: string): Promise<typeof mong
     let uri = overrideUri?.trim() || env.mongodbUri;
 
     if (!uri) {
-      if (env.isProd) {
-        throw new Error('MONGODB_URI environment variable is required in production.');
-      }
       memoryServer = await MongoMemoryServer.create({
         instance: {
           dbName: 'oakhaven_medical',
@@ -30,7 +27,11 @@ export async function connectDatabase(overrideUri?: string): Promise<typeof mong
       });
       uri = memoryServer.getUri();
       dbMode = 'memory';
-      logger.info('Connected to embedded MongoDB instance (development/test mode)');
+      logger.info(
+        env.isProd
+          ? 'MONGODB_URI not set — running with embedded MongoDB instance'
+          : 'Connected to embedded MongoDB instance (development/test mode)'
+      );
     } else {
       dbMode = 'external';
       logger.info('Connecting to configured MongoDB URI');

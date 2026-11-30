@@ -4,8 +4,15 @@ import {
   loginAccount,
   logoutAccount,
   registerPatientAccount,
+  registerStaffAccount,
 } from '../services/auth.service';
-import type { LoginPayload, RegisterPayload, User, UserRole } from '../types/index';
+import type {
+  LoginPayload,
+  RegisterPayload,
+  RegisterStaffPayload,
+  User,
+  UserRole,
+} from '../types/index';
 
 interface AuthContextValue {
   user: User | null;
@@ -13,6 +20,7 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   login: (payload: LoginPayload) => Promise<User>;
   register: (payload: RegisterPayload) => Promise<User>;
+  registerStaff: (payload: RegisterStaffPayload) => Promise<User>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
@@ -61,6 +69,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return registeredUser;
   }, []);
 
+  const registerStaff = useCallback(async (payload: RegisterStaffPayload): Promise<User> => {
+    const registeredUser = await registerStaffAccount(payload);
+    setUser(registeredUser);
+    return registeredUser;
+  }, []);
+
   const logout = useCallback(async () => {
     await logoutAccount();
     setUser(null);
@@ -74,6 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated: Boolean(user),
         login,
         register,
+        registerStaff,
         logout,
         refreshUser,
       }}

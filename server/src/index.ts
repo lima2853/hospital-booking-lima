@@ -1,10 +1,12 @@
 import { connectDatabase } from './config/db.ts';
 import { env } from './config/env.ts';
 import { attachApiErrorHandler, createApiApp } from './app.ts';
+import { seedDatabase } from './seed/seedData.ts';
 import { logger } from './utils/logger.ts';
 
 async function bootstrapStandaloneServer(): Promise<void> {
   await connectDatabase();
+  await seedDatabase();
 
   const app = createApiApp();
   attachApiErrorHandler(app);

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import {
   Calendar,
   LayoutDashboard,
@@ -13,23 +14,27 @@ import {
   Bell,
   X,
   UserCircle,
+  CalendarPlus,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { fetchNotifications } from '../services/notification.service';
 import type { UserRole } from '../types/index';
 
 interface NavItem {
   label: string;
   to: string;
   icon: typeof LayoutDashboard;
+  showUnread?: boolean;
 }
 
 const ROLE_NAV: Record<UserRole, NavItem[]> = {
   patient: [
     { label: 'Overview', to: '/patient/dashboard', icon: LayoutDashboard },
     { label: 'Find Doctors', to: '/patient/doctors', icon: Stethoscope },
+    { label: 'Book Appointment', to: '/patient/book', icon: CalendarPlus },
     { label: 'My Appointments', to: '/patient/appointments', icon: Calendar },
-    { label: 'Notifications', to: '/patient/notifications', icon: Bell },
+    { label: 'Notifications', to: '/patient/notifications', icon: Bell, showUnread: true },
     { label: 'Profile', to: '/patient/profile', icon: UserCircle },
   ],
   doctor: [
@@ -37,7 +42,8 @@ const ROLE_NAV: Record<UserRole, NavItem[]> = {
     { label: 'Appointments', to: '/doctor/appointments', icon: Calendar },
     { label: 'My Schedule', to: '/doctor/schedule', icon: Clock },
     { label: 'Verify Reference', to: '/doctor/verify', icon: CheckSquare },
-    { label: 'Notifications', to: '/doctor/notifications', icon: Bell },
+    { label: 'Notifications', to: '/doctor/notifications', icon: Bell, showUnread: true },
+    { label: 'Profile', to: '/doctor/profile', icon: UserCircle },
   ],
   manager: [
     { label: 'Overview', to: '/manager/dashboard', icon: LayoutDashboard },
@@ -45,6 +51,8 @@ const ROLE_NAV: Record<UserRole, NavItem[]> = {
     { label: 'Doctors & Schedules', to: '/manager/doctors', icon: Stethoscope },
     { label: 'Patients', to: '/manager/patients', icon: Users },
     { label: 'Reports', to: '/manager/reports', icon: BarChart3 },
+    { label: 'Notifications', to: '/manager/notifications', icon: Bell, showUnread: true },
+    { label: 'Profile', to: '/manager/profile', icon: UserCircle },
   ],
 };
 
@@ -57,10 +65,12 @@ const ROLE_LABELS: Record<UserRole, string> = {
 export function AppShellLayout({
   title,
   breadcrumb,
+  actions,
   children,
 }: {
   title: string;
   breadcrumb: string;
+  actions?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const { user, logout } = useAuth();
@@ -70,6 +80,15 @@ export function AppShellLayout({
 
   const role: UserRole = user?.role || 'patient';
   const navItems = ROLE_NAV[role];
+
+  const { data: notifSummary } = useQuery({
+    queryKey: ['notifications', 'unread-badge'],
+    queryFn: () => fetchNotifications({ limit: 1, unreadOnly: true }),
+    enabled: Boolean(user),
+    refetchInterval: 30_000,
+  });
+
+  const unreadCount = notifSummary?.unreadCount || 0;
 
   const handleLogout = async () => {
     try {
@@ -119,15 +138,22 @@ export function AppShellLayout({
                 to={item.to}
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
+                  `flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-sky-700 text-white'
                       : 'text-slate-300 hover:bg-slate-900 hover:text-white'
                   }`
                 }
               >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
+                <span className="flex items-center gap-3 min-w-0">
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                {item.showUnread && unreadCount > 0 ? (
+                  <span className="inline-flex min-w-5 items-center justify-center rounded-md bg-sky-500/20 px-1.5 py-0.5 text-xs font-semibold text-sky-200 tabular-nums">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                ) : null}
               </NavLink>
             );
           })}
@@ -185,9 +211,10 @@ export function AppShellLayout({
             </div>
           </div>
           <div className="flex items-center gap-3 shrink-0">
+            {actions}
             <Link
               to="/"
-              className="text-xs font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap"
+              className="hidden sm:inline text-xs font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap"
             >
               Clinic Home
             </Link>

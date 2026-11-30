@@ -7,7 +7,21 @@ import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
-import { RoleDashboardShell } from './pages/dashboards/RoleDashboardShell';
+import { PatientDashboardPage } from './pages/patient/PatientDashboardPage';
+import { DoctorDirectoryPage } from './pages/patient/DoctorDirectoryPage';
+import { BookAppointmentPage } from './pages/patient/BookAppointmentPage';
+import { PatientAppointmentsPage } from './pages/patient/PatientAppointmentsPage';
+import { DoctorDashboardPage } from './pages/doctor/DoctorDashboardPage';
+import { DoctorAppointmentsPage } from './pages/doctor/DoctorAppointmentsPage';
+import { DoctorSchedulePage } from './pages/doctor/DoctorSchedulePage';
+import { VerifyReferencePage } from './pages/doctor/VerifyReferencePage';
+import { ManagerDashboardPage } from './pages/manager/ManagerDashboardPage';
+import { ManagerDoctorsPage } from './pages/manager/ManagerDoctorsPage';
+import { ManagerAppointmentsPage } from './pages/manager/ManagerAppointmentsPage';
+import { ManagerPatientsPage } from './pages/manager/ManagerPatientsPage';
+import { ManagerReportsPage } from './pages/manager/ManagerReportsPage';
+import { NotificationsPage } from './pages/shared/NotificationsPage';
+import { ProfilePage } from './pages/shared/ProfilePage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -36,7 +50,7 @@ export function App() {
                 path="/patient/dashboard"
                 element={
                   <ProtectedRoute allowedRoles={['patient']}>
-                    <RoleDashboardShell sectionTitle="Overview" />
+                    <PatientDashboardPage />
                   </ProtectedRoute>
                 }
               />
@@ -44,7 +58,15 @@ export function App() {
                 path="/patient/doctors"
                 element={
                   <ProtectedRoute allowedRoles={['patient']}>
-                    <RoleDashboardShell sectionTitle="Doctor Directory (Phase 3)" />
+                    <DoctorDirectoryPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/patient/book"
+                element={
+                  <ProtectedRoute allowedRoles={['patient']}>
+                    <BookAppointmentPage />
                   </ProtectedRoute>
                 }
               />
@@ -52,7 +74,7 @@ export function App() {
                 path="/patient/appointments"
                 element={
                   <ProtectedRoute allowedRoles={['patient']}>
-                    <RoleDashboardShell sectionTitle="My Appointments (Phase 4)" />
+                    <PatientAppointmentsPage />
                   </ProtectedRoute>
                 }
               />
@@ -60,7 +82,7 @@ export function App() {
                 path="/patient/notifications"
                 element={
                   <ProtectedRoute allowedRoles={['patient']}>
-                    <RoleDashboardShell sectionTitle="Notifications (Phase 5)" />
+                    <NotificationsPage />
                   </ProtectedRoute>
                 }
               />
@@ -68,7 +90,7 @@ export function App() {
                 path="/patient/profile"
                 element={
                   <ProtectedRoute allowedRoles={['patient']}>
-                    <RoleDashboardShell sectionTitle="Profile Settings (Phase 2)" />
+                    <ProfilePage />
                   </ProtectedRoute>
                 }
               />
@@ -78,7 +100,7 @@ export function App() {
                 path="/doctor/dashboard"
                 element={
                   <ProtectedRoute allowedRoles={['doctor']}>
-                    <RoleDashboardShell sectionTitle="Overview" />
+                    <DoctorDashboardPage />
                   </ProtectedRoute>
                 }
               />
@@ -86,7 +108,7 @@ export function App() {
                 path="/doctor/appointments"
                 element={
                   <ProtectedRoute allowedRoles={['doctor']}>
-                    <RoleDashboardShell sectionTitle="Assigned Appointments (Phase 4)" />
+                    <DoctorAppointmentsPage />
                   </ProtectedRoute>
                 }
               />
@@ -94,7 +116,7 @@ export function App() {
                 path="/doctor/schedule"
                 element={
                   <ProtectedRoute allowedRoles={['doctor']}>
-                    <RoleDashboardShell sectionTitle="My Schedule (Phase 3)" />
+                    <DoctorSchedulePage />
                   </ProtectedRoute>
                 }
               />
@@ -102,7 +124,7 @@ export function App() {
                 path="/doctor/verify"
                 element={
                   <ProtectedRoute allowedRoles={['doctor']}>
-                    <RoleDashboardShell sectionTitle="Verify Booking Reference (Phase 4)" />
+                    <VerifyReferencePage />
                   </ProtectedRoute>
                 }
               />
@@ -110,7 +132,15 @@ export function App() {
                 path="/doctor/notifications"
                 element={
                   <ProtectedRoute allowedRoles={['doctor']}>
-                    <RoleDashboardShell sectionTitle="Notifications (Phase 5)" />
+                    <NotificationsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/doctor/profile"
+                element={
+                  <ProtectedRoute allowedRoles={['doctor']}>
+                    <ProfilePage />
                   </ProtectedRoute>
                 }
               />
@@ -120,7 +150,7 @@ export function App() {
                 path="/manager/dashboard"
                 element={
                   <ProtectedRoute allowedRoles={['manager']}>
-                    <RoleDashboardShell sectionTitle="Overview" />
+                    <ManagerDashboardPage />
                   </ProtectedRoute>
                 }
               />
@@ -128,7 +158,7 @@ export function App() {
                 path="/manager/appointments"
                 element={
                   <ProtectedRoute allowedRoles={['manager']}>
-                    <RoleDashboardShell sectionTitle="All Appointments (Phase 4)" />
+                    <ManagerAppointmentsPage />
                   </ProtectedRoute>
                 }
               />
@@ -136,7 +166,7 @@ export function App() {
                 path="/manager/doctors"
                 element={
                   <ProtectedRoute allowedRoles={['manager']}>
-                    <RoleDashboardShell sectionTitle="Doctors & Schedules (Phase 2-3)" />
+                    <ManagerDoctorsPage />
                   </ProtectedRoute>
                 }
               />
@@ -144,7 +174,7 @@ export function App() {
                 path="/manager/patients"
                 element={
                   <ProtectedRoute allowedRoles={['manager']}>
-                    <RoleDashboardShell sectionTitle="Patient Directory (Phase 2)" />
+                    <ManagerPatientsPage />
                   </ProtectedRoute>
                 }
               />
@@ -152,7 +182,23 @@ export function App() {
                 path="/manager/reports"
                 element={
                   <ProtectedRoute allowedRoles={['manager']}>
-                    <RoleDashboardShell sectionTitle="Operational Reports (Phase 6)" />
+                    <ManagerReportsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/manager/notifications"
+                element={
+                  <ProtectedRoute allowedRoles={['manager']}>
+                    <NotificationsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/manager/profile"
+                element={
+                  <ProtectedRoute allowedRoles={['manager']}>
+                    <ProfilePage />
                   </ProtectedRoute>
                 }
               />

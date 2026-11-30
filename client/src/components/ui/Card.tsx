@@ -4,6 +4,9 @@ interface CardProps {
   children: React.ReactNode;
   className?: string;
   padding?: 'none' | 'sm' | 'md' | 'lg';
+  title?: string;
+  description?: string;
+  headerAction?: React.ReactNode;
 }
 
 const paddingMap = {
@@ -13,11 +16,23 @@ const paddingMap = {
   lg: 'p-8',
 };
 
-export function Card({ children, className = '', padding = 'md' }: CardProps) {
+export function Card({
+  children,
+  className = '',
+  padding = 'md',
+  title,
+  description,
+  headerAction,
+}: CardProps) {
   return (
     <div
       className={`rounded-xl border border-slate-200 bg-white ${paddingMap[padding]} ${className}`}
     >
+      {title ? (
+        <div className="mb-4">
+          <CardHeader title={title} subtitle={description} action={headerAction} />
+        </div>
+      ) : null}
       {children}
     </div>
   );

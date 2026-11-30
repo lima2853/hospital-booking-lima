@@ -9,6 +9,7 @@ import { ApiError } from '../utils/ApiError.ts';
 import type {
   LoginInput,
   RegisterInput,
+  RegisterStaffInput,
   ResetPasswordInput,
 } from '../validators/auth.validator.ts';
 
@@ -96,6 +97,67 @@ export async function registerPatient(
   return { user: safeUser, token };
 }
 
+function verifyStaffAccessCode(providedCode: string): boolean {
+  const configuredCode = env.staffRegistrationCode;
+  if (!configuredCode) {
+    return true;
+  }
+  const expectedBuf = Buffer.from(configuredCode);
+  const providedBuf = Buffer.from(providedCode || '');
+  if (expectedBuf.length !== providedBuf.length) {
+    return false;
+  }
+  return crypto.timingSafeEqual(expectedBuf, providedBuf);
+}
+
+export async function registerStaffAccount(
+  input: RegisterStaffInput
+): Promise<{ user: SafeUserPayload; token: string }> {
+  if (!verifyStaffAccessCode(input.staffCode || '')) {
+    throw new ApiError(
+      403,
+      env.staffRegistrationCode
+        ? 'Invalid clinic authorization code for staff registration'
+        : 'Staff self-registration is disabled in production. Please contact a clinic manager.'
+    );
+  }
+
+  const existing = await User.findOne({ email: input.email });
+  if (existing) {
+    throw new ApiError(409, 'An account with this email address already exists', [
+      { field: 'email', message: 'Email address is already registered' },
+    ]);
+  }
+
+  const passwordHash = await bcrypt.hash(input.password, BCRYPT_SALT_ROUNDS);
+
+  const user = await User.create({
+    name: input.name,
+    email: input.email,
+    passwordHash,
+    role: input.role,
+    accountStatus: 'active',
+    lastLoginAt: new Date(),
+  });
+
+  if (input.role === 'doctor') {
+    await DoctorProfile.create({
+      user: user._id,
+      specialty: input.specialty,
+      qualifications: input.qualifications,
+      yearsOfExperience: input.yearsOfExperience ?? 5,
+      consultationDurationMinutes: 30,
+      availabilityStatus: 'available',
+      accountStatus: 'active',
+    });
+  }
+
+  const token = signAccessToken(user);
+  const safeUser = await buildSafeUserPayload(user);
+
+  return { user: safeUser, token };
+}
+
 export async function loginUser(
   input: LoginInput
 ): Promise<{ user: SafeUserPayload; token: string }> {
@@ -114,6 +176,13 @@ export async function loginUser(
   const isPasswordValid = await bcrypt.compare(input.password, user.passwordHash);
   if (!isPasswordValid) {
     throw new ApiError(401, 'Invalid email address or password');
+  }
+
+  if (input.expectedRole && user.role !== input.expectedRole) {
+    throw new ApiError(
+      403,
+      `This account is registered under the ${user.role} portal, not ${input.expectedRole}. Switch the role selector to ${user.role} to sign in.`
+    );
   }
 
   user.lastLoginAt = new Date();

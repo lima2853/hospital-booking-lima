@@ -5,12 +5,37 @@ import { createServer as createViteServer } from 'vite';
 import { connectDatabase } from './server/src/config/db.ts';
 import { env } from './server/src/config/env.ts';
 import { attachApiErrorHandler, createApiApp } from './server/src/app.ts';
+import { seedDatabase } from './server/src/seed/seedData.ts';
 import { logger } from './server/src/utils/logger.ts';
 
 async function startServer(): Promise<void> {
-  await connectDatabase();
+  const readyPromise = (async () => {
+    await connectDatabase();
+    await seedDatabase();
+  })();
+
+  // Log startup initialization errors cleanly rather than silently swallowing them
+  readyPromise.catch((error) => {
+    logger.error('Database initialization failed', {
+      message: error instanceof Error ? error.message : String(error),
+    });
+  });
 
   const app = createApiApp();
+
+  // Ensure DB & seed data are ready before handling non-health API requests
+  app.use('/api/v1', async (req, _res, next) => {
+    if (req.path === '/health') {
+      next();
+      return;
+    }
+    try {
+      await readyPromise;
+      next();
+    } catch (error) {
+      next(error);
+    }
+  });
 
   if (!env.isProd) {
     const vite = await createViteServer({

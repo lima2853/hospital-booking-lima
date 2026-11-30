@@ -16,6 +16,7 @@ export const env = {
   mongodbUri: process.env.MONGODB_URI?.trim() || '',
   jwtSecret: process.env.JWT_SECRET?.trim() || runtimeJwtFallback,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  staffRegistrationCode: process.env.STAFF_REGISTRATION_CODE?.trim() || '',
   cancellationWindowHours: Number(process.env.CANCELLATION_WINDOW_HOURS) || 12,
   smtp: {
     host: process.env.SMTP_HOST?.trim() || '',

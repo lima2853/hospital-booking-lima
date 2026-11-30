@@ -1,8 +1,27 @@
 import { apiRequest } from './api';
-import type { LoginPayload, RegisterPayload, User } from '../types/index';
+import type {
+  AuthConfig,
+  LoginPayload,
+  RegisterPayload,
+  RegisterStaffPayload,
+  User,
+} from '../types/index';
+
+export async function fetchAuthConfig(): Promise<AuthConfig> {
+  const response = await apiRequest<AuthConfig>('/auth/config', { method: 'GET' });
+  return response.data;
+}
 
 export async function registerPatientAccount(payload: RegisterPayload): Promise<User> {
   const response = await apiRequest<{ user: User }>('/auth/register', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  return response.data.user;
+}
+
+export async function registerStaffAccount(payload: RegisterStaffPayload): Promise<User> {
+  const response = await apiRequest<{ user: User }>('/auth/register-staff', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
