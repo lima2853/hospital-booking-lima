@@ -1,0 +1,203 @@
+import React, { useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import {
+  Calendar,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Stethoscope,
+  Users,
+  BarChart3,
+  Clock,
+  CheckSquare,
+  Bell,
+  X,
+  UserCircle,
+} from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
+import type { UserRole } from '../types/index';
+
+interface NavItem {
+  label: string;
+  to: string;
+  icon: typeof LayoutDashboard;
+}
+
+const ROLE_NAV: Record<UserRole, NavItem[]> = {
+  patient: [
+    { label: 'Overview', to: '/patient/dashboard', icon: LayoutDashboard },
+    { label: 'Find Doctors', to: '/patient/doctors', icon: Stethoscope },
+    { label: 'My Appointments', to: '/patient/appointments', icon: Calendar },
+    { label: 'Notifications', to: '/patient/notifications', icon: Bell },
+    { label: 'Profile', to: '/patient/profile', icon: UserCircle },
+  ],
+  doctor: [
+    { label: 'Overview', to: '/doctor/dashboard', icon: LayoutDashboard },
+    { label: 'Appointments', to: '/doctor/appointments', icon: Calendar },
+    { label: 'My Schedule', to: '/doctor/schedule', icon: Clock },
+    { label: 'Verify Reference', to: '/doctor/verify', icon: CheckSquare },
+    { label: 'Notifications', to: '/doctor/notifications', icon: Bell },
+  ],
+  manager: [
+    { label: 'Overview', to: '/manager/dashboard', icon: LayoutDashboard },
+    { label: 'Appointments', to: '/manager/appointments', icon: Calendar },
+    { label: 'Doctors & Schedules', to: '/manager/doctors', icon: Stethoscope },
+    { label: 'Patients', to: '/manager/patients', icon: Users },
+    { label: 'Reports', to: '/manager/reports', icon: BarChart3 },
+  ],
+};
+
+const ROLE_LABELS: Record<UserRole, string> = {
+  patient: 'Patient Portal',
+  doctor: 'Physician Portal',
+  manager: 'Clinic Administration',
+};
+
+export function AppShellLayout({
+  title,
+  breadcrumb,
+  children,
+}: {
+  title: string;
+  breadcrumb: string;
+  children: React.ReactNode;
+}) {
+  const { user, logout } = useAuth();
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const role: UserRole = user?.role || 'patient';
+  const navItems = ROLE_NAV[role];
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      showToast({
+        variant: 'info',
+        title: 'Signed out',
+        description: 'Your session has been closed securely.',
+      });
+      navigate('/login');
+    } catch {
+      showToast({
+        variant: 'error',
+        title: 'Sign-out failed',
+        description: 'Please try again.',
+      });
+    }
+  };
+
+  const sidebarContent = (
+    <div className="flex h-full flex-col justify-between bg-slate-950 text-slate-200">
+      <div>
+        <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
+          <Link to="/" className="text-base font-bold tracking-tight text-white whitespace-nowrap">
+            Oakhaven Medical
+          </Link>
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close navigation"
+            className="lg:hidden rounded p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="px-5 pt-5 pb-2">
+          <p className="text-xs font-medium text-slate-400">{ROLE_LABELS[role]}</p>
+        </div>
+
+        <nav className="space-y-1 px-3" aria-label="Workspace navigation">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                onClick={() => setSidebarOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
+                    isActive
+                      ? 'bg-sky-700 text-white'
+                      : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                  }`
+                }
+              >
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
+      </div>
+
+      <div className="border-t border-slate-800 p-4 space-y-3">
+        {user ? (
+          <div className="px-1">
+            <p className="truncate text-sm font-medium text-white">{user.name}</p>
+            <p className="truncate text-xs text-slate-400">{user.email}</p>
+          </div>
+        ) : null}
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex w-full items-center gap-2.5 rounded-lg border border-slate-800 px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-900 hover:text-white transition-colors"
+        >
+          <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex">
+      <aside className="hidden lg:block lg:w-64 lg:shrink-0">{sidebarContent}</aside>
+
+      {sidebarOpen ? (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-slate-950/50"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+          <aside className="relative z-10 w-72 max-w-full">{sidebarContent}</aside>
+        </div>
+      ) : null}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open navigation menu"
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div className="min-w-0">
+              <p className="truncate text-xs text-slate-500">{breadcrumb}</p>
+              <h1 className="truncate text-base font-semibold text-slate-950">{title}</h1>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              to="/"
+              className="text-xs font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap"
+            >
+              Clinic Home
+            </Link>
+          </div>
+        </header>
+
+        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl">{children}</div>
+        </main>
+      </div>
+    </div>
+  );
+}

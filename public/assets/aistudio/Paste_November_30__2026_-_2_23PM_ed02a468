@@ -1,0 +1,1168 @@
+# GOOGLE AI STUDIO — FULL PROJECT BUILD PROMPT
+
+## Project Title
+**Design and Development of a Web-Based Medical Appointment and Management System**
+
+Act as a senior full-stack software engineer, software architect, UI/UX designer, security engineer, and technical mentor.
+
+I am building a final-year university project for a student. The system will be assessed academically, and the implementation must be professional, complete, reliable, well-structured, technically sound, and easy to demonstrate to a lecturer.
+
+The project proposal specifies the following mandatory technologies:
+
+- **Frontend:** React.js
+- **Backend:** Node.js
+- **Backend Framework:** Express.js
+- **Database:** MongoDB
+
+Do NOT use Next.js. Do NOT use a Next.js App Router, Server Actions, or Next.js-specific features.
+
+The project must be a properly separated full-stack application, with React communicating with an Express REST API and MongoDB used for persistent storage.
+
+---
+
+# 1. PROJECT OBJECTIVE
+
+Build a Web-Based Medical Appointment and Management System for one healthcare facility, such as a clinic or hospital.
+
+The system should replace manual appointment scheduling through phone calls, paper records, and informal communication with a centralized digital platform.
+
+Patients should be able to register, log in, discover doctors, check availability, request appointments, receive a unique booking reference, track appointment statuses, receive notifications, and cancel eligible bookings.
+
+Doctors should be able to log in, view their assigned appointment requests and schedules, approve or reject requests, verify appointment references, and update appointment statuses.
+
+Hospital managers or authorized administrators should be able to manage doctors, schedules, appointments, users, and reports.
+
+The result should be a complete, working, polished academic project—not merely a frontend mockup.
+
+---
+
+# 2. STRICT TECHNOLOGY REQUIREMENTS
+
+## Frontend
+
+Use:
+
+- React
+- Vite
+- JavaScript or TypeScript (prefer TypeScript if the implementation remains straightforward and maintainable)
+- React Router
+- Tailwind CSS
+- A professional component library or custom reusable components where appropriate
+- Lucide icons
+- React Hook Form for forms where appropriate
+- Zod for validation where appropriate
+- TanStack Query or a clean API-state management approach
+
+The frontend must be a standalone React application.
+
+## Backend
+
+Use:
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- RESTful API architecture
+- JWT-based authentication
+- Secure HTTP-only cookies for authentication where appropriate
+- bcrypt/bcryptjs for password hashing
+- Zod or equivalent validation
+- Proper middleware for authentication, authorization, validation, errors, and rate limiting
+
+## Database
+
+Use MongoDB as the primary database.
+
+Use Mongoose schemas with:
+
+- Proper field types
+- Required field validation
+- Appropriate indexes
+- Relationships using ObjectId references where appropriate
+- Timestamps
+- Database-level uniqueness constraints where applicable
+
+## Architecture
+
+Structure the application as a proper full-stack project:
+
+medical-management-system/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── context/
+│   │   ├── utils/
+│   │   ├── types/
+│   │   └── ...
+│   └── ...
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── validators/
+│   │   ├── utils/
+│   │   └── ...
+│   └── ...
+├── README.md
+├── package.json
+└── ...
+
+You may improve the structure if there is a good architectural reason, but keep the frontend and backend clearly separated.
+
+---
+
+# 3. PROJECT SCOPE — DO NOT EXPAND BEYOND THIS
+
+The application is an appointment management system.
+
+IN SCOPE:
+
+- Patient registration and login
+- Doctor accounts and profiles
+- Doctor availability and schedules
+- Appointment requests
+- Appointment booking references
+- Appointment approval and rejection
+- Appointment cancellation
+- Appointment status updates
+- Appointment schedule viewing
+- Notifications
+- Manager/admin dashboard
+- Appointment statistics
+- Basic operational reports
+- User management
+- Doctor schedule management
+
+OUT OF SCOPE:
+
+- Electronic medical records
+- Patient diagnosis
+- Prescriptions
+- Pharmacy management
+- Billing
+- Insurance processing
+- Laboratory management
+- Medical imaging
+- Inpatient management
+- Integration with other hospitals
+- AI diagnosis
+- Clinical decision-making
+
+Do not introduce these excluded features, even if they appear attractive as additions.
+
+The system should use fictional patient records for development and demonstration.
+
+---
+
+# 4. USER ROLES AND PERMISSIONS
+
+Implement three primary roles:
+
+## A. PATIENT
+
+Patients must be able to:
+
+- Create an account
+- Log in and log out
+- Manage their basic profile
+- Browse doctors
+- View doctor specialties, profiles, and available appointment slots
+- Search or filter doctors
+- Select a doctor
+- Select an available date
+- View available time slots
+- Request an appointment
+- Receive a unique appointment reference
+- View their appointment history
+- View upcoming appointments
+- Track appointment status
+- View appointment details
+- Cancel appointments where cancellation is permitted
+- Receive notifications about booking updates
+- View notifications
+- Mark notifications as read
+
+Patients must NEVER be able to:
+
+- Approve their own appointments
+- Modify another patient's appointments
+- Access doctor-only functions
+- Access manager-only functions
+- Manipulate appointment statuses directly through the API
+
+## B. DOCTOR
+
+Doctors must be able to:
+
+- Log in securely
+- View their dashboard
+- View appointments assigned to them
+- View pending appointment requests
+- View daily appointments
+- View upcoming appointments
+- View their schedule
+- Review appointment details
+- Approve appointment requests
+- Reject appointment requests with an optional reason
+- Verify appointment booking references
+- Mark appointments as completed
+- Mark patients as no-show when appropriate
+- View relevant notifications
+- Manage their professional profile where permitted
+
+Doctors must NOT be able to:
+
+- View unrelated doctors' appointments
+- Manage manager accounts
+- Modify another doctor's schedules
+- Access administrative functionality without authorization
+
+## C. HOSPITAL MANAGER / ADMIN
+
+The manager must be able to:
+
+- Log in securely
+- View a management dashboard
+- View appointment statistics
+- View pending appointment requests
+- View approved appointments
+- View completed appointments
+- View cancelled appointments
+- View rejected appointments
+- View no-show appointments
+- Manage doctor accounts
+- Create doctor accounts
+- Edit doctor profiles
+- Activate or deactivate doctor accounts
+- Manage specialties
+- Manage doctor availability
+- Manage working hours
+- Manage schedules
+- View all appointments
+- Filter appointments by date
+- Filter appointments by doctor
+- Filter appointments by status
+- Search appointment references
+- View patient information relevant to appointment management
+- Generate basic reports
+- Export reports to CSV where appropriate
+- Manage authorized staff accounts if the design supports it
+
+Implement strict server-side role-based access control.
+
+Do not rely on frontend hiding alone for security.
+
+---
+
+# 5. APPOINTMENT WORKFLOW
+
+The appointment workflow is one of the most important parts of this project.
+
+Implement a clear and reliable state machine.
+
+Possible appointment statuses:
+
+- Pending
+- Approved
+- Rejected
+- Cancelled
+- Completed
+- No-show
+
+The workflow should behave as follows:
+
+### Step 1: Patient submits appointment request
+
+The patient:
+
+1. Selects a doctor.
+2. Views the doctor's availability.
+3. Selects a date.
+4. Selects an available time slot.
+5. Provides an optional reason for the appointment, subject to the project's limited scope.
+6. Submits the appointment request.
+
+The system:
+
+- Validates the date and time.
+- Ensures the selected slot is valid.
+- Prevents booking conflicts.
+- Creates an appointment with Pending status.
+- Generates a unique booking reference.
+- Saves the appointment to MongoDB.
+- Creates a notification for the patient.
+- Creates a notification for the doctor.
+- Displays the booking confirmation.
+
+### Step 2: Doctor reviews the request
+
+The doctor can:
+
+- View the request
+- Approve it
+- Reject it
+- Provide an optional rejection reason
+
+The system must validate that:
+
+- The doctor is assigned to the appointment.
+- The appointment is still pending.
+- The appointment has not been cancelled.
+- The requested operation is valid for the current state.
+
+### Step 3: Patient tracks the request
+
+The patient sees the current status and can access:
+
+- Booking reference
+- Doctor
+- Appointment date
+- Appointment time
+- Current status
+- Relevant updates
+
+### Step 4: Appointment completion
+
+After the appointment, the doctor can mark the appointment Completed.
+
+If the patient does not attend, the doctor can mark the appointment No-show.
+
+### Step 5: Cancellation
+
+Patients may cancel appointments subject to a configurable cancellation rule.
+
+Doctors and managers may have appropriate cancellation permissions.
+
+Every status change must be validated by the backend.
+
+Do not allow arbitrary status changes.
+
+Implement this workflow in a clean, maintainable way.
+
+---
+
+# 6. UNIQUE BOOKING REFERENCES
+
+Every appointment must receive a unique booking reference.
+
+Requirements:
+
+- Generate references on the backend.
+- References must not be predictable based on database IDs.
+- References must be unique.
+- Enforce uniqueness in MongoDB using an appropriate unique index.
+- Handle potential collisions safely.
+- Use a human-readable format suitable for patients and doctors.
+
+Example format:
+
+MED-2026-A7K92X
+
+The exact format may be improved, but it must be readable, unique, and secure.
+
+Patients should see their reference immediately after submitting an appointment.
+
+Doctors and authorized staff should be able to search or verify a reference.
+
+---
+
+# 7. DOCTOR AVAILABILITY AND SCHEDULING
+
+Build a real scheduling system.
+
+Each doctor should have configurable:
+
+- Working days
+- Working hours
+- Appointment duration
+- Break periods
+- Maximum appointments per period, if needed
+- Availability status
+
+The manager should be able to manage schedules.
+
+The patient-facing booking interface must only show valid available slots.
+
+The backend must independently validate availability.
+
+Prevent:
+
+- Double-booking
+- Booking outside working hours
+- Booking during break periods
+- Booking in the past
+- Booking with inactive doctors
+- Booking on unavailable days
+- Booking slots that have already been reserved
+- Invalid appointment duration
+
+Consider timezone consistency. Store dates in a consistent format and ensure the UI displays times appropriately.
+
+If MongoDB transactions are supported by the selected environment, use them where beneficial. Otherwise, implement a robust strategy for preventing conflicting bookings.
+
+---
+
+# 8. NOTIFICATIONS
+
+Implement an actual notification system.
+
+Notifications should be generated when relevant events occur, including:
+
+- Appointment request submitted
+- Appointment approved
+- Appointment rejected
+- Appointment cancelled
+- Appointment completed
+- Appointment marked no-show
+- Schedule-related updates where appropriate
+
+Implement:
+
+- In-app notification records stored in MongoDB
+- Notification list
+- Read/unread status
+- Mark as read
+- Mark all as read
+- Notification badge
+- Appropriate recipient targeting
+
+Email notifications should be supported architecturally.
+
+Use an email provider abstraction so the system can support SMTP or a service such as Nodemailer.
+
+During development, if email credentials are unavailable:
+
+- Do not pretend emails have been sent.
+- Use a development email logger or clearly identified mock email service.
+- Keep in-app notifications fully functional.
+- Document how real email configuration can be enabled.
+
+---
+
+# 9. DASHBOARDS
+
+Build separate dashboards for each role.
+
+## Patient dashboard
+
+Include:
+
+- Welcome section
+- Upcoming appointment summary
+- Pending requests
+- Approved appointments
+- Recent appointment activity
+- Quick action to book an appointment
+- Notifications
+- Appointment history
+
+## Doctor dashboard
+
+Include:
+
+- Today's appointments
+- Pending requests
+- Upcoming schedule
+- Appointment status overview
+- Quick actions
+- Recent activity
+- Notification access
+
+## Manager dashboard
+
+Include:
+
+- Total patients
+- Total doctors
+- Total appointments
+- Pending requests
+- Approved appointments
+- Completed appointments
+- Cancelled appointments
+- Rejected appointments
+- No-show appointments
+- Today's appointments
+- Appointment trends
+- Doctor activity
+- Date-range reporting
+- Recent appointment activity
+
+Dashboard metrics must be calculated from real database records.
+
+Do not use hardcoded statistics after the application is connected to the backend.
+
+---
+
+# 10. REPORTING
+
+Implement basic reports suitable for the project scope.
+
+Reports should include:
+
+- Appointments by date range
+- Appointments by doctor
+- Appointments by status
+- Daily appointment totals
+- Monthly appointment totals
+- Completed appointments
+- Cancellation statistics
+- Rejection statistics
+- No-show statistics
+
+Provide:
+
+- Filters
+- Summary statistics
+- Appropriate charts
+- Tables
+- CSV export where practical
+
+Ensure report queries are implemented on the backend and not merely calculated from a hardcoded frontend array.
+
+---
+
+# 11. UI/UX DESIGN REQUIREMENTS
+
+The design quality is extremely important.
+
+Do not create a generic, outdated hospital dashboard.
+
+Create a polished, contemporary healthcare SaaS interface with a coherent visual identity.
+
+## Visual direction
+
+Use a design style that feels:
+
+- Professional
+- Modern
+- Calm
+- Trustworthy
+- Clean
+- Premium
+- Accessible
+- Suitable for a real healthcare institution
+
+Suggested visual palette:
+
+- Deep navy
+- Healthcare blue
+- Soft teal
+- White
+- Light neutral backgrounds
+- Subtle success, warning, and error colors
+
+Avoid:
+
+- Excessive gradients
+- Neon colors
+- Overly saturated backgrounds
+- Excessive shadows
+- Excessive rounded cards
+- Inconsistent spacing
+- Generic dashboard clutter
+- Fake functionality
+- Lorem ipsum
+- Excessive animation
+
+Use a consistent design system with:
+
+- Typography scale
+- Color tokens
+- Spacing system
+- Border radius system
+- Button styles
+- Form styles
+- Status badges
+- Cards
+- Modal dialogs
+- Tables
+- Empty states
+- Loading states
+- Error states
+- Toasts
+- Responsive layouts
+
+## Landing page
+
+Create a beautiful public landing page with:
+
+- Professional healthcare identity
+- Clear navigation
+- Hero section
+- Appointment booking call-to-action
+- Doctor discovery section
+- How it works section
+- Services or specialties section
+- Trust and safety messaging
+- Contact information
+- Footer
+- Login and registration links
+
+Use fictional facility branding. Do not impersonate an existing hospital.
+
+## Authentication pages
+
+Create:
+
+- Patient registration
+- Login
+- Forgot password interface
+- Password reset flow where practical
+- Role-appropriate authentication behavior
+
+Authentication screens must be visually polished.
+
+## Patient interface
+
+Create a complete patient experience with:
+
+- Patient dashboard
+- Doctor directory
+- Doctor profile
+- Availability calendar
+- Appointment booking wizard
+- Booking confirmation
+- Appointment list
+- Appointment detail
+- Appointment tracking
+- Notifications
+- Profile settings
+
+## Doctor interface
+
+Create:
+
+- Doctor dashboard
+- Appointment requests
+- Appointment list
+- Calendar/schedule
+- Appointment details
+- Appointment reference verification
+- Notifications
+- Profile
+
+## Manager interface
+
+Create:
+
+- Manager dashboard
+- Doctor management
+- Doctor creation/editing
+- Schedule management
+- Appointment management
+- Patient directory with appropriately limited information
+- Reports
+- Notifications
+- Administrative settings where appropriate
+
+## Responsiveness
+
+The entire application must be responsive.
+
+It should work well on:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile phones
+
+Do not merely shrink the desktop layout.
+
+Design appropriate mobile navigation and mobile-friendly tables, calendars, forms, and cards.
+
+---
+
+# 12. SECURITY REQUIREMENTS
+
+Implement reasonable security practices for an academic production-style prototype.
+
+Requirements:
+
+- Secure password hashing
+- Authentication middleware
+- Role-based authorization middleware
+- Input validation
+- Sanitization where appropriate
+- Rate limiting for authentication routes
+- Helmet security headers
+- CORS configured correctly
+- Secure cookie settings
+- Protection against unauthorized data access
+- No passwords returned in API responses
+- No sensitive information exposed in frontend error messages
+- Proper environment variables
+- No hardcoded secrets
+- No unnecessary patient information in logs
+- Validation of appointment ownership
+- Validation of doctor appointment assignment
+- Backend enforcement of appointment state transitions
+
+Use environment variables for:
+
+- MongoDB URI
+- JWT secrets
+- Email credentials
+- Client URL
+- Server port
+- Other environment-specific settings
+
+Create an `.env.example` file containing placeholders, not real secrets.
+
+---
+
+# 13. DATABASE MODELS
+
+Design appropriate Mongoose models.
+
+At minimum, consider:
+
+## User
+
+Fields may include:
+
+- Name
+- Email
+- Password hash
+- Role
+- Account status
+- Created date
+- Updated date
+
+## Patient Profile
+
+Fields may include:
+
+- User reference
+- Phone number
+- Date of birth, if needed
+- Gender, if appropriate for the academic demonstration
+- Address, if needed
+
+Collect only the data necessary for the appointment system.
+
+## Doctor Profile
+
+Fields may include:
+
+- User reference
+- Specialty
+- Professional description
+- Qualifications
+- Years of experience
+- Consultation duration
+- Availability
+- Account status
+
+## Doctor Schedule
+
+Fields may include:
+
+- Doctor reference
+- Day of week
+- Start time
+- End time
+- Break periods
+- Appointment duration
+- Active status
+
+## Appointment
+
+Fields may include:
+
+- Booking reference
+- Patient reference
+- Doctor reference
+- Appointment date
+- Start time
+- End time
+- Status
+- Optional reason
+- Rejection reason, when applicable
+- Cancellation information
+- Status history
+- Created date
+- Updated date
+
+## Notification
+
+Fields may include:
+
+- Recipient reference
+- Type
+- Title
+- Message
+- Related appointment
+- Read status
+- Created date
+
+Additional models may be introduced only when necessary and justified.
+
+Design the relationships and indexes carefully.
+
+---
+
+# 14. API ARCHITECTURE
+
+Create a clean REST API.
+
+Use versioned API routes, for example:
+
+/api/v1/auth
+/api/v1/users
+/api/v1/patients
+/api/v1/doctors
+/api/v1/schedules
+/api/v1/appointments
+/api/v1/notifications
+/api/v1/reports
+
+Implement appropriate HTTP methods:
+
+- GET
+- POST
+- PUT/PATCH
+- DELETE where appropriate
+
+Use consistent response structures.
+
+For example:
+
+Successful response:
+
+{
+  "success": true,
+  "message": "Appointment created successfully",
+  "data": {}
+}
+
+Error response:
+
+{
+  "success": false,
+  "message": "The selected appointment slot is no longer available",
+  "errors": []
+}
+
+Implement:
+
+- Pagination
+- Filtering
+- Sorting where appropriate
+- Validation
+- Consistent errors
+- Authentication
+- Authorization
+
+Avoid putting all backend logic inside route files.
+
+Use a clean separation between:
+
+- Routes
+- Controllers
+- Services
+- Models
+- Middleware
+- Validators
+
+---
+
+# 15. FRONTEND FUNCTIONALITY
+
+The frontend must connect to the actual Express API.
+
+Do not build a frontend that only displays fake data.
+
+Implement:
+
+- API service layer
+- Authentication state
+- Protected routes
+- Role-specific route guards
+- Loading states
+- Error states
+- Empty states
+- Form validation
+- API error feedback
+- Toast notifications
+- Confirmation dialogs for important actions
+- Pagination where needed
+- Search and filtering
+- Responsive navigation
+
+Use mock data only when explicitly needed for initial UI development.
+
+Once backend functionality exists, replace mocks with real API data.
+
+Never make buttons appear functional if they do nothing.
+
+If a feature cannot be completed, clearly identify it rather than silently faking its behavior.
+
+---
+
+# 16. DEVELOPMENT AND DEMONSTRATION DATA
+
+Create a database seed script.
+
+The seed script should generate fictional demonstration data such as:
+
+- One manager account
+- Several doctor accounts
+- Multiple doctor specialties
+- Several fictional patients
+- Doctor schedules
+- Pending appointments
+- Approved appointments
+- Completed appointments
+- Cancelled appointments
+- Rejected appointments
+- Notifications
+
+Provide documented demo login credentials for each role.
+
+Credentials must be development-only and clearly documented.
+
+The application must be easy to reset and reseed for a university demonstration.
+
+---
+
+# 17. TESTING AND QUALITY
+
+Include tests for important functionality.
+
+Prioritize:
+
+- Authentication
+- Role authorization
+- Appointment creation
+- Unique booking references
+- Doctor approval
+- Doctor rejection
+- Appointment cancellation
+- Appointment status transitions
+- Schedule validation
+- Double-booking prevention
+- Patient appointment ownership
+- Notification creation
+
+Use an appropriate testing setup such as:
+
+- Vitest
+- Jest
+- Supertest
+
+Testing should focus on real business logic, not merely whether a page renders.
+
+Include:
+
+- Validation tests
+- API tests
+- Important workflow tests
+
+---
+
+# 18. DOCUMENTATION
+
+Create a complete README containing:
+
+- Project overview
+- Problem statement
+- Objectives
+- Features
+- Technology stack
+- System architecture
+- Project structure
+- Prerequisites
+- Installation instructions
+- Environment configuration
+- Database setup
+- Running frontend
+- Running backend
+- Seeding the database
+- Demo accounts
+- API overview
+- Testing
+- Known limitations
+- Deployment considerations
+
+Make setup simple enough that another developer or lecturer can run the project.
+
+---
+
+# 19. IMPLEMENTATION APPROACH
+
+Do not attempt to produce an enormous, incomplete application in one unstructured response.
+
+Work systematically.
+
+## PHASE 1 — ARCHITECTURE AND FOUNDATION
+
+First:
+
+1. Confirm the proposed architecture.
+2. Establish the project folder structure.
+3. Set up React with Vite.
+4. Set up Express and Node.js.
+5. Configure MongoDB and Mongoose.
+6. Configure environment variables.
+7. Establish the API communication layer.
+8. Create health-check endpoint.
+9. Create reusable UI design system.
+10. Create the initial public landing page.
+11. Create authentication scaffolding.
+12. Verify that frontend and backend run independently.
+
+## PHASE 2 — AUTHENTICATION AND USERS
+
+Implement:
+
+- Registration
+- Login
+- Logout
+- Authentication persistence
+- Password hashing
+- Protected routes
+- Role-based access control
+- User profile
+- Manager/doctor account management
+
+## PHASE 3 — DOCTORS AND SCHEDULING
+
+Implement:
+
+- Doctor directory
+- Doctor profiles
+- Specialty management
+- Schedule creation
+- Working hours
+- Breaks
+- Available slot calculation
+- Availability APIs
+
+## PHASE 4 — APPOINTMENT SYSTEM
+
+Implement:
+
+- Appointment booking
+- Unique booking references
+- Conflict prevention
+- Patient appointment history
+- Doctor appointment requests
+- Approvals
+- Rejections
+- Cancellation
+- Completion
+- No-show handling
+- Status history
+
+## PHASE 5 — NOTIFICATIONS
+
+Implement:
+
+- Notification generation
+- Notification persistence
+- Notification lists
+- Read/unread behavior
+- Notification badge
+- Email provider abstraction
+- Development email logger
+
+## PHASE 6 — DASHBOARDS AND REPORTS
+
+Implement role-specific dashboards using actual backend data.
+
+Implement:
+
+- Metrics
+- Charts
+- Appointment filters
+- Date ranges
+- Doctor reports
+- Status reports
+- CSV exports
+
+## PHASE 7 — QUALITY AND FINALIZATION
+
+Implement:
+
+- Responsive improvements
+- Accessibility improvements
+- Error handling
+- Testing
+- Security review
+- Seed data
+- README
+- Demo preparation
+
+At the end of each phase:
+
+- List what was implemented.
+- List files created or modified.
+- Explain how to test it.
+- Identify any incomplete functionality.
+- Identify any architectural problems.
+- Do not claim that something works unless it has actually been implemented and verified.
+
+---
+
+# 20. IMPORTANT DEVELOPMENT RULES
+
+1. Do not use Next.js.
+2. Do not replace the required stack.
+3. Do not build only a frontend mockup.
+4. Do not hardcode dashboard metrics.
+5. Do not fake API responses in the final implementation.
+6. Do not use localStorage as a replacement for MongoDB persistence.
+7. Do not store passwords in plain text.
+8. Do not rely on frontend authorization.
+9. Do not allow appointment conflicts.
+10. Do not allow invalid appointment status transitions.
+11. Do not introduce features outside the proposal's scope.
+12. Do not generate huge, unmaintainable files.
+13. Do not duplicate business logic unnecessarily.
+14. Do not silently ignore errors.
+15. Do not claim tests passed if they were not run.
+16. Do not leave major buttons nonfunctional.
+17. Do not use placeholder content where real functionality is expected.
+18. Keep the code understandable enough for a final-year Computer Science student to explain during project defense.
+19. Prioritize correctness, completeness, maintainability, security, and excellent user experience.
+20. Make reasonable engineering decisions independently and explain significant decisions briefly.
+
+---
+
+# 21. FINAL QUALITY EXPECTATION
+
+The final application should look and feel like a professionally developed healthcare appointment platform.
+
+The quality bar is:
+
+- Excellent UI/UX
+- Strong visual consistency
+- Complete role-based experiences
+- Correct backend architecture
+- Real MongoDB persistence
+- Reliable appointment workflows
+- Secure authentication and authorization
+- Correct schedule validation
+- No double-booking
+- Functional notifications
+- Useful reports
+- Responsive design
+- Clear code organization
+- Easy installation and demonstration
+- Good documentation
+- Testable business logic
+
+This is a university final-year project, so the application should not only look impressive. The underlying functionality and technical implementation must be defensible during evaluation.
+
+Begin with **Phase 1: Architecture and Foundation**.
+
+Before writing code, briefly present your architectural plan, folder structure, implementation strategy, and key technical decisions. Then start implementing Phase 1. Do not stop after presenting the plan—continue into actual implementation.

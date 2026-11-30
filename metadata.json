@@ -1,0 +1,6 @@
+{
+  "name": "Oakhaven Medical Centre — Appointment & Management System",
+  "description": "Web-based medical appointment scheduling, doctor availability management, and clinic operations platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
