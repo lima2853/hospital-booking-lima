@@ -350,7 +350,7 @@ export function LandingPage() {
                 <Link to="/login">
                   <Button
                     variant="outline"
-                    className="border-slate-700 bg-slate-900 text-white hover:bg-slate-800 hover:border-slate-600"
+                    className="border-slate-700 bg-slate-800 text-black hover:text-white hover:bg-slate-700 hover:border-slate-600"
                   >
                     Sign In
                   </Button>
