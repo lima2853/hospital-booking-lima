@@ -96,7 +96,7 @@ export function DoctorDirectoryPage() {
         </Card>
 
         {isLoading ? (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {[1, 2, 3, 4].map((n) => (
               <Card key={n}>
                 <SkeletonRows rows={3} />
@@ -118,7 +118,7 @@ export function DoctorDirectoryPage() {
             }}
           />
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {doctors.map((doc: DoctorSummary) => (
               <Card key={doc.id} className="flex flex-col justify-between">
                 <div className="flex items-start gap-4">
@@ -134,7 +134,7 @@ export function DoctorDirectoryPage() {
                     </div>
                   )}
 
-                  <div className="min-w-0 flex-1 space-y-1">
+                  <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h2 className="text-base font-semibold text-slate-950 truncate">
                         {doc.name}
@@ -146,30 +146,25 @@ export function DoctorDirectoryPage() {
                             : 'text-slate-500'
                         }`}
                       >
-                        {doc.availabilityStatus === 'available' ? 'Accepting bookings' : 'Paused'}
+                        {doc.availabilityStatus === 'available' ? 'Available' : 'Paused'}
                       </span>
                     </div>
                     <p className="text-sm font-medium text-sky-800">
                       {doc.specialty} · {doc.qualifications}
                     </p>
                     <p className="text-xs text-slate-500 tabular-nums">
-                      {doc.yearsOfExperience} yrs experience · {doc.consultationDurationMinutes} min slots
+                      {doc.consultationDurationMinutes} min slots
                     </p>
-                    {doc.bio ? (
-                      <p className="pt-1 text-xs leading-relaxed text-slate-600 line-clamp-2">
-                        {doc.bio}
-                      </p>
-                    ) : null}
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                   <div className="flex items-center gap-1.5 text-xs text-slate-600">
                     <Calendar className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                     <span>
                       {doc.workingDays.length > 0
                         ? doc.workingDays.map((d) => SHORT_DAYS[d]).join(' · ')
-                        : 'Schedule not published'}
+                        : 'No hours set'}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">

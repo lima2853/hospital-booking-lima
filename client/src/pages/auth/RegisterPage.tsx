@@ -161,7 +161,7 @@ export function RegisterPage() {
       showToast({
         variant: 'success',
         title: `${createdUser.role.charAt(0).toUpperCase() + createdUser.role.slice(1)} account created`,
-        description: `Welcome to Oakhaven Medical, ${createdUser.name}.`,
+        description: `Welcome to Taranga Hospital, ${createdUser.name}.`,
       });
       navigate(getDefaultDashboardRoute(createdUser.role), { replace: true });
     } catch (error) {
@@ -235,10 +235,10 @@ export function RegisterPage() {
               autoComplete="name"
               placeholder={
                 selectedRole === 'doctor'
-                  ? 'Dr. Sarah Jenkins'
+                  ? 'Dr. Fatoumatta Touray'
                   : selectedRole === 'manager'
-                    ? 'Marcus Vance'
-                    : 'Clara Henderson'
+                    ? 'Alieu Badjie'
+                    : 'Awa Sowe'
               }
               required
               error={errors.name?.message}
@@ -251,10 +251,10 @@ export function RegisterPage() {
               autoComplete="email"
               placeholder={
                 selectedRole === 'doctor'
-                  ? 'dr.jenkins@oakhaven.med'
+                  ? 'dr.touray@taranga.med'
                   : selectedRole === 'manager'
-                    ? 'manager@oakhaven.med'
-                    : 'clara.henderson@example.com'
+                    ? 'manager@taranga.med'
+                    : 'awa.sowe@example.com'
               }
               required
               error={errors.email?.message}
@@ -267,7 +267,7 @@ export function RegisterPage() {
                   label="Phone number"
                   type="tel"
                   autoComplete="tel"
-                  placeholder="+1 555 014 2810"
+                  placeholder="+220 712 4890"
                   error={errors.phone?.message}
                   {...register('phone')}
                 />

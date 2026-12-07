@@ -232,7 +232,7 @@ export function ManagerDoctorsPage() {
             onAction={() => setCreateOpen(true)}
           />
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {doctors.map((doc) => {
               const activeDays = doc.schedules.filter((s) => s.isActive).length;
               return (
@@ -292,7 +292,7 @@ export function ManagerDoctorsPage() {
               label="Full name"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              placeholder="Dr. Hannah Brooks"
+              placeholder="Dr. Binta Drammeh"
               required
             />
             <Input
@@ -300,7 +300,7 @@ export function ManagerDoctorsPage() {
               type="email"
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
-              placeholder="dr.brooks@oakhaven.med"
+              placeholder="dr.drammeh@taranga.med"
               required
             />
           </div>
@@ -316,7 +316,7 @@ export function ManagerDoctorsPage() {
               label="Specialty"
               value={newSpecialty}
               onChange={(e) => setNewSpecialty(e.target.value)}
-              placeholder="Orthopedics"
+              placeholder="Maternal & Antenatal Care"
               required
             />
           </div>

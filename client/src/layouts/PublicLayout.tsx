@@ -25,7 +25,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             to="/"
             className="text-lg font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded"
           >
-            Oakhaven Medical
+            Taranga Hospital
           </Link>
 
           <nav
@@ -138,14 +138,13 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
             <div className="md:col-span-2 space-y-3">
               <p className="font-display text-base font-bold text-slate-950">
-                Oakhaven Medical Centre
+                Taranga Hospital
               </p>
-              <p className="max-w-md text-sm leading-relaxed text-slate-600">
-                Centralized outpatient appointment scheduling and clinical coordination platform for
-                patients, attending specialists, and clinic administration.
+              <p className="max-w-sm text-sm leading-relaxed text-slate-600">
+                Outpatient appointment scheduling and specialist care in The Gambia.
               </p>
               <p className="text-xs text-slate-500">
-                420 Mercer Avenue, Suite 100 · Mon–Sat 08:00–19:00 · +1 (555) 239-4800
+                18 Bertil Harding Highway, Kanifing, The Gambia · Mon–Sat 08:00–19:00 · +220 449 6200
               </p>
             </div>
             <div className="space-y-2.5">
@@ -190,7 +189,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} Oakhaven Medical Centre. Academic Demonstration System.</p>
+            <p>© {new Date().getFullYear()} Taranga Hospital. Academic Demonstration System.</p>
             <p>Appointment Management Scope Only · Fictional Clinic Records</p>
           </div>
         </div>

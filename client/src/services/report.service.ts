@@ -65,7 +65,7 @@ export async function downloadAppointmentsCsv(filters?: {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = `oakhaven-appointments-${new Date().toISOString().slice(0, 10)}.csv`;
+  anchor.download = `taranga-appointments-${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();

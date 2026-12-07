@@ -1,14 +1,14 @@
-# Oakhaven Medical Centre — Web-Based Medical Appointment & Management System
+# Taranga Hospital — Web-Based Medical Appointment & Management System
 
-A full-stack outpatient medical appointment scheduling, verification, and clinic administration platform built with **React + TypeScript + Vite + Tailwind CSS v4** and **Node.js + Express.js + MongoDB (Mongoose)**.
+A full-stack outpatient medical appointment scheduling, verification, and hospital administration platform built with **React + TypeScript + Vite + Tailwind CSS v4** and **Node.js + Express.js + MongoDB (Mongoose)**.
 
 ---
 
 ## 1. Project Overview & Problem Statement
 
-Outpatient medical clinics often rely on manual phone queues, spreadsheets, or disconnected booking forms, leading to double-booked physician slots, unverified walk-ins, missed appointments, and delayed status communication.
+Outpatient hospital clinics often rely on manual phone queues, spreadsheets, or disconnected booking forms, leading to double-booked physician slots, unverified walk-ins, missed appointments, and delayed status communication.
 
-**Oakhaven Medical Centre** solves these operational bottlenecks through a unified, role-based web portal that coordinates:
+**Taranga Hospital** solves these operational bottlenecks through a unified, role-based web portal that coordinates:
 - Real-time slot computation derived directly from physician working schedules, break windows, and daily limits
 - Unique, human-readable booking references (`MED-YYYY-XXXXXX`) for check-in verification and audit tracking
 - Strict 6-state appointment lifecycle governance (`Pending`, `Approved`, `Rejected`, `Cancelled`, `Completed`, `No-show`)
@@ -146,12 +146,14 @@ npm run seed:reset
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **Patient** | `patient@oakhaven.med` | `DemoUser123!` |
-| **Doctor (Cardiology)** | `dr.jenkins@oakhaven.med` | `DemoUser123!` |
-| **Doctor (Pediatrics)** | `dr.thorne@oakhaven.med` | `DemoUser123!` |
-| **Doctor (Dermatology)** | `dr.adeyemi@oakhaven.med` | `DemoUser123!` |
-| **Doctor (General Practice)** | `dr.patel@oakhaven.med` | `DemoUser123!` |
-| **Clinic Manager** | `manager@oakhaven.med` | `DemoUser123!` |
+| **Patient (Awa Sowe)** | `patient@taranga.med` | `DemoUser123!` |
+| **Doctor — Cardiology (Dr. Fatoumatta Touray)** | `dr.touray@taranga.med` | `DemoUser123!` |
+| **Doctor — Pediatrics (Dr. Lamin Jallow)** | `dr.jallow@taranga.med` | `DemoUser123!` |
+| **Doctor — Maternal & Antenatal Care (Dr. Mariama Njie)** | `dr.njie@taranga.med` | `DemoUser123!` |
+| **Doctor — Medical Consultations & Reports (Dr. Ebrima Ceesay)** | `dr.ceesay@taranga.med` | `DemoUser123!` |
+| **Doctor — Optical & Eye Care (Dr. Modou Bojang)** | `dr.bojang@taranga.med` | `DemoUser123!` |
+| **Doctor — Diagnostic Laboratory & Examinations (Dr. Isatou Sanneh)** | `dr.sanneh@taranga.med` | `DemoUser123!` |
+| **Clinic Manager (Alieu Badjie)** | `manager@taranga.med` | `DemoUser123!` |
 
 One-click **Demo Patient / Demo Doctor / Demo Manager** fill buttons are also provided on `/login`.
 

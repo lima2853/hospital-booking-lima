@@ -30,8 +30,8 @@ export async function createNotification(input: {
     if (recipient?.email) {
       void dispatchNotificationEmail({
         to: recipient.email,
-        subject: `[Oakhaven Medical] ${input.title}`,
-        text: `Hello ${recipient.name},\n\n${input.message}\n\nOakhaven Medical Centre`,
+        subject: `[Taranga Hospital] ${input.title}`,
+        text: `Hello ${recipient.name},\n\n${input.message}\n\nTaranga Hospital`,
       });
     }
   }

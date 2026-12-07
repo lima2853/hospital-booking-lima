@@ -24,6 +24,6 @@ export const env = {
     secure: process.env.SMTP_SECURE === 'true',
     user: process.env.SMTP_USER?.trim() || '',
     pass: process.env.SMTP_PASS?.trim() || '',
-    from: process.env.SMTP_FROM?.trim() || 'Oakhaven Medical Centre <no-reply@oakhaven.med>',
+    from: process.env.SMTP_FROM?.trim() || 'Taranga Hospital <no-reply@taranga.med>',
   },
 } as const;

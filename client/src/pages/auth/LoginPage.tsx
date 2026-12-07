@@ -64,9 +64,9 @@ export function LoginPage() {
 
   const fillDemoCredentials = (role: UserRole) => {
     const emailMap: Record<UserRole, string> = {
-      patient: 'patient@oakhaven.med',
-      doctor: 'dr.jenkins@oakhaven.med',
-      manager: 'manager@oakhaven.med',
+      patient: 'patient@taranga.med',
+      doctor: 'dr.touray@taranga.med',
+      manager: 'manager@taranga.med',
     };
     setSelectedRole(role);
     setValue('email', emailMap[role], { shouldValidate: true });
@@ -107,7 +107,7 @@ export function LoginPage() {
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
-            Sign in to Oakhaven Medical
+            Sign in to Taranga Hospital
           </h1>
           <p className="mt-1.5 text-sm text-slate-600">{ROLE_SUBTITLES[selectedRole]}</p>
         </div>
@@ -140,9 +140,9 @@ export function LoginPage() {
               autoComplete="email"
               placeholder={
                 selectedRole === 'doctor'
-                  ? 'doctor@oakhaven.med'
+                  ? 'doctor@taranga.med'
                   : selectedRole === 'manager'
-                    ? 'manager@oakhaven.med'
+                    ? 'manager@taranga.med'
                     : 'name@example.com'
               }
               required

@@ -36,10 +36,10 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
 
   it('POST /api/v1/auth/register creates a patient with hashed password and ignores role escalation', async () => {
     const res = await request(app).post('/api/v1/auth/register').send({
-      name: 'Clara Henderson',
-      email: 'clara@example.com',
+      name: 'Awa Sowe',
+      email: 'awa@example.com',
       password: 'Password123',
-      phone: '+1 555 010 9988',
+      phone: '+220 712 4810',
       role: 'manager', // Attempted privilege escalation should be ignored
     });
 
@@ -49,7 +49,7 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
     expect(res.body.data.user.passwordHash).toBeUndefined();
     expect(res.headers['set-cookie']).toBeDefined();
 
-    const dbUser = await User.findOne({ email: 'clara@example.com' }).select('+passwordHash');
+    const dbUser = await User.findOne({ email: 'awa@example.com' }).select('+passwordHash');
     expect(dbUser).not.toBeNull();
     expect(dbUser!.passwordHash).not.toBe('Password123');
     expect(dbUser!.passwordHash.startsWith('$2')).toBe(true);
@@ -57,8 +57,8 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
 
   it('POST /api/v1/auth/register-staff creates doctor (with DoctorProfile) and manager accounts', async () => {
     const docRes = await request(app).post('/api/v1/auth/register-staff').send({
-      name: 'Dr. Sarah Jenkins',
-      email: 'dr.jenkins@oakhaven.med',
+      name: 'Dr. Fatoumatta Touray',
+      email: 'dr.touray@taranga.med',
       password: 'Password123',
       role: 'doctor',
       specialty: 'Cardiology',
@@ -71,8 +71,8 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
     expect(docRes.body.data.user.profile?.specialty).toBe('Cardiology');
 
     const mgrRes = await request(app).post('/api/v1/auth/register-staff').send({
-      name: 'Marcus Vance',
-      email: 'manager@oakhaven.med',
+      name: 'Alieu Badjie',
+      email: 'manager@taranga.med',
       password: 'Password123',
       role: 'manager',
     });
@@ -83,14 +83,14 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
 
   it('rejects duplicate email registration with 409', async () => {
     await request(app).post('/api/v1/auth/register').send({
-      name: 'Clara Henderson',
-      email: 'clara@example.com',
+      name: 'Awa Sowe',
+      email: 'awa@example.com',
       password: 'Password123',
     });
 
     const dupRes = await request(app).post('/api/v1/auth/register').send({
-      name: 'Clara Two',
-      email: 'clara@example.com',
+      name: 'Awa Two',
+      email: 'awa@example.com',
       password: 'Password123',
     });
 

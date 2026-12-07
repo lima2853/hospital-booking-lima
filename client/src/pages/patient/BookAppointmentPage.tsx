@@ -179,11 +179,7 @@ export function BookAppointmentPage() {
       breadcrumb="Patient Portal / Book Appointment"
     >
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card
-          title="Select Specialist & Date"
-          description="Available slots update dynamically from the physician’s live schedule"
-          className="lg:col-span-2"
-        >
+        <Card title="Select Specialist & Date" className="lg:col-span-2">
           {isDoctorsLoading ? (
             <SkeletonRows rows={4} />
           ) : doctors.length === 0 ? (
@@ -324,26 +320,19 @@ export function BookAppointmentPage() {
           )}
         </Card>
 
-        <Card title="Booking Policy" description="Before submitting your request">
-          <ul className="space-y-3 text-xs leading-relaxed text-slate-600">
-            <li className="flex items-start gap-2">
+        <Card title="Booking Notes">
+          <ul className="space-y-4 text-xs leading-relaxed text-slate-600">
+            <li className="flex items-start gap-2.5">
               <Calendar className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                Submitted requests start as <strong>Pending</strong> until confirmed by your
-                physician or clinic administration.
-              </span>
+              <span>Requests enter Pending until approved.</span>
             </li>
-            <li className="flex items-start gap-2">
+            <li className="flex items-start gap-2.5">
               <Clock className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                Reserved slots are locked automatically to prevent double-booking conflicts.
-              </span>
+              <span>Selected slots are reserved automatically.</span>
             </li>
-            <li className="flex items-start gap-2">
+            <li className="flex items-start gap-2.5">
               <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                Approved appointments must be cancelled at least 12 hours prior to start time.
-              </span>
+              <span>Cancellations require 12 hours notice.</span>
             </li>
           </ul>
         </Card>

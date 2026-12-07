@@ -22,7 +22,7 @@ export async function connectDatabase(overrideUri?: string): Promise<typeof mong
     if (!uri) {
       memoryServer = await MongoMemoryServer.create({
         instance: {
-          dbName: 'oakhaven_medical',
+          dbName: 'taranga_hospital',
         },
       });
       uri = memoryServer.getUri();

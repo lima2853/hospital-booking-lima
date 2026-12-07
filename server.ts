@@ -14,49 +14,44 @@ async function startServer(): Promise<void> {
     await seedDatabase();
   })();
 
-  // Log startup initialization errors cleanly rather than silently swallowing them
   readyPromise.catch((error) => {
     logger.error('Database initialization failed', {
       message: error instanceof Error ? error.message : String(error),
     });
   });
 
-  const app = createApiApp();
+  const app = createApiApp(() => readyPromise);
 
-  // Ensure DB & seed data are ready before handling non-health API requests
-  app.use('/api/v1', async (req, _res, next) => {
-    if (req.path === '/health') {
-      next();
-      return;
-    }
-    try {
-      await readyPromise;
-      next();
-    } catch (error) {
-      next(error);
-    }
-  });
+  const distDir = path.resolve(import.meta.dirname, 'dist');
+  const distIndex = path.join(distDir, 'index.html');
+  const hasDistBundle = fs.existsSync(distIndex);
 
-  if (!env.isProd) {
+  // Serve Vite dev middleware when invoked via `npm run dev` (or when dist/index.html is absent),
+  // and serve the built dist/ bundle when running `npm start` / production.
+  const isDevLifecycle =
+    process.env.npm_lifecycle_event === 'dev' ||
+    (process.env.NODE_ENV === 'development' && process.env.npm_lifecycle_event !== 'start');
+  const serveProductionDist = hasDistBundle && (env.isProd || !isDevLifecycle);
+
+  if (!serveProductionDist) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
-    if (fs.existsSync(distDir)) {
-      app.use(express.static(distDir));
-      app.get('*', (_req, res) => {
-        res.sendFile(path.join(distDir, 'index.html'));
-      });
-    }
+    app.use(express.static(distDir));
+    app.get('*', (_req, res) => {
+      res.sendFile(distIndex);
+    });
   }
 
   attachApiErrorHandler(app);
 
   app.listen(env.port, '0.0.0.0', () => {
-    logger.info(`Oakhaven Medical server running on http://0.0.0.0:${env.port}`);
+    logger.info(`Taranga Hospital server running on http://0.0.0.0:${env.port}`, {
+      mode: serveProductionDist ? 'production-dist' : 'vite-dev',
+    });
   });
 }
 

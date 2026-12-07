@@ -113,7 +113,7 @@ export function AppShellLayout({
       <div>
         <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
           <Link to="/" className="text-base font-bold tracking-tight text-white whitespace-nowrap">
-            Oakhaven Medical
+            Taranga Hospital
           </Link>
           <button
             type="button"

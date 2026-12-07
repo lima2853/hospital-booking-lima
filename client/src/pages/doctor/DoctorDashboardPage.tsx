@@ -100,17 +100,16 @@ export function DoctorDashboardPage() {
       ) : isError || !data ? (
         <ErrorState onRetry={() => void refetch()} />
       ) : (
-        <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-8">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <Card>
               <div className="flex items-center justify-between">
                 <p className="text-xs font-medium text-slate-500">Today’s Clinic List</p>
                 <Calendar className="h-4 w-4 text-sky-700" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-950 tabular-nums">
+              <p className="mt-3 text-2xl font-bold text-slate-950 tabular-nums">
                 {data.metrics.todayCount}
               </p>
-              <p className="mt-1 text-xs text-slate-500 tabular-nums">{data.today}</p>
             </Card>
 
             <Card>
@@ -118,10 +117,9 @@ export function DoctorDashboardPage() {
                 <p className="text-xs font-medium text-slate-500">Pending Approval</p>
                 <Clock className="h-4 w-4 text-amber-600" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-950 tabular-nums">
+              <p className="mt-3 text-2xl font-bold text-slate-950 tabular-nums">
                 {data.metrics.pendingCount}
               </p>
-              <p className="mt-1 text-xs text-slate-500">Requests awaiting decision</p>
             </Card>
 
             <Card>
@@ -129,10 +127,9 @@ export function DoctorDashboardPage() {
                 <p className="text-xs font-medium text-slate-500">Approved Queue</p>
                 <UserCheck className="h-4 w-4 text-sky-700" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-950 tabular-nums">
+              <p className="mt-3 text-2xl font-bold text-slate-950 tabular-nums">
                 {data.metrics.approvedCount}
               </p>
-              <p className="mt-1 text-xs text-slate-500">Confirmed consultations</p>
             </Card>
 
             <Card>
@@ -140,11 +137,8 @@ export function DoctorDashboardPage() {
                 <p className="text-xs font-medium text-slate-500">Completed Visits</p>
                 <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-950 tabular-nums">
+              <p className="mt-3 text-2xl font-bold text-slate-950 tabular-nums">
                 {data.metrics.completedCount}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                {data.metrics.noShowCount} recorded no-shows
               </p>
             </Card>
           </div>
@@ -152,7 +146,6 @@ export function DoctorDashboardPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             <Card
               title="Pending Approval Queue"
-              description="Review new patient appointment requests"
               headerAction={
                 <Link
                   to="/doctor/appointments"
@@ -165,12 +158,12 @@ export function DoctorDashboardPage() {
               {data.pendingRequests.length === 0 ? (
                 <EmptyState
                   title="No pending requests"
-                  description="All incoming appointment requests have been reviewed."
+                  description="All incoming requests have been reviewed."
                 />
               ) : (
                 <div className="divide-y divide-slate-100">
                   {data.pendingRequests.map((appt) => (
-                    <div key={appt._id} className="py-3.5 first:pt-0 last:pb-0 space-y-2">
+                    <div key={appt._id} className="py-4 first:pt-0 last:pb-0 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2">
@@ -216,7 +209,6 @@ export function DoctorDashboardPage() {
 
             <Card
               title="Today’s Schedule"
-              description={`Consultations scheduled for ${data.today}`}
               headerAction={
                 <Link
                   to="/doctor/schedule"
@@ -228,8 +220,8 @@ export function DoctorDashboardPage() {
             >
               {data.todaysAppointments.length === 0 ? (
                 <EmptyState
-                  title="No appointments scheduled today"
-                  description="Check your upcoming bookings or weekly clinic schedule."
+                  title="No appointments today"
+                  description="Check your upcoming queue or weekly schedule."
                 />
               ) : (
                 <div className="divide-y divide-slate-100">

@@ -49,25 +49,25 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
 
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
 
-  // 1. Manager
+  // 1. Clinic Manager
   const manager = await User.create({
-    name: 'Marcus Vance',
-    email: 'manager@oakhaven.med',
+    name: 'Alieu Badjie',
+    email: 'manager@taranga.med',
     passwordHash,
     role: 'manager',
     accountStatus: 'active',
   });
 
-  // 2. Doctors
+  // 2. Doctors (Gambian physicians across clinic departments)
   const doctorSeeds = [
     {
-      name: 'Dr. Sarah Jenkins',
-      email: 'dr.jenkins@oakhaven.med',
+      name: 'Dr. Fatoumatta Touray',
+      email: 'dr.touray@taranga.med',
       specialty: 'Cardiology',
       qualifications: 'MD, FACC',
       yearsOfExperience: 14,
       duration: 30,
-      bio: 'Senior cardiologist specializing in preventive cardiovascular consultations and outpatient rhythm follow-ups.',
+      bio: 'Senior cardiologist specializing in preventive cardiovascular consultations, hypertension reviews, and outpatient rhythm follow-ups.',
       avatarUrl: '/src/assets/images/doctor_cardiology_1796048632559.jpg',
       days: [1, 2, 3, 4, 5],
       startTime: '08:30',
@@ -75,13 +75,13 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
       breaks: [{ startTime: '12:30', endTime: '13:30' }],
     },
     {
-      name: 'Dr. Elias Thorne',
-      email: 'dr.thorne@oakhaven.med',
+      name: 'Dr. Lamin Jallow',
+      email: 'dr.jallow@taranga.med',
       specialty: 'Pediatrics',
       qualifications: 'MD, FAAP',
       yearsOfExperience: 11,
       duration: 30,
-      bio: 'Attending pediatrician focused on child wellness visits, developmental milestones, and family care.',
+      bio: 'Attending pediatrician focused on child wellness visits, immunization reviews, developmental milestones, and family care.',
       avatarUrl: '/src/assets/images/doctor_pediatrics_1796048633170.jpg',
       days: [1, 2, 3, 4, 5],
       startTime: '09:00',
@@ -89,32 +89,60 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
       breaks: [{ startTime: '13:00', endTime: '14:00' }],
     },
     {
-      name: 'Dr. Maya Adeyemi',
-      email: 'dr.adeyemi@oakhaven.med',
-      specialty: 'Dermatology',
-      qualifications: 'MD, Board Certified',
-      yearsOfExperience: 9,
-      duration: 20,
-      bio: 'Clinical dermatologist providing structured outpatient skin assessments and follow-up care.',
+      name: 'Dr. Mariama Njie',
+      email: 'dr.njie@taranga.med',
+      specialty: 'Maternal & Antenatal Care',
+      qualifications: 'MD, FWACS',
+      yearsOfExperience: 10,
+      duration: 30,
+      bio: 'Obstetrics and maternal health specialist providing antenatal checkups, pregnancy wellness monitoring, and postnatal reviews.',
       avatarUrl: '/src/assets/images/doctor_dermatology_1796048634259.jpg',
       days: [1, 2, 3, 4, 5, 6],
       startTime: '08:00',
-      endTime: '15:00',
-      breaks: [{ startTime: '12:00', endTime: '12:40' }],
+      endTime: '15:30',
+      breaks: [{ startTime: '12:00', endTime: '13:00' }],
     },
     {
-      name: 'Dr. Arthur Patel',
-      email: 'dr.patel@oakhaven.med',
-      specialty: 'General Practice',
+      name: 'Dr. Ebrima Ceesay',
+      email: 'dr.ceesay@taranga.med',
+      specialty: 'Medical Consultations & Reports',
       qualifications: 'MBBS, MRCGP',
-      yearsOfExperience: 16,
+      yearsOfExperience: 15,
       duration: 20,
-      bio: 'Lead primary care physician managing general outpatient appointments and specialist referrals.',
+      bio: 'Lead consulting physician conducting general clinical evaluations, physical checkups, official medical reports, and specialist referrals.',
       avatarUrl: '',
       days: [1, 2, 3, 4, 5, 6],
       startTime: '08:00',
       endTime: '17:00',
       breaks: [{ startTime: '12:20', endTime: '13:20' }],
+    },
+    {
+      name: 'Dr. Modou Bojang',
+      email: 'dr.bojang@taranga.med',
+      specialty: 'Optical & Eye Care',
+      qualifications: 'MD, Ophth',
+      yearsOfExperience: 9,
+      duration: 25,
+      bio: 'Clinical optometrist and eye care specialist conducting vision acuity testing, retinal screenings, and optical consultations.',
+      avatarUrl: '',
+      days: [1, 2, 3, 4, 5],
+      startTime: '08:30',
+      endTime: '16:00',
+      breaks: [{ startTime: '12:30', endTime: '13:30' }],
+    },
+    {
+      name: 'Dr. Isatou Sanneh',
+      email: 'dr.sanneh@taranga.med',
+      specialty: 'Diagnostic Laboratory & Examinations',
+      qualifications: 'MBBS, MSc Path',
+      yearsOfExperience: 12,
+      duration: 20,
+      bio: 'Clinical laboratory physician overseeing diagnostic blood work, specimen examinations, screening panels, and lab report reviews.',
+      avatarUrl: '',
+      days: [1, 2, 3, 4, 5, 6],
+      startTime: '08:00',
+      endTime: '16:00',
+      breaks: [{ startTime: '12:00', endTime: '12:40' }],
     },
   ];
 
@@ -166,32 +194,32 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
   // 3. Patients
   const patientSeeds = [
     {
-      name: 'Clara Henderson',
-      email: 'patient@oakhaven.med',
-      phone: '+1 555 014 2810',
+      name: 'Awa Sowe',
+      email: 'patient@taranga.med',
+      phone: '+220 712 4810',
       gender: 'female' as const,
-      address: '118 Elmwood Terrace, Apt 4B',
+      address: '18 Bertil Harding Highway, Bakau',
     },
     {
-      name: 'Daniel Brooks',
-      email: 'daniel.brooks@example.com',
-      phone: '+1 555 019 3341',
+      name: 'Ousman Cham',
+      email: 'ousman.cham@example.com',
+      phone: '+220 984 3341',
       gender: 'male' as const,
-      address: '74 Cedar Lane',
+      address: '18 Bertil Harding Highway, Kanifing',
     },
     {
-      name: 'Nadia Al-Mansoor',
-      email: 'nadia.mansoor@example.com',
-      phone: '+1 555 017 8824',
+      name: 'Kumba Darboe',
+      email: 'kumba.darboe@example.com',
+      phone: '+220 345 8824',
       gender: 'female' as const,
-      address: '291 Birchwood Ave',
+      address: '14 Kombo Sillah Drive, Serrekunda',
     },
     {
-      name: 'Samuel Osei',
-      email: 'samuel.osei@example.com',
-      phone: '+1 555 012 7703',
+      name: 'Momodou Bah',
+      email: 'momodou.bah@example.com',
+      phone: '+220 621 7703',
       gender: 'male' as const,
-      address: '804 Harbor View Rd',
+      address: '90 Banjul Road, Brusubi',
     },
   ];
 
@@ -213,7 +241,7 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
     createdPatients.push({ id: pUser._id, name: p.name });
   }
 
-  // 4. Appointments across all statuses
+  // 4. Appointments across all statuses and clinic departments
   const now = new Date();
   const futureDay1 = nextWeekdayDate(now, 1, [1, 2, 3, 4, 5]);
   const futureDay2 = nextWeekdayDate(now, 2, [1, 2, 3, 4, 5]);
@@ -239,29 +267,29 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
       doctorUserId: createdDoctors[2].userId,
       date: futureDay2,
       startTime: '10:00',
-      endTime: '10:20',
+      endTime: '10:30',
       status: 'Pending' as const,
-      reason: 'Routine dermatology check-up',
+      reason: 'Scheduled second-trimester antenatal wellness visit',
     },
     {
       patient: createdPatients[1].id,
-      doctor: createdDoctors[0].doctorId,
-      doctorUserId: createdDoctors[0].userId,
+      doctor: createdDoctors[4].doctorId,
+      doctorUserId: createdDoctors[4].userId,
       date: futureDay1,
-      startTime: '10:30',
-      endTime: '11:00',
+      startTime: '10:10',
+      endTime: '10:35',
       status: 'Pending' as const,
-      reason: 'Pre-travel cardiac clearance check',
+      reason: 'Comprehensive optical screening and visual acuity test',
     },
     {
       patient: createdPatients[2].id,
-      doctor: createdDoctors[1].doctorId,
-      doctorUserId: createdDoctors[1].userId,
+      doctor: createdDoctors[5].doctorId,
+      doctorUserId: createdDoctors[5].userId,
       date: futureDay3,
-      startTime: '11:00',
-      endTime: '11:30',
+      startTime: '09:00',
+      endTime: '09:20',
       status: 'Approved' as const,
-      reason: 'Pediatric annual wellness review',
+      reason: 'Full blood panel laboratory examination and diagnostic review',
     },
     {
       patient: createdPatients[0].id,
@@ -271,7 +299,7 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
       startTime: '09:00',
       endTime: '09:20',
       status: 'Completed' as const,
-      reason: 'General wellness consultation',
+      reason: 'Full medical consultation and employment fitness report',
     },
     {
       patient: createdPatients[1].id,
@@ -281,7 +309,7 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
       startTime: '14:00',
       endTime: '14:20',
       status: 'Completed' as const,
-      reason: 'Follow-up consultation',
+      reason: 'Follow-up general checkup and travel medical certificate',
     },
     {
       patient: createdPatients[2].id,
@@ -289,9 +317,9 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
       doctorUserId: createdDoctors[2].userId,
       date: pastDay2,
       startTime: '11:00',
-      endTime: '11:20',
+      endTime: '11:30',
       status: 'Cancelled' as const,
-      reason: 'Consultation rescheduled by patient',
+      reason: 'Maternal check-up rescheduled by patient',
     },
     {
       patient: createdPatients[3].id,
@@ -301,8 +329,8 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
       startTime: '14:30',
       endTime: '15:00',
       status: 'Rejected' as const,
-      reason: 'Requested specialist slot unavailable due to clinic conference',
-      rejectionReason: 'Specialist attending regional cardiology symposium; please rebook next week.',
+      reason: 'Requested cardiology slot unavailable due to regional clinic rounds',
+      rejectionReason: 'Physician conducting hospital outreach rounds; please rebook next week.',
     },
     {
       patient: createdPatients[3].id,
@@ -312,7 +340,7 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
       startTime: '15:00',
       endTime: '15:30',
       status: 'No-show' as const,
-      reason: 'Pediatric follow-up visit',
+      reason: 'Pediatric immunization and wellness follow-up visit',
     },
   ];
 
@@ -393,6 +421,6 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
     }
   }
 
-  logger.info('Seeded Oakhaven Medical demonstration dataset');
+  logger.info('Seeded Taranga Hospital demonstration dataset');
   return { seeded: true };
 }

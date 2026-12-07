@@ -169,7 +169,7 @@ export async function loginUser(
   if (user.accountStatus !== 'active') {
     throw new ApiError(
       403,
-      'Your account is currently inactive. Please contact Oakhaven Medical administration.'
+      'Your account is currently inactive. Please contact Taranga Hospital administration.'
     );
   }
 

@@ -4,7 +4,7 @@ import { env } from '../config/env.ts';
 import { User, type UserRole } from '../models/User.model.ts';
 import { ApiError } from '../utils/ApiError.ts';
 
-export const AUTH_COOKIE_NAME = 'oakhaven_token';
+export const AUTH_COOKIE_NAME = 'taranga_token';
 
 export interface AuthenticatedUser {
   id: string;

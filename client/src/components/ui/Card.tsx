@@ -11,9 +11,9 @@ interface CardProps {
 
 const paddingMap = {
   none: '',
-  sm: 'p-4',
-  md: 'p-6',
-  lg: 'p-8',
+  sm: 'p-5',
+  md: 'p-6 sm:p-7',
+  lg: 'p-8 sm:p-9',
 };
 
 export function Card({
@@ -29,7 +29,7 @@ export function Card({
       className={`rounded-xl border border-slate-200 bg-white ${paddingMap[padding]} ${className}`}
     >
       {title ? (
-        <div className="mb-4">
+        <div className="mb-5">
           <CardHeader title={title} subtitle={description} action={headerAction} />
         </div>
       ) : null}

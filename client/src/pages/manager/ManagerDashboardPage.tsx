@@ -53,8 +53,8 @@ export function ManagerDashboardPage() {
       ) : isError || !data ? (
         <ErrorState onRetry={() => void refetch()} />
       ) : (
-        <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-8">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <Card>
               <div className="flex items-center justify-between">
                 <p className="text-xs font-medium text-slate-500">Total Appointments</p>
@@ -115,10 +115,7 @@ export function ManagerDashboardPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <Card
-              title="Status Distribution"
-              description="Clinic-wide booking outcomes across all appointments"
-            >
+            <Card title="Status Distribution">
               <div className="space-y-3">
                 {(Object.keys(data.statusCounts) as AppointmentStatus[]).map((status) => {
                   const count = data.statusCounts[status] || 0;
@@ -148,7 +145,6 @@ export function ManagerDashboardPage() {
 
             <Card
               title="Physician Workload"
-              description="Appointment volume and outcomes per specialist"
               headerAction={
                 <Link
                   to="/manager/doctors"
@@ -200,8 +196,7 @@ export function ManagerDashboardPage() {
           </div>
 
           <Card
-            title="Recent Clinic Activity"
-            description="Latest booking submissions and updates"
+            title="Recent Hospital Activity"
             headerAction={
               <Link
                 to="/manager/appointments"
