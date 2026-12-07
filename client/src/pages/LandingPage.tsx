@@ -159,7 +159,7 @@ export function LandingPage() {
             <div className="lg:col-span-6">
               <div className="h-72 sm:h-96 lg:h-full min-h-[340px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                 <ResilientImage
-                  src="/src/assets/images/hero_medical_centre_1796048632212.jpg"
+                  src="/src/assets/images/hero_taranga_hospital_1796660515090.jpg"
                   alt="Taranga Hospital sunlit outpatient reception atrium"
                   fallbackTitle="Taranga Hospital"
                   className="h-full w-full object-cover"
