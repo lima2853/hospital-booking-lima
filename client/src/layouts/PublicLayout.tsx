@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Button } from '../components/ui/Button';
+import { TerangaLogo } from '../components/ui/TerangaLogo';
 import { getDefaultDashboardRoute, useAuth } from '../context/AuthContext';
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -23,9 +24,10 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="text-lg font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded"
+            className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded"
+            aria-label="Teranga Hospital home"
           >
-            Taranga Hospital
+            <TerangaLogo variant="horizontal" theme="light" markClassName="h-10 w-auto shrink-0" />
           </Link>
 
           <nav
@@ -137,9 +139,12 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
             <div className="md:col-span-2 space-y-3">
-              <p className="font-display text-base font-bold text-slate-950">
-                Taranga Hospital
-              </p>
+              <TerangaLogo
+                variant="horizontal"
+                theme="light"
+                showTagline
+                markClassName="h-14 w-auto shrink-0"
+              />
               <p className="max-w-sm text-sm leading-relaxed text-slate-600">
                 Outpatient appointment scheduling and specialist care in The Gambia.
               </p>
@@ -189,7 +194,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} Taranga Hospital. Academic Demonstration System.</p>
+            <p>© {new Date().getFullYear()} Teranga Hospital. Academic Demonstration System.</p>
             <p>Appointment Management Scope Only · Fictional Clinic Records</p>
           </div>
         </div>

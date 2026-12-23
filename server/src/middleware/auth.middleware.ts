@@ -4,7 +4,7 @@ import { env } from '../config/env';
 import { User, type UserRole } from '../models/User.model';
 import { ApiError } from '../utils/ApiError';
 
-export const AUTH_COOKIE_NAME = 'taranga_token';
+export const AUTH_COOKIE_NAME = 'teranga_token';
 
 export interface AuthenticatedUser {
   id: string;

@@ -58,7 +58,7 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
   it('POST /api/v1/auth/register-staff creates doctor (with DoctorProfile) and manager accounts', async () => {
     const docRes = await request(app).post('/api/v1/auth/register-staff').send({
       name: 'Dr. Fatoumatta Touray',
-      email: 'dr.touray@taranga.med',
+      email: 'dr.touray@teranga.med',
       password: 'Password123',
       role: 'doctor',
       specialty: 'Cardiology',
@@ -72,7 +72,7 @@ describe('Phase 1 — Foundation, Health & Authentication API', () => {
 
     const mgrRes = await request(app).post('/api/v1/auth/register-staff').send({
       name: 'Alieu Badjie',
-      email: 'manager@taranga.med',
+      email: 'manager@teranga.med',
       password: 'Password123',
       role: 'manager',
     });

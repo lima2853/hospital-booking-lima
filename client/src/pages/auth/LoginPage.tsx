@@ -3,12 +3,12 @@ import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ShieldCheck } from 'lucide-react';
 import { PublicLayout } from '../../layouts/PublicLayout';
 import { Card } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { RoleToggle } from '../../components/auth/RoleToggle';
+import { TerangaLogoMark } from '../../components/ui/TerangaLogo';
 import { getDefaultDashboardRoute, useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { ApiClientError } from '../../services/api';
@@ -64,9 +64,9 @@ export function LoginPage() {
 
   const fillDemoCredentials = (role: UserRole) => {
     const emailMap: Record<UserRole, string> = {
-      patient: 'patient@taranga.med',
-      doctor: 'dr.touray@taranga.med',
-      manager: 'manager@taranga.med',
+      patient: 'patient@teranga.med',
+      doctor: 'dr.touray@teranga.med',
+      manager: 'manager@teranga.med',
     };
     setSelectedRole(role);
     setValue('email', emailMap[role], { shouldValidate: true });
@@ -103,11 +103,9 @@ export function LoginPage() {
     <PublicLayout>
       <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-12 sm:px-6">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-sky-700">
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-          </div>
+          <TerangaLogoMark className="mx-auto mb-3 h-16 w-auto" title="Teranga Hospital" />
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
-            Sign in to Taranga Hospital
+            Sign in to Teranga Hospital
           </h1>
           <p className="mt-1.5 text-sm text-slate-600">{ROLE_SUBTITLES[selectedRole]}</p>
         </div>
@@ -140,9 +138,9 @@ export function LoginPage() {
               autoComplete="email"
               placeholder={
                 selectedRole === 'doctor'
-                  ? 'doctor@taranga.med'
+                  ? 'doctor@teranga.med'
                   : selectedRole === 'manager'
-                    ? 'manager@taranga.med'
+                    ? 'manager@teranga.med'
                     : 'name@example.com'
               }
               required

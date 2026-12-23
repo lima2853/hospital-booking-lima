@@ -3,11 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { KeyRound } from 'lucide-react';
 import { PublicLayout } from '../../layouts/PublicLayout';
 import { Card } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
+import { TerangaLogoMark } from '../../components/ui/TerangaLogo';
 import {
   requestPasswordResetEmail,
   resetAccountPassword,
@@ -86,9 +86,7 @@ export function ForgotPasswordPage() {
     <PublicLayout>
       <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-14 sm:px-6">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-sky-700">
-            <KeyRound className="h-5 w-5" aria-hidden="true" />
-          </div>
+          <TerangaLogoMark className="mx-auto mb-3 h-16 w-auto" title="Teranga Hospital" />
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
             {step === 'request' ? 'Reset your password' : 'Set a new password'}
           </h1>

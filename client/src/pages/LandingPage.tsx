@@ -26,21 +26,21 @@ const FEATURED_SPECIALISTS: FeaturedSpecialist[] = [
     specialty: 'Cardiology',
     qualifications: 'MD, FACC',
     availability: 'Mon–Fri · 08:30–16:30',
-    imageSrc: '/src/assets/images/doctor_cardiology_1796048632559.jpg',
+    imageSrc: '/src/assets/images/doctor_fatoumatta_fixed_1798039987788.jpg',
   },
   {
     name: 'Dr. Lamin Jallow',
     specialty: 'Pediatrics',
     qualifications: 'MD, FAAP',
     availability: 'Mon–Fri · 09:00–17:00',
-    imageSrc: '/src/assets/images/doctor_pediatrics_1796048633170.jpg',
+    imageSrc: '/src/assets/images/doctor_lamin_pediatrics_1798039962136.jpg',
   },
   {
     name: 'Dr. Mariama Njie',
     specialty: 'Maternal & Antenatal Care',
     qualifications: 'MD, FWACS',
     availability: 'Mon–Sat · 08:00–15:30',
-    imageSrc: '/src/assets/images/doctor_dermatology_1796048634259.jpg',
+    imageSrc: '/src/assets/images/doctor_mariama_maternal_1798039963349.jpg',
   },
 ];
 
@@ -131,7 +131,7 @@ export function LandingPage() {
             <div className="flex flex-col justify-between lg:col-span-6 py-2">
               <div className="space-y-6">
                 <p className="text-xs font-semibold tracking-wide text-sky-800">
-                  Taranga Hospital · Kanifing, The Gambia
+                  Teranga Hospital · Kanifing, The Gambia
                 </p>
                 <h1 className="font-display text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl leading-[1.1]">
                   Structured medical appointments, confirmed without phone queues.
@@ -159,9 +159,9 @@ export function LandingPage() {
             <div className="lg:col-span-6">
               <div className="h-72 sm:h-96 lg:h-full min-h-[340px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                 <ResilientImage
-                  src="/src/assets/images/hero_taranga_hospital_1796660515090.jpg"
-                  alt="Taranga Hospital sunlit outpatient reception atrium"
-                  fallbackTitle="Taranga Hospital"
+                  src="/src/assets/images/hero_teranga_hospital_1798039961948.jpg"
+                  alt="Teranga Hospital sunlit outpatient reception atrium"
+                  fallbackTitle="Teranga Hospital"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -377,7 +377,7 @@ export function LandingPage() {
                 </div>
                 <div className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
-                  <span>appointments@taranga.med</span>
+                  <span>appointments@teranga.med</span>
                 </div>
               </div>
             </div>
