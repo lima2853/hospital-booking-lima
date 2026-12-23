@@ -9,6 +9,7 @@ import { Input } from '../../components/ui/Input';
 import { Select } from '../../components/ui/Select';
 import { Button } from '../../components/ui/Button';
 import { RoleToggle } from '../../components/auth/RoleToggle';
+import { TerangaLogoMark } from '../../components/ui/TerangaLogo';
 import { getDefaultDashboardRoute, useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { ApiClientError } from '../../services/api';
@@ -183,11 +184,7 @@ export function RegisterPage() {
     <PublicLayout>
       <div className="mx-auto flex max-w-lg flex-col justify-center px-4 py-12 sm:px-6">
         <div className="mb-6 text-center">
-          <img
-            src="/assets/aistudio/495A4004-71FE-4068-8C6F-D7DAD7EDF69A_1030a88f.png"
-            alt="Teranga Hospital"
-            className="mx-auto mb-4 h-16 w-auto rounded-lg object-cover border border-slate-200"
-          />
+          <TerangaLogoMark className="mx-auto mb-3 h-16 w-auto" title="Teranga Hospital" />
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
             {roleTitle}
           </h1>
