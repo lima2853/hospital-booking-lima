@@ -55,7 +55,7 @@ Outpatient hospital clinics often rely on manual phone queues, spreadsheets, or 
 
 ```text
 ├── server.ts                  # Unified dev (Vite middleware) & prod (dist/ static + API) entrypoint
-├── client/
+├── frontend/
 │   └── src/
 │       ├── components/        # Reusable UI primitives, RoleToggle, ScheduleEditor, DetailModal
 │       ├── context/           # AuthContext (cookie session), ToastContext
@@ -68,7 +68,7 @@ Outpatient hospital clinics often rely on manual phone queues, spreadsheets, or 
 │       │   └── shared/        # NotificationsPage, ProfilePage
 │       ├── services/          # Typed API client modules (/api/v1/*)
 │       └── types/             # Shared frontend TypeScript domain interfaces
-└── server/
+└── backend/
     └── src/
         ├── config/            # env.ts, db.ts (external URI or embedded MongoDB fallback)
         ├── controllers/       # Express route handlers
@@ -177,7 +177,7 @@ One-click **Demo Patient / Demo Doctor / Demo Manager** fill buttons are also pr
 
 ```bash
 npm test      # Run Vitest + Supertest integration suite
-npm run lint  # TypeScript check across client & server
+npm run lint  # TypeScript check across frontend & backend
 npm run build # Production Vite client bundle
 ```
 
