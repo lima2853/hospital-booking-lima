@@ -4,13 +4,20 @@ import { attachApiErrorHandler, createApiApp } from "./app.js";
 import { seedDatabase } from "./seed/seedData.js";
 import { logger } from "./utils/logger.js";
 async function bootstrapStandaloneServer() {
-  await connectDatabase();
-  await seedDatabase();
-  const app = createApiApp();
+  const readyPromise = (async () => {
+    await connectDatabase();
+    await seedDatabase();
+  })();
+  readyPromise.catch((err) => {
+    logger.error("Database initialization failed", {
+      message: err instanceof Error ? err.message : String(err)
+    });
+  });
+  const app = createApiApp(() => readyPromise);
   attachApiErrorHandler(app);
-  const port = env.standaloneServerPort;
+  const port = Number(process.env.PORT) || env.standaloneServerPort;
   app.listen(port, "0.0.0.0", () => {
-    logger.info(`Standalone Express API server listening on http://localhost:${port}`);
+    logger.info(`Standalone Express API server listening on http://0.0.0.0:${port}`);
   });
 }
 bootstrapStandaloneServer().catch((err) => {
