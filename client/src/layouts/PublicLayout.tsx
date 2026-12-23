@@ -23,9 +23,14 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="text-lg font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded"
+            className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded"
           >
-            Taranga Hospital
+            <img
+              src="/assets/aistudio/495A4004-71FE-4068-8C6F-D7DAD7EDF69A_1030a88f.png"
+              alt="Teranga Hospital logo"
+              className="h-9 w-auto rounded-md object-cover border border-slate-200/80 shrink-0"
+            />
+            <span>Teranga Hospital</span>
           </Link>
 
           <nav
@@ -137,9 +142,21 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
             <div className="md:col-span-2 space-y-3">
-              <p className="font-display text-base font-bold text-slate-950">
-                Taranga Hospital
-              </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/assets/aistudio/495A4004-71FE-4068-8C6F-D7DAD7EDF69A_1030a88f.png"
+                  alt="Teranga Hospital logo"
+                  className="h-12 w-auto rounded-lg object-cover border border-slate-200 shrink-0"
+                />
+                <div>
+                  <p className="font-display text-base font-bold text-slate-950">
+                    Teranga Hospital
+                  </p>
+                  <p className="text-xs italic text-slate-500">
+                    Care Today... Healthier Tomorrow
+                  </p>
+                </div>
+              </div>
               <p className="max-w-sm text-sm leading-relaxed text-slate-600">
                 Outpatient appointment scheduling and specialist care in The Gambia.
               </p>
@@ -189,7 +206,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} Taranga Hospital. Academic Demonstration System.</p>
+            <p>© {new Date().getFullYear()} Teranga Hospital. Academic Demonstration System.</p>
             <p>Appointment Management Scope Only · Fictional Clinic Records</p>
           </div>
         </div>

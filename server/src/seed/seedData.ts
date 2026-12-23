@@ -52,7 +52,7 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
   // 1. Clinic Manager
   const manager = await User.create({
     name: 'Alieu Badjie',
-    email: 'manager@taranga.med',
+    email: 'manager@teranga.med',
     passwordHash,
     role: 'manager',
     accountStatus: 'active',
@@ -62,13 +62,13 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
   const doctorSeeds = [
     {
       name: 'Dr. Fatoumatta Touray',
-      email: 'dr.touray@taranga.med',
+      email: 'dr.touray@teranga.med',
       specialty: 'Cardiology',
       qualifications: 'MD, FACC',
       yearsOfExperience: 14,
       duration: 30,
       bio: 'Senior cardiologist specializing in preventive cardiovascular consultations, hypertension reviews, and outpatient rhythm follow-ups.',
-      avatarUrl: '/src/assets/images/doctor_cardiology_1796048632559.jpg',
+      avatarUrl: '/src/assets/images/doctor_fatoumatta_fixed_1798039987788.jpg',
       days: [1, 2, 3, 4, 5],
       startTime: '08:30',
       endTime: '16:30',
@@ -76,13 +76,13 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
     },
     {
       name: 'Dr. Lamin Jallow',
-      email: 'dr.jallow@taranga.med',
+      email: 'dr.jallow@teranga.med',
       specialty: 'Pediatrics',
       qualifications: 'MD, FAAP',
       yearsOfExperience: 11,
       duration: 30,
       bio: 'Attending pediatrician focused on child wellness visits, immunization reviews, developmental milestones, and family care.',
-      avatarUrl: '/src/assets/images/doctor_pediatrics_1796048633170.jpg',
+      avatarUrl: '/src/assets/images/doctor_lamin_pediatrics_1798039962136.jpg',
       days: [1, 2, 3, 4, 5],
       startTime: '09:00',
       endTime: '17:00',
@@ -90,13 +90,13 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
     },
     {
       name: 'Dr. Mariama Njie',
-      email: 'dr.njie@taranga.med',
+      email: 'dr.njie@teranga.med',
       specialty: 'Maternal & Antenatal Care',
       qualifications: 'MD, FWACS',
       yearsOfExperience: 10,
       duration: 30,
       bio: 'Obstetrics and maternal health specialist providing antenatal checkups, pregnancy wellness monitoring, and postnatal reviews.',
-      avatarUrl: '/src/assets/images/doctor_dermatology_1796048634259.jpg',
+      avatarUrl: '/src/assets/images/doctor_mariama_maternal_1798039963349.jpg',
       days: [1, 2, 3, 4, 5, 6],
       startTime: '08:00',
       endTime: '15:30',
@@ -104,7 +104,7 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
     },
     {
       name: 'Dr. Ebrima Ceesay',
-      email: 'dr.ceesay@taranga.med',
+      email: 'dr.ceesay@teranga.med',
       specialty: 'Medical Consultations & Reports',
       qualifications: 'MBBS, MRCGP',
       yearsOfExperience: 15,
@@ -118,7 +118,7 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
     },
     {
       name: 'Dr. Modou Bojang',
-      email: 'dr.bojang@taranga.med',
+      email: 'dr.bojang@teranga.med',
       specialty: 'Optical & Eye Care',
       qualifications: 'MD, Ophth',
       yearsOfExperience: 9,
@@ -132,7 +132,7 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
     },
     {
       name: 'Dr. Isatou Sanneh',
-      email: 'dr.sanneh@taranga.med',
+      email: 'dr.sanneh@teranga.med',
       specialty: 'Diagnostic Laboratory & Examinations',
       qualifications: 'MBBS, MSc Path',
       yearsOfExperience: 12,
@@ -195,7 +195,7 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
   const patientSeeds = [
     {
       name: 'Awa Sowe',
-      email: 'patient@taranga.med',
+      email: 'patient@teranga.med',
       phone: '+220 712 4810',
       gender: 'female' as const,
       address: '18 Bertil Harding Highway, Bakau',
@@ -421,6 +421,6 @@ export async function seedDatabase(options: { reset?: boolean } = {}): Promise<{
     }
   }
 
-  logger.info('Seeded Taranga Hospital demonstration dataset');
+  logger.info('Seeded Teranga Hospital demonstration dataset');
   return { seeded: true };
 }

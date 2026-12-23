@@ -10,7 +10,7 @@ export function getHealthStatus(_req: Request, res: Response): void {
     statusCode: db.connected ? 200 : 503,
     message: db.connected ? 'Service is healthy' : 'Database connection unavailable',
     data: {
-      service: 'Taranga Hospital Appointment API',
+      service: 'Teranga Hospital Appointment API',
       apiVersion: 'v1',
       environment: env.nodeEnv,
       uptimeSeconds: Math.floor(process.uptime()),

@@ -49,7 +49,7 @@ async function startServer(): Promise<void> {
   attachApiErrorHandler(app);
 
   app.listen(env.port, '0.0.0.0', () => {
-    logger.info(`Taranga Hospital server running on http://0.0.0.0:${env.port}`, {
+    logger.info(`Teranga Hospital server running on http://0.0.0.0:${env.port}`, {
       mode: serveProductionDist ? 'production-dist' : 'vite-dev',
     });
   });

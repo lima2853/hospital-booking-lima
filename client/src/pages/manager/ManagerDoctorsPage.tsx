@@ -300,7 +300,7 @@ export function ManagerDoctorsPage() {
               type="email"
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
-              placeholder="dr.drammeh@taranga.med"
+              placeholder="dr.drammeh@teranga.med"
               required
             />
           </div>

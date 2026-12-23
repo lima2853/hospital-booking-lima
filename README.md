@@ -1,4 +1,4 @@
-# Taranga Hospital — Web-Based Medical Appointment & Management System
+# Teranga Hospital — Web-Based Medical Appointment & Management System
 
 A full-stack outpatient medical appointment scheduling, verification, and hospital administration platform built with **React + TypeScript + Vite + Tailwind CSS v4** and **Node.js + Express.js + MongoDB (Mongoose)**.
 
@@ -8,7 +8,7 @@ A full-stack outpatient medical appointment scheduling, verification, and hospit
 
 Outpatient hospital clinics often rely on manual phone queues, spreadsheets, or disconnected booking forms, leading to double-booked physician slots, unverified walk-ins, missed appointments, and delayed status communication.
 
-**Taranga Hospital** solves these operational bottlenecks through a unified, role-based web portal that coordinates:
+**Teranga Hospital** solves these operational bottlenecks through a unified, role-based web portal that coordinates:
 - Real-time slot computation derived directly from physician working schedules, break windows, and daily limits
 - Unique, human-readable booking references (`MED-YYYY-XXXXXX`) for check-in verification and audit tracking
 - Strict 6-state appointment lifecycle governance (`Pending`, `Approved`, `Rejected`, `Cancelled`, `Completed`, `No-show`)
@@ -146,14 +146,14 @@ npm run seed:reset
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **Patient (Awa Sowe)** | `patient@taranga.med` | `DemoUser123!` |
-| **Doctor — Cardiology (Dr. Fatoumatta Touray)** | `dr.touray@taranga.med` | `DemoUser123!` |
-| **Doctor — Pediatrics (Dr. Lamin Jallow)** | `dr.jallow@taranga.med` | `DemoUser123!` |
-| **Doctor — Maternal & Antenatal Care (Dr. Mariama Njie)** | `dr.njie@taranga.med` | `DemoUser123!` |
-| **Doctor — Medical Consultations & Reports (Dr. Ebrima Ceesay)** | `dr.ceesay@taranga.med` | `DemoUser123!` |
-| **Doctor — Optical & Eye Care (Dr. Modou Bojang)** | `dr.bojang@taranga.med` | `DemoUser123!` |
-| **Doctor — Diagnostic Laboratory & Examinations (Dr. Isatou Sanneh)** | `dr.sanneh@taranga.med` | `DemoUser123!` |
-| **Clinic Manager (Alieu Badjie)** | `manager@taranga.med` | `DemoUser123!` |
+| **Patient (Awa Sowe)** | `patient@teranga.med` | `DemoUser123!` |
+| **Doctor — Cardiology (Dr. Fatoumatta Touray)** | `dr.touray@teranga.med` | `DemoUser123!` |
+| **Doctor — Pediatrics (Dr. Lamin Jallow)** | `dr.jallow@teranga.med` | `DemoUser123!` |
+| **Doctor — Maternal & Antenatal Care (Dr. Mariama Njie)** | `dr.njie@teranga.med` | `DemoUser123!` |
+| **Doctor — Medical Consultations & Reports (Dr. Ebrima Ceesay)** | `dr.ceesay@teranga.med` | `DemoUser123!` |
+| **Doctor — Optical & Eye Care (Dr. Modou Bojang)** | `dr.bojang@teranga.med` | `DemoUser123!` |
+| **Doctor — Diagnostic Laboratory & Examinations (Dr. Isatou Sanneh)** | `dr.sanneh@teranga.med` | `DemoUser123!` |
+| **Clinic Manager (Alieu Badjie)** | `manager@teranga.med` | `DemoUser123!` |
 
 One-click **Demo Patient / Demo Doctor / Demo Manager** fill buttons are also provided on `/login`.
 

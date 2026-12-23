@@ -52,7 +52,7 @@ describe('End-to-End Clinic Scheduling, Booking Workflow, RBAC & Reports', () =>
   it('enforces RBAC across patient, doctor, and manager routes', async () => {
     const patientAgent = request.agent(app);
     await patientAgent.post('/api/v1/auth/login').send({
-      email: 'patient@taranga.med',
+      email: 'patient@teranga.med',
       password: 'DemoUser123!',
       expectedRole: 'patient',
     });
@@ -65,7 +65,7 @@ describe('End-to-End Clinic Scheduling, Booking Workflow, RBAC & Reports', () =>
 
     const docAgent = request.agent(app);
     await docAgent.post('/api/v1/auth/login').send({
-      email: 'dr.touray@taranga.med',
+      email: 'dr.touray@teranga.med',
       password: 'DemoUser123!',
       expectedRole: 'doctor',
     });
@@ -94,7 +94,7 @@ describe('End-to-End Clinic Scheduling, Booking Workflow, RBAC & Reports', () =>
   it('computes available slots excluding break windows and booked slots, and rejects double bookings with 409', async () => {
     const patientAgent = request.agent(app);
     await patientAgent.post('/api/v1/auth/login').send({
-      email: 'patient@taranga.med',
+      email: 'patient@teranga.med',
       password: 'DemoUser123!',
       expectedRole: 'patient',
     });
@@ -105,7 +105,7 @@ describe('End-to-End Clinic Scheduling, Booking Workflow, RBAC & Reports', () =>
 
     const managerAgent = request.agent(app);
     await managerAgent.post('/api/v1/auth/login').send({
-      email: 'manager@taranga.med',
+      email: 'manager@teranga.med',
       password: 'DemoUser123!',
       expectedRole: 'manager',
     });
@@ -180,21 +180,21 @@ describe('End-to-End Clinic Scheduling, Booking Workflow, RBAC & Reports', () =>
   it('enforces valid 6-state transitions, reference verification, notifications, and CSV reporting', async () => {
     const patientAgent = request.agent(app);
     await patientAgent.post('/api/v1/auth/login').send({
-      email: 'patient@taranga.med',
+      email: 'patient@teranga.med',
       password: 'DemoUser123!',
       expectedRole: 'patient',
     });
 
     const docAgent = request.agent(app);
     await docAgent.post('/api/v1/auth/login').send({
-      email: 'dr.touray@taranga.med',
+      email: 'dr.touray@teranga.med',
       password: 'DemoUser123!',
       expectedRole: 'doctor',
     });
 
     const managerAgent = request.agent(app);
     await managerAgent.post('/api/v1/auth/login').send({
-      email: 'manager@taranga.med',
+      email: 'manager@teranga.med',
       password: 'DemoUser123!',
       expectedRole: 'manager',
     });

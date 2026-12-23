@@ -112,8 +112,13 @@ export function AppShellLayout({
     <div className="flex h-full flex-col justify-between bg-slate-950 text-slate-200">
       <div>
         <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
-          <Link to="/" className="text-base font-bold tracking-tight text-white whitespace-nowrap">
-            Taranga Hospital
+          <Link to="/" className="flex items-center gap-2.5 text-base font-bold tracking-tight text-white whitespace-nowrap">
+            <img
+              src="/assets/aistudio/495A4004-71FE-4068-8C6F-D7DAD7EDF69A_1030a88f.png"
+              alt="Teranga Hospital logo"
+              className="h-8 w-auto rounded object-cover shrink-0 border border-slate-700"
+            />
+            <span>Teranga Hospital</span>
           </Link>
           <button
             type="button"
