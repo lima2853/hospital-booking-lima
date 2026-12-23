@@ -34,20 +34,20 @@ async function seedDatabase(options = {}) {
       PatientProfile.deleteMany({}),
       User.deleteMany({})
     ]);
-  } else {
-    const existingCount = await User.countDocuments({});
-    if (existingCount > 0) {
-      return { seeded: false };
-    }
   }
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
-  const manager = await User.create({
-    name: "Alieu Badjie",
-    email: "manager@teranga.med",
-    passwordHash,
-    role: "manager",
-    accountStatus: "active"
-  });
+  let seededAny = false;
+  let manager = await User.findOne({ email: "manager@teranga.med" });
+  if (!manager) {
+    manager = await User.create({
+      name: "Alieu Badjie",
+      email: "manager@teranga.med",
+      passwordHash,
+      role: "manager",
+      accountStatus: "active"
+    });
+    seededAny = true;
+  }
   const doctorSeeds = [
     {
       name: "Dr. Fatoumatta Touray",
@@ -136,35 +136,47 @@ async function seedDatabase(options = {}) {
   ];
   const createdDoctors = [];
   for (const d of doctorSeeds) {
-    const docUser = await User.create({
-      name: d.name,
-      email: d.email,
-      passwordHash,
-      role: "doctor",
-      accountStatus: "active"
-    });
-    const docProfile = await DoctorProfile.create({
-      user: docUser._id,
-      specialty: d.specialty,
-      qualifications: d.qualifications,
-      yearsOfExperience: d.yearsOfExperience,
-      bio: d.bio,
-      consultationDurationMinutes: d.duration,
-      availabilityStatus: "available",
-      accountStatus: "active",
-      avatarUrl: d.avatarUrl
-    });
-    await DoctorSchedule.insertMany(
-      d.days.map((day) => ({
-        doctor: docProfile._id,
-        dayOfWeek: day,
-        startTime: d.startTime,
-        endTime: d.endTime,
-        breakPeriods: d.breaks,
-        appointmentDurationMinutes: d.duration,
-        isActive: true
-      }))
-    );
+    let docUser = await User.findOne({ email: d.email });
+    if (!docUser) {
+      docUser = await User.create({
+        name: d.name,
+        email: d.email,
+        passwordHash,
+        role: "doctor",
+        accountStatus: "active"
+      });
+      seededAny = true;
+    }
+    let docProfile = await DoctorProfile.findOne({ user: docUser._id });
+    if (!docProfile) {
+      docProfile = await DoctorProfile.create({
+        user: docUser._id,
+        specialty: d.specialty,
+        qualifications: d.qualifications,
+        yearsOfExperience: d.yearsOfExperience,
+        bio: d.bio,
+        consultationDurationMinutes: d.duration,
+        availabilityStatus: "available",
+        accountStatus: "active",
+        avatarUrl: d.avatarUrl
+      });
+      seededAny = true;
+    }
+    const existingScheduleCount = await DoctorSchedule.countDocuments({ doctor: docProfile._id });
+    if (existingScheduleCount === 0) {
+      await DoctorSchedule.insertMany(
+        d.days.map((day) => ({
+          doctor: docProfile._id,
+          dayOfWeek: day,
+          startTime: d.startTime,
+          endTime: d.endTime,
+          breakPeriods: d.breaks,
+          appointmentDurationMinutes: d.duration,
+          isActive: true
+        }))
+      );
+      seededAny = true;
+    }
     createdDoctors.push({
       userId: docUser._id,
       doctorId: docProfile._id,
@@ -204,20 +216,35 @@ async function seedDatabase(options = {}) {
   ];
   const createdPatients = [];
   for (const p of patientSeeds) {
-    const pUser = await User.create({
-      name: p.name,
-      email: p.email,
-      passwordHash,
-      role: "patient",
-      accountStatus: "active"
-    });
-    await PatientProfile.create({
-      user: pUser._id,
-      phone: p.phone,
-      gender: p.gender,
-      address: p.address
-    });
+    let pUser = await User.findOne({ email: p.email });
+    if (!pUser) {
+      pUser = await User.create({
+        name: p.name,
+        email: p.email,
+        passwordHash,
+        role: "patient",
+        accountStatus: "active"
+      });
+      seededAny = true;
+    }
+    const existingProfile = await PatientProfile.findOne({ user: pUser._id });
+    if (!existingProfile) {
+      await PatientProfile.create({
+        user: pUser._id,
+        phone: p.phone,
+        gender: p.gender,
+        address: p.address
+      });
+      seededAny = true;
+    }
     createdPatients.push({ id: pUser._id, name: p.name });
+  }
+  const existingAppointments = await Appointment.countDocuments({});
+  if (existingAppointments > 0) {
+    if (seededAny) {
+      logger.info("Seeded missing Teranga Hospital demo accounts and profiles");
+    }
+    return { seeded: seededAny };
   }
   const now = /* @__PURE__ */ new Date();
   const futureDay1 = nextWeekdayDate(now, 1, [1, 2, 3, 4, 5]);
