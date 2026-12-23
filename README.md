@@ -45,7 +45,7 @@ Outpatient hospital clinics often rely on manual phone queues, spreadsheets, or 
 ## 3. Technology Stack
 
 - **Frontend**: React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7, TanStack Query v5, React Hook Form + Zod, Lucide Icons
-- **Backend**: Node.js 22 (native TypeScript execution), Express.js, Mongoose (MongoDB), Zod validation, `bcryptjs`, `jsonwebtoken` (HttpOnly cookies), Helmet, `express-rate-limit`, Nodemailer
+- **Backend**: Node.js 22 (ES Modules / JavaScript `.js`), Express.js, Mongoose (MongoDB), Zod validation, `bcryptjs`, `jsonwebtoken` (HttpOnly cookies), Helmet, `express-rate-limit`, Nodemailer
 - **Database**: MongoDB (via `MONGODB_URI`, with automatic embedded `mongodb-memory-server` fallback for local preview and zero-config deployments)
 - **Testing**: Vitest + Supertest
 
@@ -70,7 +70,7 @@ Outpatient hospital clinics often rely on manual phone queues, spreadsheets, or 
 │       └── types/             # Shared frontend TypeScript domain interfaces
 └── backend/
     └── src/
-        ├── config/            # env.ts, db.ts (external URI or embedded MongoDB fallback)
+        ├── config/            # env.js, db.js (external URI or embedded MongoDB fallback)
         ├── controllers/       # Express route handlers
         ├── middleware/        # Auth (JWT cookie + RBAC), CSRF header check, error & rate limiters
         ├── models/            # User, PatientProfile, DoctorProfile, DoctorSchedule, Appointment, Notification

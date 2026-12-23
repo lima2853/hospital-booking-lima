@@ -2,11 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
-import { connectDatabase } from './backend/src/config/db.ts';
-import { env } from './backend/src/config/env.ts';
-import { attachApiErrorHandler, createApiApp } from './backend/src/app.ts';
-import { seedDatabase } from './backend/src/seed/seedData.ts';
-import { logger } from './backend/src/utils/logger.ts';
+import { connectDatabase } from './backend/src/config/db.js';
+import { env } from './backend/src/config/env.js';
+import { attachApiErrorHandler, createApiApp } from './backend/src/app.js';
+import { seedDatabase } from './backend/src/seed/seedData.js';
+import { logger } from './backend/src/utils/logger.js';
 
 async function startServer(): Promise<void> {
   const readyPromise = (async () => {
