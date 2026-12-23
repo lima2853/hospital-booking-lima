@@ -1,10 +1,10 @@
-import type { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'Express';
 import {
   listUserNotifications,
   markAllNotificationsAsRead,
   markNotificationAsRead,
-} from '../services/notification.service.ts';
-import { sendSuccess } from '../utils/ApiResponse.ts';
+} from '../services/notification.service';
+import { sendSuccess } from '../utils/ApiResponse';
 
 export async function getNotifications(
   req: Request,

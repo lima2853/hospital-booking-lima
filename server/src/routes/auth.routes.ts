@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router } from 'Express';
 import {
   forgotPassword,
   getAuthConfig,
@@ -8,17 +8,17 @@ import {
   register,
   registerStaff,
   resetPassword,
-} from '../controllers/auth.controller.ts';
-import { authenticate } from '../middleware/auth.middleware.ts';
-import { authRateLimiter } from '../middleware/rateLimiter.middleware.ts';
-import { validateRequest } from '../middleware/validate.middleware.ts';
+} from '../controllers/auth.controller';
+import { authenticate } from '../middleware/auth.middleware';
+import { authRateLimiter } from '../middleware/rateLimiter.middleware';
+import { validateRequest } from '../middleware/validate.middleware';
 import {
   forgotPasswordSchema,
   loginSchema,
   registerSchema,
   registerStaffSchema,
   resetPasswordSchema,
-} from '../validators/auth.validator.ts';
+} from '../validators/auth.validator';
 
 const router = Router();
 

@@ -1,12 +1,12 @@
-import { Router } from 'express';
-import healthRoutes from './health.routes.ts';
-import authRoutes from './auth.routes.ts';
-import userRoutes from './user.routes.ts';
-import doctorRoutes from './doctor.routes.ts';
-import scheduleRoutes from './schedule.routes.ts';
-import appointmentRoutes from './appointment.routes.ts';
-import notificationRoutes from './notification.routes.ts';
-import reportRoutes from './report.routes.ts';
+import { Router } from 'Express';
+import healthRoutes from './health.routes';
+import authRoutes from './auth.routes';
+import userRoutes from './user.routes';
+import doctorRoutes from './doctor.routes';
+import scheduleRoutes from './schedule.routes';
+import appointmentRoutes from './appointment.routes';
+import notificationRoutes from './notification.routes';
+import reportRoutes from './report.routes';
 
 const v1Router = Router();
 

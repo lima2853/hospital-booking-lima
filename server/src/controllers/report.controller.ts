@@ -1,10 +1,10 @@
-import type { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'Express';
 import {
   generateAppointmentReport,
   generateAppointmentsCsv,
   getDashboardSummaryForActor,
-} from '../services/report.service.ts';
-import { sendSuccess } from '../utils/ApiResponse.ts';
+} from '../services/report.service';
+import { sendSuccess } from '../utils/ApiResponse';
 
 export async function getDashboardSummary(
   req: Request,

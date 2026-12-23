@@ -1,6 +1,6 @@
-import type { CookieOptions, NextFunction, Request, Response } from 'express';
-import { env } from '../config/env.ts';
-import { AUTH_COOKIE_NAME } from '../middleware/auth.middleware.ts';
+import type { CookieOptions, NextFunction, Request, Response } from 'Express';
+import { env } from '../config/env';
+import { AUTH_COOKIE_NAME } from '../middleware/auth.middleware';
 import {
   getUserProfileById,
   loginUser,
@@ -8,8 +8,8 @@ import {
   registerStaffAccount,
   requestPasswordReset,
   resetUserPassword,
-} from '../services/auth.service.ts';
-import { sendSuccess } from '../utils/ApiResponse.ts';
+} from '../services/auth.service';
+import { sendSuccess } from '../utils/ApiResponse';
 
 function buildAuthCookieOptions(req: Request): CookieOptions & { partitioned?: boolean } {
   const forwardedProto = req.get('X-Forwarded-Proto');

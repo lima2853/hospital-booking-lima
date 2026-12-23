@@ -1,11 +1,11 @@
-import type { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'Express';
 import {
   computeAvailableSlotsForDoctor,
   getDoctorDetailsById,
   listDistinctSpecialties,
   listPublicDoctors,
-} from '../services/schedule.service.ts';
-import { sendSuccess } from '../utils/ApiResponse.ts';
+} from '../services/schedule.service';
+import { sendSuccess } from '../utils/ApiResponse';
 
 export async function getDoctors(
   req: Request,

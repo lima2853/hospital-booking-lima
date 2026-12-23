@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { env } from './env.ts';
-import { logger } from '../utils/logger.ts';
+import { env } from './env';
+import { logger } from '../utils/logger';
 
 let memoryServer: MongoMemoryServer | null = null;
 let connectionPromise: Promise<typeof mongoose> | null = null;

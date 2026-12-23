@@ -3,10 +3,10 @@ import {
   Notification,
   type INotification,
   type NotificationType,
-} from '../models/Notification.model.ts';
-import { User } from '../models/User.model.ts';
-import { ApiError } from '../utils/ApiError.ts';
-import { dispatchNotificationEmail } from './email.service.ts';
+} from '../models/Notification.model';
+import { User } from '../models/User.model';
+import { ApiError } from '../utils/ApiError';
+import { dispatchNotificationEmail } from './email.service';
 
 export async function createNotification(input: {
   recipientId: string | Types.ObjectId;

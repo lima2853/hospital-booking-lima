@@ -2,11 +2,11 @@ import {
   Appointment,
   APPOINTMENT_STATUSES,
   type AppointmentStatus,
-} from '../models/Appointment.model.ts';
-import { DoctorProfile } from '../models/DoctorProfile.model.ts';
-import { Notification } from '../models/Notification.model.ts';
-import { User, type UserRole } from '../models/User.model.ts';
-import { getTodayDateString } from './schedule.service.ts';
+} from '../models/Appointment.model';
+import { DoctorProfile } from '../models/DoctorProfile.model';
+import { Notification } from '../models/Notification.model';
+import { User, type UserRole } from '../models/User.model';
+import { getTodayDateString } from './schedule.service';
 
 function buildEmptyStatusCounts(): Record<AppointmentStatus, number> {
   return {

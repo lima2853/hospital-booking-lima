@@ -1,9 +1,9 @@
-import type { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'Express';
 import mongoose from 'mongoose';
 import { ZodError } from 'zod';
-import { ApiError } from '../utils/ApiError.ts';
-import { env } from '../config/env.ts';
-import { logger } from '../utils/logger.ts';
+import { ApiError } from '../utils/ApiError';
+import { env } from '../config/env';
+import { logger } from '../utils/logger';
 
 export function notFoundHandler(req: Request, _res: Response, next: NextFunction): void {
   next(new ApiError(404, `Route not found: ${req.method} ${req.originalUrl}`));

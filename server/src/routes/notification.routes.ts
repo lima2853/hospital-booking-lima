@@ -1,10 +1,10 @@
-import { Router } from 'express';
+import { Router } from 'Express';
 import {
   getNotifications,
   readAllNotifications,
   readNotification,
-} from '../controllers/notification.controller.ts';
-import { authenticate } from '../middleware/auth.middleware.ts';
+} from '../controllers/notification.controller';
+import { authenticate } from '../middleware/auth.middleware';
 
 const router = Router();
 

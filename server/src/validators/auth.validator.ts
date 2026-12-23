@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { PATIENT_GENDERS } from '../models/PatientProfile.model.ts';
-import { USER_ROLES } from '../models/User.model.ts';
+import { PATIENT_GENDERS } from '../models/PatientProfile.model';
+import { USER_ROLES } from '../models/User.model';
 
 export const registerSchema = z.object({
   name: z

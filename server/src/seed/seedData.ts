@@ -1,12 +1,12 @@
 import bcrypt from 'bcryptjs';
-import { User } from '../models/User.model.ts';
-import { PatientProfile } from '../models/PatientProfile.model.ts';
-import { DoctorProfile } from '../models/DoctorProfile.model.ts';
-import { DoctorSchedule } from '../models/DoctorSchedule.model.ts';
-import { Appointment } from '../models/Appointment.model.ts';
-import { Notification } from '../models/Notification.model.ts';
-import { generateBookingReference } from '../utils/bookingRef.ts';
-import { logger } from '../utils/logger.ts';
+import { User } from '../models/User.model';
+import { PatientProfile } from '../models/PatientProfile.model';
+import { DoctorProfile } from '../models/DoctorProfile.model';
+import { DoctorSchedule } from '../models/DoctorSchedule.model';
+import { Appointment } from '../models/Appointment.model';
+import { Notification } from '../models/Notification.model';
+import { generateBookingReference } from '../utils/bookingRef';
+import { logger } from '../utils/logger';
 
 export const DEMO_PASSWORD = 'DemoUser123!';
 

@@ -1,17 +1,17 @@
-import crypto from 'node:crypto';
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
-import { env } from '../config/env.ts';
-import { User, type IUser } from '../models/User.model.ts';
-import { PatientProfile } from '../models/PatientProfile.model.ts';
-import { DoctorProfile } from '../models/DoctorProfile.model.ts';
-import { ApiError } from '../utils/ApiError.ts';
+import * as crypto from 'node:crypto';
+import bcrypt from 'cryptjs';
+import * as jwt from 'Jsonwebtoken';
+import { env } from '../config/env';
+import { User, type IUser } from '../models/User.model';
+import { PatientProfile } from '../models/PatientProfile.model';
+import { DoctorProfile } from '../models/DoctorProfile.model';
+import { ApiError } from '../utils/ApiError';
 import type {
   LoginInput,
   RegisterInput,
   RegisterStaffInput,
   ResetPasswordInput,
-} from '../validators/auth.validator.ts';
+} from '../validators/auth.validator';
 
 const BCRYPT_SALT_ROUNDS = 12;
 

@@ -1,16 +1,16 @@
 import bcrypt from 'bcryptjs';
-import { User } from '../models/User.model.ts';
-import { PatientProfile } from '../models/PatientProfile.model.ts';
-import { DoctorProfile } from '../models/DoctorProfile.model.ts';
-import { Appointment } from '../models/Appointment.model.ts';
-import { DoctorSchedule } from '../models/DoctorSchedule.model.ts';
-import { ApiError } from '../utils/ApiError.ts';
-import { getUserProfileById } from './auth.service.ts';
+import { User } from '../models/User.model';
+import { PatientProfile } from '../models/PatientProfile.model';
+import { DoctorProfile } from '../models/DoctorProfile.model';
+import { Appointment } from '../models/Appointment.model';
+import { DoctorSchedule } from '../models/DoctorSchedule.model';
+import { ApiError } from '../utils/ApiError';
+import { getUserProfileById } from './auth.service';
 import type {
   CreateDoctorInput,
   UpdateDoctorByManagerInput,
   UpdateProfileInput,
-} from '../validators/user.validator.ts';
+} from '../validators/user.validator';
 
 const BCRYPT_SALT_ROUNDS = 12;
 

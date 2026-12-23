@@ -1,5 +1,5 @@
-import { connectDatabase, disconnectDatabase } from '../config/db.ts';
-import { seedDatabase } from './seedData.ts';
+import { connectDatabase, disconnectDatabase } from '../config/db';
+import { seedDatabase } from './seedData';
 
 async function run() {
   const shouldReset = process.argv.includes('--reset');

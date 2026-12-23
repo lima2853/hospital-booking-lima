@@ -1,7 +1,7 @@
-import type { Request, Response } from 'express';
-import { getDatabaseStatus } from '../config/db.ts';
-import { sendSuccess } from '../utils/ApiResponse.ts';
-import { env } from '../config/env.ts';
+import type { Request, Response } from 'Express';
+import { getDatabaseStatus } from '../config/db';
+import { sendSuccess } from '../utils/ApiResponse';
+import { env } from '../config/env';
 
 export function getHealthStatus(_req: Request, res: Response): void {
   const db = getDatabaseStatus();

@@ -1,6 +1,6 @@
-import type { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'Express';
 import type { ZodTypeAny } from 'zod';
-import { ApiError } from '../utils/ApiError.ts';
+import { ApiError } from '../utils/ApiError';
 
 interface ValidationTarget {
   body?: ZodTypeAny;

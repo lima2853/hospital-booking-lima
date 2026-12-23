@@ -1,6 +1,6 @@
 import nodemailer, { type Transporter } from 'nodemailer';
-import { env } from '../config/env.ts';
-import { logger } from '../utils/logger.ts';
+import { env } from '../config/env';
+import { logger } from '../utils/logger';
 
 export interface EmailMessage {
   to: string;

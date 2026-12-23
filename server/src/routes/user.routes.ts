@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router } from 'Express';
 import {
   createDoctor,
   getManagerDoctors,
@@ -6,14 +6,14 @@ import {
   getOwnProfile,
   updateDoctor,
   updateProfile,
-} from '../controllers/user.controller.ts';
-import { authenticate, authorize } from '../middleware/auth.middleware.ts';
-import { validateRequest } from '../middleware/validate.middleware.ts';
+} from '../controllers/user.controller';
+import { authenticate, authorize } from '../middleware/auth.middleware';
+import { validateRequest } from '../middleware/validate.middleware';
 import {
   createDoctorSchema,
   updateDoctorByManagerSchema,
   updateProfileSchema,
-} from '../validators/user.validator.ts';
+} from '../validators/user.validator';
 
 const router = Router();
 

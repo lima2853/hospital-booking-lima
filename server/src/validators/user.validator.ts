@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { PATIENT_GENDERS } from '../models/PatientProfile.model.ts';
-import { DOCTOR_AVAILABILITY_STATUSES } from '../models/DoctorProfile.model.ts';
-import { ACCOUNT_STATUSES } from '../models/User.model.ts';
+import { PATIENT_GENDERS } from '../models/PatientProfile.model';
+import { DOCTOR_AVAILABILITY_STATUSES } from '../models/DoctorProfile.model';
+import { ACCOUNT_STATUSES } from '../models/User.model';
 
 export const updateProfileSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters').max(100).optional(),

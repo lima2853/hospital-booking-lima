@@ -1,9 +1,9 @@
-import { Appointment } from '../models/Appointment.model.ts';
-import { DoctorProfile } from '../models/DoctorProfile.model.ts';
-import { DoctorSchedule } from '../models/DoctorSchedule.model.ts';
-import { ApiError } from '../utils/ApiError.ts';
-import { createNotification } from './notification.service.ts';
-import type { ScheduleDayInput } from '../validators/schedule.validator.ts';
+import { Appointment } from '../models/Appointment.model';
+import { DoctorProfile } from '../models/DoctorProfile.model';
+import { DoctorSchedule } from '../models/DoctorSchedule.model';
+import { ApiError } from '../utils/ApiError';
+import { createNotification } from './notification.service';
+import type { ScheduleDayInput } from '../validators/schedule.validator';
 
 export function timeToMinutes(hhmm: string): number {
   const [hours, minutes] = hhmm.split(':').map(Number);

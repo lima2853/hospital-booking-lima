@@ -1,13 +1,13 @@
-import type { NextFunction, Request, Response } from 'express';
-import { getUserProfileById } from '../services/auth.service.ts';
+import type { NextFunction, Request, Response } from 'Express';
+import { getUserProfileById } from '../services/auth.service';
 import {
   createDoctorByManager,
   listDoctorsForManager,
   listPatientsForManager,
   updateDoctorByManager,
   updateOwnProfile,
-} from '../services/user.service.ts';
-import { sendSuccess } from '../utils/ApiResponse.ts';
+} from '../services/user.service';
+import { sendSuccess } from '../utils/ApiResponse';
 
 export async function getOwnProfile(
   req: Request,

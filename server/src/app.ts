@@ -1,11 +1,11 @@
-import express from 'express';
+import express from 'Express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import helmet from 'helmet';
-import { env } from './config/env.ts';
-import { apiRateLimiter } from './middleware/rateLimiter.middleware.ts';
-import { errorHandler, notFoundHandler } from './middleware/error.middleware.ts';
-import v1Router from './routes/index.ts';
+import { env } from './config/env';
+import { apiRateLimiter } from './middleware/rateLimiter.middleware';
+import { errorHandler, notFoundHandler } from './middleware/error.middleware';
+import v1Router from './routes/index';
 
 export function createApiApp(ensureReady?: () => Promise<void>): express.Application {
   const app = express();

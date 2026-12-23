@@ -1,8 +1,8 @@
-import type { NextFunction, Request, Response } from 'express';
-import jwt from 'jsonwebtoken';
-import { env } from '../config/env.ts';
-import { User, type UserRole } from '../models/User.model.ts';
-import { ApiError } from '../utils/ApiError.ts';
+import type { NextFunction, Request, Response } from 'Express';
+import * as jwt from 'jsonwebtoken';
+import { env } from '../config/env';
+import { User, type UserRole } from '../models/User.model';
+import { ApiError } from '../utils/ApiError';
 
 export const AUTH_COOKIE_NAME = 'taranga_token';
 

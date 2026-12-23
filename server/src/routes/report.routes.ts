@@ -1,10 +1,10 @@
-import { Router } from 'express';
+import { Router } from 'Express';
 import {
   exportAppointmentsCsv,
   getAppointmentsReport,
   getDashboardSummary,
-} from '../controllers/report.controller.ts';
-import { authenticate, authorize } from '../middleware/auth.middleware.ts';
+} from '../controllers/report.controller';
+import { authenticate, authorize } from '../middleware/auth.middleware';
 
 const router = Router();
 

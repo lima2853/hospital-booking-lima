@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router } from 'Express';
 import {
   approve,
   cancel,
@@ -9,15 +9,15 @@ import {
   noShow,
   reject,
   verifyReference,
-} from '../controllers/appointment.controller.ts';
-import { authenticate, authorize } from '../middleware/auth.middleware.ts';
-import { validateRequest } from '../middleware/validate.middleware.ts';
+} from '../controllers/appointment.controller';
+import { authenticate, authorize } from '../middleware/auth.middleware';
+import { validateRequest } from '../middleware/validate.middleware';
 import {
   approveAppointmentSchema,
   cancelAppointmentSchema,
   createAppointmentSchema,
   rejectAppointmentSchema,
-} from '../validators/appointment.validator.ts';
+} from '../validators/appointment.validator';
 
 const router = Router();
 

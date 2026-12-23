@@ -1,12 +1,12 @@
-import { Router } from 'express';
+import { Router } from 'Express';
 import {
   getMySchedule,
   getScheduleForDoctor,
   updateDoctorSchedule,
-} from '../controllers/schedule.controller.ts';
-import { authenticate, authorize } from '../middleware/auth.middleware.ts';
-import { validateRequest } from '../middleware/validate.middleware.ts';
-import { upsertDoctorScheduleSchema } from '../validators/schedule.validator.ts';
+} from '../controllers/schedule.controller';
+import { authenticate, authorize } from '../middleware/auth.middleware';
+import { validateRequest } from '../middleware/validate.middleware';
+import { upsertDoctorScheduleSchema } from '../validators/schedule.validator';
 
 const router = Router();
 

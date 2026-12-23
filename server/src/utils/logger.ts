@@ -1,4 +1,4 @@
-import { env } from '../config/env.ts';
+import { env } from '../config/env';
 
 function formatLog(level: 'INFO' | 'WARN' | 'ERROR', message: string, meta?: Record<string, unknown>): string {
   const timestamp = new Date().toISOString();

@@ -1,12 +1,12 @@
-import { Router } from 'express';
+import { Router } from 'Express';
 import {
   getAvailableSlots,
   getDoctorById,
   getDoctors,
   getSpecialties,
-} from '../controllers/doctor.controller.ts';
-import { validateRequest } from '../middleware/validate.middleware.ts';
-import { availableSlotsQuerySchema } from '../validators/schedule.validator.ts';
+} from '../controllers/doctor.controller';
+import { validateRequest } from '../middleware/validate.middleware';
+import { availableSlotsQuerySchema } from '../validators/schedule.validator';
 
 const router = Router();
 

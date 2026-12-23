@@ -1,16 +1,16 @@
-import { env } from '../config/env.ts';
+import { env } from '../config/env';
 import {
   Appointment,
   type AppointmentStatus,
   type IAppointment,
-} from '../models/Appointment.model.ts';
-import { DoctorProfile } from '../models/DoctorProfile.model.ts';
-import type { UserRole } from '../models/User.model.ts';
-import { ApiError } from '../utils/ApiError.ts';
-import { generateBookingReference } from '../utils/bookingRef.ts';
-import { createNotification } from './notification.service.ts';
-import { computeAvailableSlotsForDoctor } from './schedule.service.ts';
-import type { CreateAppointmentInput } from '../validators/appointment.validator.ts';
+} from '../models/Appointment.model';
+import { DoctorProfile } from '../models/DoctorProfile.model';
+import type { UserRole } from '../models/User.model';
+import { ApiError } from '../utils/ApiError';
+import { generateBookingReference } from '../utils/bookingRef';
+import { createNotification } from './notification.service';
+import { computeAvailableSlotsForDoctor } from './schedule.service';
+import type { CreateAppointmentInput } from '../validators/appointment.validator';
 
 export const VALID_APPOINTMENT_TRANSITIONS: Record<AppointmentStatus, AppointmentStatus[]> = {
   Pending: ['Approved', 'Rejected', 'Cancelled'],

@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import request from 'supertest';
-import { connectDatabase, disconnectDatabase } from '../config/db.ts';
-import { attachApiErrorHandler, createApiApp } from '../app.ts';
-import { User } from '../models/User.model.ts';
-import { PatientProfile } from '../models/PatientProfile.model.ts';
-import { DoctorProfile } from '../models/DoctorProfile.model.ts';
-import { generateBookingReference } from '../utils/bookingRef.ts';
+import { connectDatabase, disconnectDatabase } from '../config/db';
+import { attachApiErrorHandler, createApiApp } from '../app';
+import { User } from '../models/User.model';
+import { PatientProfile } from '../models/PatientProfile.model';
+import { DoctorProfile } from '../models/DoctorProfile.model';
+import { generateBookingReference } from '../utils/bookingRef';
 
 const app = createApiApp();
 attachApiErrorHandler(app);

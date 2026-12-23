@@ -1,4 +1,4 @@
-import type { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'Express';
 import {
   approveAppointment,
   cancelAppointment,
@@ -9,8 +9,8 @@ import {
   markAppointmentNoShow,
   rejectAppointment,
   verifyAppointmentByReference,
-} from '../services/appointment.service.ts';
-import { sendSuccess } from '../utils/ApiResponse.ts';
+} from '../services/appointment.service';
+import { sendSuccess } from '../utils/ApiResponse';
 
 export async function createAppointment(
   req: Request,
