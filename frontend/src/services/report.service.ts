@@ -1,4 +1,4 @@
-import { apiRequest } from './api';
+import { API_BASE_URL, apiRequest } from './api';
 import type {
   AppointmentReport,
   DoctorDashboardSummary,
@@ -52,7 +52,7 @@ export async function downloadAppointmentsCsv(filters?: {
   if (filters?.status && filters.status !== 'all') params.set('status', filters.status);
   const qs = params.toString();
 
-  const response = await fetch(`/api/v1/reports/appointments/export${qs ? `?${qs}` : ''}`, {
+  const response = await fetch(`${API_BASE_URL}/reports/appointments/export${qs ? `?${qs}` : ''}`, {
     method: 'GET',
     credentials: 'include',
   });

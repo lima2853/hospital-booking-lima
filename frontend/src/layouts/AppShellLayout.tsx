@@ -17,6 +17,7 @@ import {
   CalendarPlus,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useDataSource } from '../context/DataSourceContext';
 import { useToast } from '../context/ToastContext';
 import { fetchNotifications } from '../services/notification.service';
 import { TerangaLogo } from '../components/ui/TerangaLogo';
@@ -75,6 +76,7 @@ export function AppShellLayout({
   children: React.ReactNode;
 }) {
   const { user, logout } = useAuth();
+  const { dataMode, isMock, setDataMode, mockNotifications } = useDataSource();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -85,11 +87,26 @@ export function AppShellLayout({
   const { data: notifSummary } = useQuery({
     queryKey: ['notifications', 'unread-badge'],
     queryFn: () => fetchNotifications({ limit: 1, unreadOnly: true }),
-    enabled: Boolean(user),
-    refetchInterval: 30_000,
+    enabled: Boolean(user) && !isMock,
+    refetchInterval: isMock ? false : 30_000,
   });
 
-  const unreadCount = notifSummary?.unreadCount || 0;
+  const unreadCount = isMock
+    ? mockNotifications.filter((n) => !n.isRead).length
+    : notifSummary?.unreadCount || 0;
+
+  const handleModeSwitch = (mode: 'live' | 'mock') => {
+    if (mode === dataMode) return;
+    setDataMode(mode);
+    showToast({
+      variant: 'info',
+      title: mode === 'mock' ? 'Switched to Mock Data' : 'Switched to Live Data',
+      description:
+        mode === 'mock'
+          ? 'Showing sample preview data. Live database records are untouched.'
+          : 'Now showing live records from the database.',
+    });
+  };
 
   const handleLogout = async () => {
     try {
@@ -215,7 +232,45 @@ export function AppShellLayout({
               <h1 className="truncate text-base font-semibold text-slate-950">{title}</h1>
             </div>
           </div>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <div
+              role="group"
+              aria-label="Dashboard data source"
+              className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5"
+            >
+              <button
+                type="button"
+                aria-pressed={!isMock}
+                onClick={() => handleModeSwitch('live')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  !isMock
+                    ? 'bg-white text-slate-950 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${!isMock ? 'bg-emerald-500' : 'bg-slate-300'}`}
+                  aria-hidden="true"
+                />
+                <span>Live</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={isMock}
+                onClick={() => handleModeSwitch('mock')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  isMock
+                    ? 'bg-white text-amber-900 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${isMock ? 'bg-amber-500' : 'bg-slate-300'}`}
+                  aria-hidden="true"
+                />
+                <span>Mock</span>
+              </button>
+            </div>
             {actions}
             <Link
               to="/"
@@ -225,6 +280,16 @@ export function AppShellLayout({
             </Link>
           </div>
         </header>
+
+        {isMock ? (
+          <div
+            role="status"
+            className="border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-center text-xs font-medium text-amber-900 sm:px-6 lg:px-8"
+          >
+            Previewing sample mock data — switch back to <strong>Live</strong> to view and update
+            real database records.
+          </div>
+        ) : null}
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-6xl">{children}</div>

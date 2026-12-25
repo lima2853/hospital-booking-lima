@@ -10,6 +10,7 @@ const env = {
   standaloneServerPort: Number(process.env.API_PORT) || 5000,
   clientUrl: process.env.CLIENT_URL || "http://localhost:3000",
   appUrl: process.env.APP_URL || "",
+  apiUrl: process.env.API_URL?.trim() || "https://hospital-booking-lima.onrender.com",
   mongodbUri: process.env.MONGODB_URI?.trim() || "",
   jwtSecret: process.env.JWT_SECRET?.trim() || runtimeJwtFallback,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",

@@ -7,6 +7,8 @@ import { Button } from '../../components/ui/Button';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState, ErrorState, SkeletonRows } from '../../components/ui/States';
 import { fetchDashboardSummary } from '../../services/report.service';
+import { useDataSource } from '../../context/DataSourceContext';
+import { buildMockManagerDashboard } from '../../data/mockDashboardData';
 import type { AppointmentStatus, ManagerDashboardSummary } from '../../types/index';
 
 const STATUS_BAR_STYLES: Record<AppointmentStatus, string> = {
@@ -19,10 +21,28 @@ const STATUS_BAR_STYLES: Record<AppointmentStatus, string> = {
 };
 
 export function ManagerDashboardPage() {
-  const { data, isLoading, isError, refetch } = useQuery({
+  const { isMock, mockAppointments, mockDoctors, mockPatients, mockNotifications } = useDataSource();
+  const {
+    data: liveData,
+    isLoading: liveLoading,
+    isError: liveError,
+    refetch,
+  } = useQuery({
     queryKey: ['dashboard', 'manager'],
     queryFn: () => fetchDashboardSummary<ManagerDashboardSummary>(),
+    enabled: !isMock,
   });
+
+  const data = isMock
+    ? buildMockManagerDashboard(
+        mockAppointments,
+        mockDoctors,
+        mockPatients,
+        mockNotifications.filter((n) => !n.isRead).length
+      )
+    : liveData;
+  const isLoading = isMock ? false : liveLoading;
+  const isError = isMock ? false : liveError;
 
   return (
     <AppShellLayout

@@ -81,7 +81,7 @@ async function listPatientsForManager(options) {
       id: u._id.toString(),
       name: u.name,
       email: u.email,
-      accountStatus: u.accountStatus,
+      accountStatus: u.accountStatus === "inactive" ? "inactive" : "active",
       createdAt: u.createdAt,
       phone: profile?.phone || "",
       gender: profile?.gender || "prefer_not_to_say",
@@ -132,7 +132,7 @@ async function listDoctorsForManager(options) {
       bio: doc.bio,
       consultationDurationMinutes: doc.consultationDurationMinutes,
       availabilityStatus: doc.availabilityStatus,
-      accountStatus: doc.accountStatus,
+      accountStatus: doc.accountStatus === "inactive" ? "inactive" : "active",
       avatarUrl: doc.avatarUrl || "",
       schedules: (scheduleMap.get(doc._id.toString()) || []).sort(
         (a, b) => a.dayOfWeek - b.dayOfWeek

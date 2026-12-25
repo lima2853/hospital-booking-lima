@@ -10,16 +10,29 @@ import {
   markAllNotificationsRead,
   markNotificationRead,
 } from '../../services/notification.service';
+import { useDataSource } from '../../context/DataSourceContext';
 import { useToast } from '../../context/ToastContext';
 
 export function NotificationsPage() {
   const [filter, setFilter] = useState<'all' | 'unread'>('all');
   const queryClient = useQueryClient();
+  const {
+    isMock,
+    mockNotifications,
+    markMockNotificationRead,
+    markAllMockNotificationsRead,
+  } = useDataSource();
   const { showToast } = useToast();
 
-  const { data, isLoading, isError, refetch } = useQuery({
+  const {
+    data,
+    isLoading: liveLoading,
+    isError: liveError,
+    refetch,
+  } = useQuery({
     queryKey: ['notifications', filter],
     queryFn: () => fetchNotifications({ limit: 50, unreadOnly: filter === 'unread' }),
+    enabled: !isMock,
   });
 
   const markOneMutation = useMutation({
@@ -41,8 +54,16 @@ export function NotificationsPage() {
     },
   });
 
-  const notifications = data?.notifications || [];
-  const unreadCount = data?.unreadCount || 0;
+  const notifications = isMock
+    ? filter === 'unread'
+      ? mockNotifications.filter((n) => !n.isRead)
+      : mockNotifications
+    : data?.notifications || [];
+  const unreadCount = isMock
+    ? mockNotifications.filter((n) => !n.isRead).length
+    : data?.unreadCount || 0;
+  const isLoading = isMock ? false : liveLoading;
+  const isError = isMock ? false : liveError;
 
   return (
     <AppShellLayout
@@ -53,7 +74,18 @@ export function NotificationsPage() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => markAllMutation.mutate()}
+            onClick={() => {
+              if (isMock) {
+                markAllMockNotificationsRead();
+                showToast({
+                  variant: 'success',
+                  title: 'Notifications cleared (Mock)',
+                  description: 'All sample alerts marked as read.',
+                });
+                return;
+              }
+              markAllMutation.mutate();
+            }}
             isLoading={markAllMutation.isPending}
           >
             <CheckCheck className="h-4 w-4" aria-hidden="true" />
@@ -134,7 +166,11 @@ export function NotificationsPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => markOneMutation.mutate(item._id)}
+                    onClick={() =>
+                      isMock
+                        ? markMockNotificationRead(item._id)
+                        : markOneMutation.mutate(item._id)
+                    }
                     isLoading={
                       markOneMutation.isPending && markOneMutation.variables === item._id
                     }

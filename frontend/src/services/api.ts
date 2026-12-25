@@ -12,7 +12,14 @@ export class ApiClientError extends Error {
   }
 }
 
-const API_BASE_URL = '/api/v1';
+function resolveApiBaseUrl(): string {
+  const raw = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+  if (!raw) return '/api/v1';
+  const cleaned = raw.replace(/\/+$/, '');
+  return cleaned.endsWith('/api/v1') ? cleaned : `${cleaned}/api/v1`;
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 export async function apiRequest<T>(
   endpoint: string,

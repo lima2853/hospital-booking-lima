@@ -26,6 +26,24 @@ async function startServer(): Promise<void> {
   const distIndex = path.join(distDir, 'index.html');
   const hasDistBundle = fs.existsSync(distIndex);
 
+  const docsFileName = 'Teranga_Hospital_Project_Documentation_Alimatou_Njie.docx';
+  const docsPublicPath = path.resolve(import.meta.dirname, 'public', docsFileName);
+  const docsDistPath = path.resolve(distDir, docsFileName);
+
+  app.get([`/${docsFileName}`, '/download-documentation'], (_req, res) => {
+    const filePath = fs.existsSync(docsPublicPath) ? docsPublicPath : docsDistPath;
+    if (!fs.existsSync(filePath)) {
+      res.status(404).send('Documentation file not found.');
+      return;
+    }
+    res.setHeader(
+      'Content-Type',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    );
+    res.setHeader('Content-Disposition', `attachment; filename="${docsFileName}"`);
+    res.sendFile(filePath);
+  });
+
   // Serve Vite dev middleware when invoked via `npm run dev` (or when dist/index.html is absent),
   // and serve the built dist/ bundle when running `npm start` / production.
   const isDevLifecycle =

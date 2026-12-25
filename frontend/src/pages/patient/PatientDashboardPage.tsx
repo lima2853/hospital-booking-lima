@@ -7,15 +7,33 @@ import { Button } from '../../components/ui/Button';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { EmptyState, ErrorState, SkeletonRows } from '../../components/ui/States';
 import { fetchDashboardSummary } from '../../services/report.service';
+import { useDataSource } from '../../context/DataSourceContext';
+import { buildMockPatientDashboard } from '../../data/mockDashboardData';
 import type { PatientDashboardSummary } from '../../types/index';
 
 export function PatientDashboardPage() {
   const navigate = useNavigate();
+  const { isMock, mockAppointments, mockNotifications } = useDataSource();
 
-  const { data, isLoading, isError, refetch } = useQuery({
+  const {
+    data: liveData,
+    isLoading: liveLoading,
+    isError: liveError,
+    refetch,
+  } = useQuery({
     queryKey: ['dashboard', 'patient'],
     queryFn: () => fetchDashboardSummary<PatientDashboardSummary>(),
+    enabled: !isMock,
   });
+
+  const data = isMock
+    ? buildMockPatientDashboard(
+        mockAppointments,
+        mockNotifications.filter((n) => !n.isRead).length
+      )
+    : liveData;
+  const isLoading = isMock ? false : liveLoading;
+  const isError = isMock ? false : liveError;
 
   return (
     <AppShellLayout

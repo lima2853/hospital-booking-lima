@@ -21,6 +21,8 @@ function createApiApp(ensureReady) {
     [
       env.clientUrl,
       env.appUrl,
+      env.apiUrl,
+      "https://teranga-hospital.netlify.app",
       "http://localhost:3000",
       "http://localhost:5173",
       "http://127.0.0.1:3000",

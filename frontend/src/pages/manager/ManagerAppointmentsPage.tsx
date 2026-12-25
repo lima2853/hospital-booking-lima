@@ -18,9 +18,11 @@ import {
   rejectAppointment,
 } from '../../services/appointment.service';
 import { fetchManagerDoctors } from '../../services/user.service';
+import { useDataSource } from '../../context/DataSourceContext';
 import { useToast } from '../../context/ToastContext';
+import { filterMockAppointments } from '../../data/mockDashboardData';
 import { ApiClientError } from '../../services/api';
-import type { Appointment } from '../../types/index';
+import type { Appointment, AppointmentStatus } from '../../types/index';
 
 const STATUS_OPTIONS = ['all', 'Pending', 'Approved', 'Completed', 'Cancelled', 'Rejected', 'No-show'];
 
@@ -39,14 +41,23 @@ export function ManagerAppointmentsPage() {
   const [noteText, setNoteText] = useState('');
 
   const queryClient = useQueryClient();
+  const { isMock, mockDoctors, mockAppointments, updateMockAppointmentStatus } = useDataSource();
   const { showToast } = useToast();
 
-  const { data: doctors = [] } = useQuery({
+  const { data: liveDoctors = [] } = useQuery({
     queryKey: ['manager-doctors', 'filter'],
     queryFn: () => fetchManagerDoctors(),
+    enabled: !isMock,
   });
 
-  const { data, isLoading, isError, refetch } = useQuery({
+  const doctors = isMock ? mockDoctors : liveDoctors;
+
+  const {
+    data,
+    isLoading: liveLoading,
+    isError: liveError,
+    refetch,
+  } = useQuery({
     queryKey: ['appointments', 'manager', statusFilter, doctorFilter, dateFrom, dateTo, search],
     queryFn: () =>
       fetchAppointments({
@@ -57,7 +68,25 @@ export function ManagerAppointmentsPage() {
         search,
         limit: 50,
       }),
+    enabled: !isMock,
   });
+
+  const isLoading = isMock ? false : liveLoading;
+  const isError = isMock ? false : liveError;
+
+  const runMockStatus = (id: string, nextStatus: AppointmentStatus, label: string, note?: string) => {
+    const updated = updateMockAppointmentStatus(id, nextStatus, 'manager', note);
+    setReasonModal(null);
+    setNoteText('');
+    if (updated) {
+      setDetailTarget((prev) => (prev?._id === updated._id ? updated : prev));
+      showToast({
+        variant: 'success',
+        title: `${label} (Mock)`,
+        description: `${updated.bookingReference} updated in preview mode.`,
+      });
+    }
+  };
 
   const handleSuccess = (updated: Appointment, title: string) => {
     setReasonModal(null);
@@ -109,7 +138,15 @@ export function ManagerAppointmentsPage() {
     onError: handleError,
   });
 
-  const appointments = data?.appointments || [];
+  const appointments = isMock
+    ? filterMockAppointments(mockAppointments, {
+        status: statusFilter,
+        doctorId: doctorFilter,
+        dateFrom: dateFrom || undefined,
+        dateTo: dateTo || undefined,
+        search,
+      })
+    : data?.appointments || [];
 
   const columns: TableColumn<Appointment>[] = [
     {
@@ -171,7 +208,11 @@ export function ManagerAppointmentsPage() {
             <>
               <Button
                 size="sm"
-                onClick={() => approveMut.mutate(row._id)}
+                onClick={() =>
+                  isMock
+                    ? runMockStatus(row._id, 'Approved', 'Approved')
+                    : approveMut.mutate(row._id)
+                }
                 isLoading={approveMut.isPending && approveMut.variables === row._id}
               >
                 Approve
@@ -189,7 +230,11 @@ export function ManagerAppointmentsPage() {
             <>
               <Button
                 size="sm"
-                onClick={() => completeMut.mutate(row._id)}
+                onClick={() =>
+                  isMock
+                    ? runMockStatus(row._id, 'Completed', 'Completed')
+                    : completeMut.mutate(row._id)
+                }
                 isLoading={completeMut.isPending && completeMut.variables === row._id}
               >
                 Complete
@@ -197,7 +242,11 @@ export function ManagerAppointmentsPage() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => noShowMut.mutate(row._id)}
+                onClick={() =>
+                  isMock
+                    ? runMockStatus(row._id, 'No-show', 'Marked No-show')
+                    : noShowMut.mutate(row._id)
+                }
                 isLoading={noShowMut.isPending && noShowMut.variables === row._id}
               >
                 No-show
@@ -343,6 +392,15 @@ export function ManagerAppointmentsPage() {
               isLoading={rejectMut.isPending || cancelMut.isPending}
               onClick={() => {
                 if (!reasonModal) return;
+                if (isMock) {
+                  runMockStatus(
+                    reasonModal.appointment._id,
+                    reasonModal.mode === 'reject' ? 'Rejected' : 'Cancelled',
+                    reasonModal.mode === 'reject' ? 'Rejected' : 'Cancelled',
+                    noteText.trim()
+                  );
+                  return;
+                }
                 if (reasonModal.mode === 'reject') {
                   rejectMut.mutate({ id: reasonModal.appointment._id, reason: noteText.trim() });
                 } else {

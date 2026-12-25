@@ -7,17 +7,28 @@ import { StatusBadge } from '../../components/ui/StatusBadge';
 import { DataTable, type TableColumn } from '../../components/ui/Table';
 import { EmptyState, ErrorState, SkeletonRows } from '../../components/ui/States';
 import { fetchManagerPatients } from '../../services/user.service';
+import { useDataSource } from '../../context/DataSourceContext';
+import { filterMockPatients } from '../../data/mockDashboardData';
 import type { PatientDirectoryItem } from '../../types/index';
 
 export function ManagerPatientsPage() {
   const [search, setSearch] = useState('');
+  const { isMock } = useDataSource();
 
-  const { data, isLoading, isError, refetch } = useQuery({
+  const {
+    data,
+    isLoading: liveLoading,
+    isError: liveError,
+    refetch,
+  } = useQuery({
     queryKey: ['manager-patients', search],
     queryFn: () => fetchManagerPatients({ search, limit: 50 }),
+    enabled: !isMock,
   });
 
-  const patients = data?.patients || [];
+  const patients = isMock ? filterMockPatients(search) : data?.patients || [];
+  const isLoading = isMock ? false : liveLoading;
+  const isError = isMock ? false : liveError;
 
   const columns: TableColumn<PatientDirectoryItem>[] = [
     {

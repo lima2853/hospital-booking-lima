@@ -78,8 +78,19 @@ const STATUS_MAP: Record<StatusValue, StatusConfig> = {
   },
 };
 
-export function StatusBadge({ status }: { status: StatusValue }) {
-  const cfg = STATUS_MAP[status];
+const FALLBACK_STATUS: StatusConfig = {
+  label: 'Unknown',
+  textClass: 'text-slate-700',
+  bgClass: 'bg-slate-100',
+  borderClass: 'border-slate-200',
+  Icon: Clock,
+};
+
+export function StatusBadge({ status }: { status?: StatusValue | string | null }) {
+  const cfg = (status && STATUS_MAP[status as StatusValue]) || {
+    ...FALLBACK_STATUS,
+    label: status ? String(status) : 'Active',
+  };
   const Icon = cfg.Icon;
 
   return (

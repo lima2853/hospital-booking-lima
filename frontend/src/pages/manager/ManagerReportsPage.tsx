@@ -10,7 +10,12 @@ import {
   downloadAppointmentsCsv,
   fetchAppointmentsReport,
 } from '../../services/report.service';
+import { useDataSource } from '../../context/DataSourceContext';
 import { useToast } from '../../context/ToastContext';
+import {
+  buildMockAppointmentsReport,
+  downloadMockAppointmentsCsv,
+} from '../../data/mockDashboardData';
 
 const STATUS_OPTIONS = ['all', 'Pending', 'Approved', 'Completed', 'Cancelled', 'Rejected', 'No-show'];
 
@@ -21,17 +26,21 @@ export function ManagerReportsPage() {
   const [status, setStatus] = useState('all');
   const [isExporting, setIsExporting] = useState(false);
 
+  const { isMock, mockDoctors, mockAppointments } = useDataSource();
   const { showToast } = useToast();
 
-  const { data: doctors = [] } = useQuery({
+  const { data: liveDoctors = [] } = useQuery({
     queryKey: ['manager-doctors', 'reports'],
     queryFn: () => fetchManagerDoctors(),
+    enabled: !isMock,
   });
 
+  const doctors = isMock ? mockDoctors : liveDoctors;
+
   const {
-    data: report,
-    isLoading,
-    isError,
+    data: liveReport,
+    isLoading: liveLoading,
+    isError: liveError,
     refetch,
   } = useQuery({
     queryKey: ['reports', 'appointments', dateFrom, dateTo, doctorId, status],
@@ -42,11 +51,32 @@ export function ManagerReportsPage() {
         doctorId,
         status,
       }),
+    enabled: !isMock,
   });
+
+  const report = isMock
+    ? buildMockAppointmentsReport(mockAppointments, {
+        dateFrom: dateFrom || undefined,
+        dateTo: dateTo || undefined,
+        doctorId,
+        status,
+      })
+    : liveReport;
+  const isLoading = isMock ? false : liveLoading;
+  const isError = isMock ? false : liveError;
 
   const handleExport = async () => {
     setIsExporting(true);
     try {
+      if (isMock && report) {
+        downloadMockAppointmentsCsv(report);
+        showToast({
+          variant: 'success',
+          title: 'CSV exported (Mock)',
+          description: 'Sample appointment report downloaded.',
+        });
+        return;
+      }
       await downloadAppointmentsCsv({
         dateFrom: dateFrom || undefined,
         dateTo: dateTo || undefined,

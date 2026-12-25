@@ -16,7 +16,9 @@ import {
   updateDoctorByManager,
 } from '../../services/user.service';
 import { updateDoctorSchedule } from '../../services/schedule.service';
+import { useDataSource } from '../../context/DataSourceContext';
 import { useToast } from '../../context/ToastContext';
+import { filterMockDoctors } from '../../data/mockDashboardData';
 import { ApiClientError } from '../../services/api';
 import type { AccountStatus, ManagerDoctorItem } from '../../types/index';
 
@@ -49,17 +51,29 @@ export function ManagerDoctorsPage() {
   const [editBio, setEditBio] = useState('');
 
   const queryClient = useQueryClient();
+  const {
+    isMock,
+    mockDoctors,
+    addMockDoctor,
+    updateMockDoctor,
+    updateMockDoctorSchedules,
+  } = useDataSource();
   const { showToast } = useToast();
 
   const {
-    data: doctors = [],
-    isLoading,
-    isError,
+    data: liveDoctors = [],
+    isLoading: liveLoading,
+    isError: liveError,
     refetch,
   } = useQuery({
     queryKey: ['manager-doctors', search],
     queryFn: () => fetchManagerDoctors({ search }),
+    enabled: !isMock,
   });
+
+  const doctors = isMock ? filterMockDoctors(mockDoctors, search) : liveDoctors;
+  const isLoading = isMock ? false : liveLoading;
+  const isError = isMock ? false : liveError;
 
   const invalidateDoctorData = () => {
     void queryClient.invalidateQueries({ queryKey: ['manager-doctors'] });
@@ -158,7 +172,7 @@ export function ManagerDoctorsPage() {
 
   const handleCreateSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    createMutation.mutate({
+    const payload = {
       name: newName.trim(),
       email: newEmail.trim(),
       password: newPassword,
@@ -167,24 +181,61 @@ export function ManagerDoctorsPage() {
       yearsOfExperience: Number(newExperience) || 0,
       consultationDurationMinutes: Number(newDuration) || 30,
       bio: newBio.trim(),
-    });
+    };
+    if (isMock) {
+      const created = addMockDoctor({
+        name: payload.name,
+        email: payload.email,
+        specialty: payload.specialty,
+        qualifications: payload.qualifications,
+        yearsOfExperience: payload.yearsOfExperience,
+        consultationDurationMinutes: payload.consultationDurationMinutes,
+        bio: payload.bio,
+        availabilityStatus: 'available',
+        accountStatus: 'active',
+      });
+      setCreateOpen(false);
+      setNewName('');
+      setNewEmail('');
+      setNewSpecialty('');
+      setNewQualifications('');
+      setNewBio('');
+      showToast({
+        variant: 'success',
+        title: `Added ${created.name} (Mock)`,
+        description: 'Added to sample preview data only.',
+      });
+      return;
+    }
+    createMutation.mutate(payload);
   };
 
   const handleEditSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editDoctor) return;
+    const payload = {
+      name: editName.trim(),
+      specialty: editSpecialty.trim(),
+      qualifications: editQualifications.trim(),
+      yearsOfExperience: Number(editExperience) || 0,
+      consultationDurationMinutes: Number(editDuration) || 30,
+      availabilityStatus: editAvailability,
+      accountStatus: editAccountStatus,
+      bio: editBio.trim(),
+    };
+    if (isMock) {
+      const updated = updateMockDoctor(editDoctor.id, payload);
+      setEditDoctor(null);
+      showToast({
+        variant: 'success',
+        title: `Updated ${updated?.name || editDoctor.name} (Mock)`,
+        description: 'Saved to sample preview data only.',
+      });
+      return;
+    }
     updateMutation.mutate({
       id: editDoctor.id,
-      payload: {
-        name: editName.trim(),
-        specialty: editSpecialty.trim(),
-        qualifications: editQualifications.trim(),
-        yearsOfExperience: Number(editExperience) || 0,
-        consultationDurationMinutes: Number(editDuration) || 30,
-        availabilityStatus: editAvailability,
-        accountStatus: editAccountStatus,
-        bio: editBio.trim(),
-      },
+      payload,
     });
   };
 
@@ -468,6 +519,16 @@ export function ManagerDoctorsPage() {
               defaultDuration={scheduleDoctor.consultationDurationMinutes}
               isSaving={scheduleMutation.isPending}
               onSave={async (schedules) => {
+                if (isMock) {
+                  updateMockDoctorSchedules(scheduleDoctor.id, schedules);
+                  setScheduleDoctor(null);
+                  showToast({
+                    variant: 'success',
+                    title: 'Schedule updated (Mock)',
+                    description: 'Saved to sample preview data only.',
+                  });
+                  return;
+                }
                 await scheduleMutation.mutateAsync({
                   doctorId: scheduleDoctor.id,
                   schedules,

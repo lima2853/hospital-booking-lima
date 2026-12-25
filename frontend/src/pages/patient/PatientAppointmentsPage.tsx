@@ -11,7 +11,9 @@ import { Modal } from '../../components/ui/Modal';
 import { EmptyState, ErrorState, SkeletonRows } from '../../components/ui/States';
 import { AppointmentDetailModal } from '../../components/appointments/AppointmentDetailModal';
 import { cancelAppointment, fetchAppointments } from '../../services/appointment.service';
+import { useDataSource } from '../../context/DataSourceContext';
 import { useToast } from '../../context/ToastContext';
+import { filterMockAppointments } from '../../data/mockDashboardData';
 import { ApiClientError } from '../../services/api';
 import type { Appointment } from '../../types/index';
 
@@ -25,9 +27,15 @@ export function PatientAppointmentsPage() {
   const [cancelReason, setCancelReason] = useState('');
 
   const queryClient = useQueryClient();
+  const { isMock, mockAppointments, mockPatients, updateMockAppointmentStatus } = useDataSource();
   const { showToast } = useToast();
 
-  const { data, isLoading, isError, refetch } = useQuery({
+  const {
+    data,
+    isLoading: liveLoading,
+    isError: liveError,
+    refetch,
+  } = useQuery({
     queryKey: ['appointments', 'patient', statusFilter, search],
     queryFn: () =>
       fetchAppointments({
@@ -35,7 +43,11 @@ export function PatientAppointmentsPage() {
         search,
         limit: 30,
       }),
+    enabled: !isMock,
   });
+
+  const isLoading = isMock ? false : liveLoading;
+  const isError = isMock ? false : liveError;
 
   const cancelMutation = useMutation({
     mutationFn: ({ id, reason }: { id: string; reason?: string }) =>
@@ -65,7 +77,15 @@ export function PatientAppointmentsPage() {
     },
   });
 
-  const appointments = data?.appointments || [];
+  const appointments = isMock
+    ? filterMockAppointments(
+        mockAppointments.filter((a) => a.patient._id === mockPatients[0]?.id),
+        {
+          status: statusFilter,
+          search,
+        }
+      )
+    : data?.appointments || [];
 
   const columns: TableColumn<Appointment>[] = [
     {
@@ -249,6 +269,25 @@ export function PatientAppointmentsPage() {
               isLoading={cancelMutation.isPending}
               onClick={() => {
                 if (!cancelTarget) return;
+                if (isMock) {
+                  const updated = updateMockAppointmentStatus(
+                    cancelTarget._id,
+                    'Cancelled',
+                    'patient',
+                    cancelReason.trim() || 'Cancelled by patient'
+                  );
+                  setCancelTarget(null);
+                  setCancelReason('');
+                  if (updated) {
+                    setDetailTarget((prev) => (prev?._id === updated._id ? updated : prev));
+                    showToast({
+                      variant: 'info',
+                      title: `Cancelled ${updated.bookingReference} (Mock)`,
+                      description: 'Updated in sample preview data only.',
+                    });
+                  }
+                  return;
+                }
                 cancelMutation.mutate({
                   id: cancelTarget._id,
                   reason: cancelReason.trim(),

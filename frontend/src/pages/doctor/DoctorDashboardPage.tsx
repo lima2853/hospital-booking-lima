@@ -10,20 +10,38 @@ import { Modal } from '../../components/ui/Modal';
 import { EmptyState, ErrorState, SkeletonRows } from '../../components/ui/States';
 import { fetchDashboardSummary } from '../../services/report.service';
 import { approveAppointment, rejectAppointment } from '../../services/appointment.service';
+import { useDataSource } from '../../context/DataSourceContext';
 import { useToast } from '../../context/ToastContext';
+import { buildMockDoctorDashboard } from '../../data/mockDashboardData';
 import { ApiClientError } from '../../services/api';
 import type { Appointment, DoctorDashboardSummary } from '../../types/index';
 
 export function DoctorDashboardPage() {
   const queryClient = useQueryClient();
+  const { isMock, mockAppointments, mockNotifications, updateMockAppointmentStatus } = useDataSource();
   const { showToast } = useToast();
   const [rejectTarget, setRejectTarget] = useState<Appointment | null>(null);
   const [rejectReason, setRejectReason] = useState('');
 
-  const { data, isLoading, isError, refetch } = useQuery({
+  const {
+    data: liveData,
+    isLoading: liveLoading,
+    isError: liveError,
+    refetch,
+  } = useQuery({
     queryKey: ['dashboard', 'doctor'],
     queryFn: () => fetchDashboardSummary<DoctorDashboardSummary>(),
+    enabled: !isMock,
   });
+
+  const data = isMock
+    ? buildMockDoctorDashboard(
+        mockAppointments,
+        mockNotifications.filter((n) => !n.isRead).length
+      )
+    : liveData;
+  const isLoading = isMock ? false : liveLoading;
+  const isError = isMock ? false : liveError;
 
   const invalidateAll = () => {
     void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
@@ -182,7 +200,25 @@ export function DoctorDashboardPage() {
                         <div className="flex items-center gap-2">
                           <Button
                             size="sm"
-                            onClick={() => approveMutation.mutate(appt._id)}
+                            onClick={() => {
+                              if (isMock) {
+                                const updated = updateMockAppointmentStatus(
+                                  appt._id,
+                                  'Approved',
+                                  'doctor',
+                                  'Appointment approved'
+                                );
+                                if (updated) {
+                                  showToast({
+                                    variant: 'success',
+                                    title: `Approved ${updated.bookingReference} (Mock)`,
+                                    description: 'Updated in sample preview data only.',
+                                  });
+                                }
+                                return;
+                              }
+                              approveMutation.mutate(appt._id);
+                            }}
                             isLoading={
                               approveMutation.isPending && approveMutation.variables === appt._id
                             }
@@ -278,6 +314,24 @@ export function DoctorDashboardPage() {
               isLoading={rejectMutation.isPending}
               onClick={() => {
                 if (!rejectTarget) return;
+                if (isMock) {
+                  const updated = updateMockAppointmentStatus(
+                    rejectTarget._id,
+                    'Rejected',
+                    'doctor',
+                    rejectReason.trim() || 'Declined by physician'
+                  );
+                  setRejectTarget(null);
+                  setRejectReason('');
+                  if (updated) {
+                    showToast({
+                      variant: 'info',
+                      title: `Declined ${updated.bookingReference} (Mock)`,
+                      description: 'Updated in sample preview data only.',
+                    });
+                  }
+                  return;
+                }
                 rejectMutation.mutate({
                   id: rejectTarget._id,
                   reason: rejectReason.trim(),
