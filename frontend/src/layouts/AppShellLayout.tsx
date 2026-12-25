@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Calendar,
   LayoutDashboard,
@@ -77,6 +77,7 @@ export function AppShellLayout({
 }) {
   const { user, logout } = useAuth();
   const { dataMode, isMock, setDataMode, mockNotifications } = useDataSource();
+  const queryClient = useQueryClient();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -98,6 +99,9 @@ export function AppShellLayout({
   const handleModeSwitch = (mode: 'live' | 'mock') => {
     if (mode === dataMode) return;
     setDataMode(mode);
+    if (mode === 'live') {
+      void queryClient.invalidateQueries();
+    }
     showToast({
       variant: 'info',
       title: mode === 'mock' ? 'Switched to Mock Data' : 'Switched to Live Data',

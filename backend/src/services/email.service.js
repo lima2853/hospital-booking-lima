@@ -3,7 +3,6 @@ import { env } from "../config/env.js";
 import { logger } from "../utils/logger.js";
 const devEmailLog = [];
 class SmtpEmailProvider {
-  transporter;
   constructor() {
     this.transporter = nodemailer.createTransport({
       host: env.smtp.host,
