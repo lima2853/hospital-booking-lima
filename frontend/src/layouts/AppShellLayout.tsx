@@ -206,8 +206,10 @@ export function AppShellLayout({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex">
-      <aside className="hidden lg:block lg:w-64 lg:shrink-0">{sidebarContent}</aside>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:block lg:h-screen lg:w-64 lg:overflow-y-auto">
+        {sidebarContent}
+      </aside>
 
       {sidebarOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
@@ -216,11 +218,13 @@ export function AppShellLayout({
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-72 max-w-full">{sidebarContent}</aside>
+          <aside className="relative z-10 h-full w-72 max-w-full overflow-y-auto">
+            {sidebarContent}
+          </aside>
         </div>
       ) : null}
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-h-screen min-w-0 flex-col lg:pl-64">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
