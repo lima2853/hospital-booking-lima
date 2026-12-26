@@ -242,7 +242,7 @@ export function ManagerDoctorsPage() {
   return (
     <AppShellLayout
       title="Doctors & Schedules"
-      breadcrumb="Hospital Administration / Doctors"
+      breadcrumb="Clinic Administration / Doctors"
       actions={
         <Button size="sm" onClick={() => setCreateOpen(true)}>
           <Plus className="h-4 w-4" aria-hidden="true" />

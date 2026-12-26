@@ -47,7 +47,7 @@ export function ManagerDashboardPage() {
   return (
     <AppShellLayout
       title="Clinic Overview"
-      breadcrumb="Hospital Administration / Overview"
+      breadcrumb="Clinic Administration / Overview"
       actions={
         <Link to="/manager/reports">
           <Button variant="outline" size="sm">

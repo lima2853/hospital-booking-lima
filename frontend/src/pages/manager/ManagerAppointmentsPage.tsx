@@ -268,7 +268,7 @@ export function ManagerAppointmentsPage() {
   return (
     <AppShellLayout
       title="All Clinic Appointments"
-      breadcrumb="Hospital Administration / Appointments"
+      breadcrumb="Clinic Administration / Appointments"
     >
       <div className="space-y-5">
         <Card>

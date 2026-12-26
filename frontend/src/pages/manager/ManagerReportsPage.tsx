@@ -107,7 +107,7 @@ export function ManagerReportsPage() {
   return (
     <AppShellLayout
       title="Operational Reports"
-      breadcrumb="Hospital Administration / Reports"
+      breadcrumb="Clinic Administration / Reports"
       actions={
         <Button size="sm" onClick={handleExport} isLoading={isExporting}>
           <Download className="h-4 w-4" aria-hidden="true" />
