@@ -24,7 +24,7 @@ type LoginFormValues = z.infer<typeof loginFormSchema>;
 const ROLE_SUBTITLES: Record<UserRole, string> = {
   patient: 'View upcoming bookings, check doctor availability, and track appointment updates.',
   doctor: 'Review pending requests, inspect today’s schedule, and verify booking references.',
-  manager: 'Manage clinic physicians, schedules, appointment queues, and operational reports.',
+  manager: 'Manage clinic doctors, schedules, appointment queues, and operational reports.',
 };
 
 function parseInitialRole(param: string | null): UserRole {

@@ -47,7 +47,7 @@ export function ManagerDashboardPage() {
   return (
     <AppShellLayout
       title="Clinic Overview"
-      breadcrumb="Clinic Administration / Overview"
+      breadcrumb="Hospital Administration / Overview"
       actions={
         <Link to="/manager/reports">
           <Button variant="outline" size="sm">
@@ -103,7 +103,7 @@ export function ManagerDashboardPage() {
 
             <Card>
               <div className="flex items-center justify-between">
-                <p className="text-xs font-medium text-slate-500">Active Physicians</p>
+                <p className="text-xs font-medium text-slate-500">Active Doctors</p>
                 <Stethoscope className="h-4 w-4 text-sky-700" aria-hidden="true" />
               </div>
               <p className="mt-2 text-2xl font-bold text-slate-950 tabular-nums">
@@ -113,7 +113,7 @@ export function ManagerDashboardPage() {
                 to="/manager/doctors"
                 className="mt-1 inline-block text-xs font-medium text-sky-700 hover:underline"
               >
-                Manage physicians
+                Manage doctors
               </Link>
             </Card>
 
@@ -164,7 +164,7 @@ export function ManagerDashboardPage() {
             </Card>
 
             <Card
-              title="Physician Workload"
+              title="Doctor Workload"
               headerAction={
                 <Link
                   to="/manager/doctors"
@@ -177,14 +177,14 @@ export function ManagerDashboardPage() {
               {data.doctorActivity.length === 0 ? (
                 <EmptyState
                   title="No activity recorded yet"
-                  description="Physician totals appear here once appointments are booked."
+                  description="Doctor totals appear here once appointments are booked."
                 />
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
                       <tr className="border-b border-slate-200 text-slate-500">
-                        <th className="py-2 pr-3 font-semibold">Physician</th>
+                        <th className="py-2 pr-3 font-semibold">Doctor</th>
                         <th className="py-2 px-2 text-right font-semibold">Total</th>
                         <th className="py-2 px-2 text-right font-semibold">Pending</th>
                         <th className="py-2 pl-2 text-right font-semibold">Completed</th>

@@ -73,7 +73,7 @@ export function BookAppointmentPage() {
       showToast({
         variant: 'success',
         title: `Request submitted (${created.bookingReference})`,
-        description: 'Your consultation request is now pending physician review.',
+        description: 'Your consultation request is now pending doctor review.',
       });
     },
     onError: (err) => {
@@ -89,7 +89,7 @@ export function BookAppointmentPage() {
   const handleBook = (e: React.FormEvent) => {
     e.preventDefault();
     if (!doctorId || !appointmentDate || !selectedSlot) {
-      setSubmitError('Please select a physician, date, and available time slot.');
+      setSubmitError('Please select a doctor, date, and available time slot.');
       return;
     }
     setSubmitError(null);
@@ -135,7 +135,7 @@ export function BookAppointmentPage() {
 
             <dl className="grid gap-3 sm:grid-cols-2 text-sm">
               <div className="rounded-lg border border-slate-200 p-3">
-                <dt className="text-xs text-slate-500">Physician</dt>
+                <dt className="text-xs text-slate-500">Doctor</dt>
                 <dd className="mt-0.5 font-semibold text-slate-950">
                   {confirmedBooking.doctor?.user?.name}
                 </dd>
@@ -184,7 +184,7 @@ export function BookAppointmentPage() {
             <SkeletonRows rows={4} />
           ) : doctors.length === 0 ? (
             <EmptyState
-              title="No physicians currently accepting bookings"
+              title="No doctors currently accepting bookings"
               description="Please check back shortly or contact clinic reception."
             />
           ) : (
@@ -204,7 +204,7 @@ export function BookAppointmentPage() {
                     htmlFor="booking-doctor"
                     className="mb-1.5 block text-sm font-medium text-slate-800"
                   >
-                    Physician
+                    Doctor
                   </label>
                   <select
                     id="booking-doctor"
@@ -262,7 +262,7 @@ export function BookAppointmentPage() {
                       {slotsResult?.reason || 'No open slots on this date'}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500">
-                      Try choosing another weekday or physician.
+                      Try choosing another weekday or doctor.
                     </p>
                   </div>
                 ) : (

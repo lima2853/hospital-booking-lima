@@ -73,7 +73,7 @@ export function ManagerPatientsPage() {
   return (
     <AppShellLayout
       title="Patient Directory"
-      breadcrumb="Clinic Administration / Patients"
+      breadcrumb="Hospital Administration / Patients"
     >
       <div className="space-y-5">
         <Card>

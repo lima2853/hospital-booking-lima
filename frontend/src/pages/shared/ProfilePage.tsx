@@ -173,7 +173,7 @@ export function ProfilePage() {
                     label="Specialty"
                     value={user.profile?.specialty || ''}
                     disabled
-                    helperText="Managed by Clinic Administration"
+                    helperText="Managed by Hospital Administration"
                   />
                   <Input
                     label="Qualifications"

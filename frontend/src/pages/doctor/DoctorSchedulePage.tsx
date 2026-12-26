@@ -42,7 +42,7 @@ export function DoctorSchedulePage() {
   return (
     <AppShellLayout
       title="My Weekly Schedule"
-      breadcrumb="Physician Portal / My Schedule"
+      breadcrumb="Doctor Portal / My Schedule"
     >
       {isLoading ? (
         <Card>

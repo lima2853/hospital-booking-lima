@@ -179,7 +179,7 @@ async function getAppointmentWithAccessCheck(appointmentId, actor) {
   } else if (actor.role === "doctor") {
     const doctor = await DoctorProfile.findOne({ user: actor.id }).select("_id");
     if (!doctor || appointment.doctor.toString() !== doctor._id.toString()) {
-      throw new ApiError(403, "This appointment is not assigned to your physician profile");
+      throw new ApiError(403, "This appointment is not assigned to your doctor profile");
     }
   }
   return appointment;

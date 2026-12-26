@@ -246,7 +246,7 @@ export function DoctorAppointmentsPage() {
   return (
     <AppShellLayout
       title="Assigned Appointments"
-      breadcrumb="Physician Portal / Appointments"
+      breadcrumb="Doctor Portal / Appointments"
     >
       <div className="space-y-5">
         <Card>

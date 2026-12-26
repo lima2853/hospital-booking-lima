@@ -98,7 +98,7 @@ async function seedDatabase(options = {}) {
       qualifications: "MBBS, MRCGP",
       yearsOfExperience: 15,
       duration: 20,
-      bio: "Lead consulting physician conducting general clinical evaluations, physical checkups, official medical reports, and specialist referrals.",
+      bio: "Lead consulting doctor conducting general clinical evaluations, physical checkups, official medical reports, and specialist referrals.",
       avatarUrl: "",
       days: [1, 2, 3, 4, 5, 6],
       startTime: "08:00",
@@ -126,7 +126,7 @@ async function seedDatabase(options = {}) {
       qualifications: "MBBS, MSc Path",
       yearsOfExperience: 12,
       duration: 20,
-      bio: "Clinical laboratory physician overseeing diagnostic blood work, specimen examinations, screening panels, and lab report reviews.",
+      bio: "Clinical laboratory doctor overseeing diagnostic blood work, specimen examinations, screening panels, and lab report reviews.",
       avatarUrl: "",
       days: [1, 2, 3, 4, 5, 6],
       startTime: "08:00",
@@ -333,7 +333,7 @@ async function seedDatabase(options = {}) {
       endTime: "15:00",
       status: "Rejected",
       reason: "Requested cardiology slot unavailable due to regional clinic rounds",
-      rejectionReason: "Physician conducting hospital outreach rounds; please rebook next week."
+      rejectionReason: "Doctor conducting hospital outreach rounds; please rebook next week."
     },
     {
       patient: createdPatients[3].id,

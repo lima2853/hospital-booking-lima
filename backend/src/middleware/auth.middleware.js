@@ -48,7 +48,7 @@ async function authenticate(req, _res, next) {
       throw new ApiError(401, "Account associated with this session no longer exists.");
     }
     if (user.accountStatus !== "active") {
-      throw new ApiError(403, "This account has been deactivated. Contact clinic administration.");
+      throw new ApiError(403, "This account has been deactivated. Contact hospital administration.");
     }
     req.user = {
       id: user._id.toString(),

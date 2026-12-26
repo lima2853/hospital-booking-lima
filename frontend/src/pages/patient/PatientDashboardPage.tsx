@@ -141,7 +141,7 @@ export function PatientDashboardPage() {
                           </span>
                           <span className="text-slate-300">·</span>
                           <span className="text-sm font-semibold text-slate-950">
-                            {appt.doctor?.user?.name || 'Physician'}
+                            {appt.doctor?.user?.name || 'Doctor'}
                           </span>
                           <span className="text-slate-300">·</span>
                           <span className="text-xs text-slate-600">{appt.doctor?.specialty}</span>

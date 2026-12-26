@@ -65,7 +65,7 @@ type RegisterFormValues = z.infer<typeof registerFormSchema>;
 
 const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
   patient: 'Create an outpatient account to browse specialists, book slots, and track visits.',
-  doctor: 'Create a physician account with clinical specialty details to manage appointments.',
+  doctor: 'Create a doctor account with clinical specialty details to manage appointments.',
   manager: 'Create a clinic administrator account to oversee doctors, schedules, and reports.',
 };
 
@@ -175,7 +175,7 @@ export function RegisterPage() {
 
   const roleTitle =
     selectedRole === 'doctor'
-      ? 'Physician Account Registration'
+      ? 'Doctor Account Registration'
       : selectedRole === 'manager'
         ? 'Clinic Manager Registration'
         : 'Patient Registration';

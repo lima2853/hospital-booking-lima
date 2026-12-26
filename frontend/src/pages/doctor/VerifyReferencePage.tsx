@@ -73,7 +73,7 @@ export function VerifyReferencePage() {
   return (
     <AppShellLayout
       title="Verify Booking Reference"
-      breadcrumb="Physician Portal / Verify Reference"
+      breadcrumb="Doctor Portal / Verify Reference"
     >
       <div className="max-w-2xl space-y-6">
         <Card

@@ -44,7 +44,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
               href="/#physicians"
               className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              Physicians
+              Doctors
             </a>
             <a
               href="/#how-it-works"
@@ -101,7 +101,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="rounded-lg px-3 py-2.5 hover:bg-slate-50"
               >
-                Physicians
+                Doctors
               </a>
               <a
                 href="/#how-it-works"
@@ -177,7 +177,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
               <ul className="space-y-2 text-sm text-slate-600">
                 <li>
                   <Link to="/login" className="hover:text-slate-950">
-                    Physician Sign In
+                    Doctor Sign In
                   </Link>
                 </li>
                 <li>

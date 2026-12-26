@@ -41,10 +41,10 @@ export function AppointmentDetailModal({
           <div className="rounded-lg border border-slate-200 p-3.5 space-y-1.5">
             <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
               <Stethoscope className="h-3.5 w-3.5 text-sky-700" aria-hidden="true" />
-              <span>Attending Physician</span>
+              <span>Attending Doctor</span>
             </div>
             <p className="text-sm font-semibold text-slate-950">
-              {appointment.doctor?.user?.name || 'Physician'}
+              {appointment.doctor?.user?.name || 'Doctor'}
             </p>
             <p className="text-xs text-slate-600">
               {appointment.doctor?.specialty}

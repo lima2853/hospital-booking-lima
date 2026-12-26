@@ -62,7 +62,7 @@ export function DoctorDirectoryPage() {
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search physician name or specialty..."
+                placeholder="Search doctor name or specialty..."
                 aria-label="Search doctors"
                 className="block w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-100"
               />
@@ -108,7 +108,7 @@ export function DoctorDirectoryPage() {
         ) : doctors.length === 0 ? (
           <EmptyState
             icon={Stethoscope}
-            title="No matching physicians found"
+            title="No matching doctors found"
             description="Try clearing your search term or selecting a different specialty filter."
             actionLabel="Reset Filters"
             onAction={() => {
@@ -191,7 +191,7 @@ export function DoctorDirectoryPage() {
       <Modal
         isOpen={Boolean(selectedDoctorId)}
         onClose={() => setSelectedDoctorId(null)}
-        title={doctorDetail ? doctorDetail.name : 'Physician Schedule'}
+        title={doctorDetail ? doctorDetail.name : 'Doctor Schedule'}
         description={
           doctorDetail
             ? `${doctorDetail.specialty} · ${doctorDetail.qualifications}`

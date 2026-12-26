@@ -100,7 +100,7 @@ export function ManagerDoctorsPage() {
     onError: (err) => {
       showToast({
         variant: 'error',
-        title: 'Could not create physician',
+        title: 'Could not create doctor',
         description: err instanceof ApiClientError ? err.message : 'Check input values.',
       });
     },
@@ -120,7 +120,7 @@ export function ManagerDoctorsPage() {
       showToast({
         variant: 'success',
         title: `Updated ${updated.name}`,
-        description: 'Physician profile saved.',
+        description: 'Doctor profile saved.',
       });
     },
     onError: (err) => {
@@ -242,11 +242,11 @@ export function ManagerDoctorsPage() {
   return (
     <AppShellLayout
       title="Doctors & Schedules"
-      breadcrumb="Clinic Administration / Physicians"
+      breadcrumb="Hospital Administration / Doctors"
       actions={
         <Button size="sm" onClick={() => setCreateOpen(true)}>
           <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>Add Physician</span>
+          <span>Add Doctor</span>
         </Button>
       }
     >
@@ -261,8 +261,8 @@ export function ManagerDoctorsPage() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search physician by name, email, or specialty..."
-              aria-label="Search physicians"
+              placeholder="Search doctor by name, email, or specialty..."
+              aria-label="Search doctors"
               className="block w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 focus:border-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-100"
             />
           </div>
@@ -277,9 +277,9 @@ export function ManagerDoctorsPage() {
         ) : doctors.length === 0 ? (
           <EmptyState
             icon={Stethoscope}
-            title="No physicians found"
-            description="Add a new physician profile or clear your search filter."
-            actionLabel="Add Physician"
+            title="No doctors found"
+            description="Add a new doctor profile or clear your search filter."
+            actionLabel="Add Doctor"
             onAction={() => setCreateOpen(true)}
           />
         ) : (
@@ -329,11 +329,11 @@ export function ManagerDoctorsPage() {
         )}
       </div>
 
-      {/* Add Physician Modal */}
+      {/* Add Doctor Modal */}
       <Modal
         isOpen={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Add New Physician"
+        title="Add New Doctor"
         description="Creates a doctor account with a default Monday–Friday clinic schedule."
         maxWidthClass="max-w-xl"
       >
@@ -410,17 +410,17 @@ export function ManagerDoctorsPage() {
               Cancel
             </Button>
             <Button type="submit" isLoading={createMutation.isPending}>
-              Create Physician
+              Create Doctor
             </Button>
           </div>
         </form>
       </Modal>
 
-      {/* Edit Physician Modal */}
+      {/* Edit Doctor Modal */}
       <Modal
         isOpen={Boolean(editDoctor)}
         onClose={() => setEditDoctor(null)}
-        title={editDoctor ? `Edit ${editDoctor.name}` : 'Edit Physician'}
+        title={editDoctor ? `Edit ${editDoctor.name}` : 'Edit Doctor'}
         maxWidthClass="max-w-xl"
       >
         <form onSubmit={handleEditSubmit} className="space-y-4">

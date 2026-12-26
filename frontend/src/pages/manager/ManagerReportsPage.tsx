@@ -107,7 +107,7 @@ export function ManagerReportsPage() {
   return (
     <AppShellLayout
       title="Operational Reports"
-      breadcrumb="Clinic Administration / Reports"
+      breadcrumb="Hospital Administration / Reports"
       actions={
         <Button size="sm" onClick={handleExport} isLoading={isExporting}>
           <Download className="h-4 w-4" aria-hidden="true" />
@@ -137,13 +137,13 @@ export function ManagerReportsPage() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Physician</label>
+              <label className="mb-1 block text-xs font-medium text-slate-600">Doctor</label>
               <select
                 value={doctorId}
                 onChange={(e) => setDoctorId(e.target.value)}
                 className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
               >
-                <option value="all">All physicians</option>
+                <option value="all">All doctors</option>
                 {doctors.map((d) => (
                   <option key={d.id} value={d.id}>
                     {d.name}
@@ -228,12 +228,12 @@ export function ManagerReportsPage() {
               </Card>
 
               <Card
-                title="Outcomes by Physician"
+                title="Outcomes by Doctor"
                 description="Completed, cancelled, rejected, and missed appointments"
               >
                 {report.byDoctor.length === 0 ? (
                   <EmptyState
-                    title="No physician breakdown available"
+                    title="No doctor breakdown available"
                     description="No appointments matched the selected filters."
                   />
                 ) : (
@@ -241,7 +241,7 @@ export function ManagerReportsPage() {
                     <table className="w-full text-left text-xs">
                       <thead>
                         <tr className="border-b border-slate-200 text-slate-500">
-                          <th className="py-2 pr-2 font-semibold">Physician</th>
+                          <th className="py-2 pr-2 font-semibold">Doctor</th>
                           <th className="py-2 px-2 text-right font-semibold">Total</th>
                           <th className="py-2 px-2 text-right font-semibold">Done</th>
                           <th className="py-2 px-2 text-right font-semibold">Cancel</th>

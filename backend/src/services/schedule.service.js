@@ -84,7 +84,7 @@ async function getDoctorDetailsById(doctorId) {
   return {
     id: doctor._id.toString(),
     userId: userObj?._id?.toString() || "",
-    name: userObj?.name || "Physician",
+    name: userObj?.name || "Doctor",
     specialty: doctor.specialty,
     qualifications: doctor.qualifications,
     yearsOfExperience: doctor.yearsOfExperience,

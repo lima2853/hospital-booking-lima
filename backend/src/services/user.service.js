@@ -124,7 +124,7 @@ async function listDoctorsForManager(options) {
     return {
       id: doc._id.toString(),
       userId: userObj?._id?.toString() || "",
-      name: userObj?.name || "Physician",
+      name: userObj?.name || "Doctor",
       email: userObj?.email || "",
       specialty: doc.specialty,
       qualifications: doc.qualifications,

@@ -168,7 +168,7 @@ export const MOCK_DOCTORS: ManagerDoctorItem[] = [
     specialty: 'General Medicine',
     qualifications: 'MBBS, MSc Public Health',
     yearsOfExperience: 9,
-    bio: 'Outpatient physician handling general consultations, chronic disease follow-up, and reports.',
+    bio: 'Outpatient doctor handling general consultations, chronic disease follow-up, and reports.',
     consultationDurationMinutes: 30,
     availabilityStatus: 'available',
     accountStatus: 'active',
@@ -219,7 +219,7 @@ function buildMockAppointment(
       changedByRole: status === 'Cancelled' ? 'patient' : 'doctor',
       note:
         status === 'Approved'
-          ? 'Slot confirmed by physician'
+          ? 'Slot confirmed by doctor'
           : status === 'Completed'
             ? 'Consultation completed'
             : status === 'Rejected'

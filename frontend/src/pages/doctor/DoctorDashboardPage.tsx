@@ -92,8 +92,8 @@ export function DoctorDashboardPage() {
 
   return (
     <AppShellLayout
-      title="Physician Overview"
-      breadcrumb="Physician Portal / Overview"
+      title="Doctor Overview"
+      breadcrumb="Doctor Portal / Overview"
       actions={
         <Link to="/doctor/verify">
           <Button variant="outline" size="sm">
@@ -319,7 +319,7 @@ export function DoctorDashboardPage() {
                     rejectTarget._id,
                     'Rejected',
                     'doctor',
-                    rejectReason.trim() || 'Declined by physician'
+                    rejectReason.trim() || 'Declined by doctor'
                   );
                   setRejectTarget(null);
                   setRejectReason('');

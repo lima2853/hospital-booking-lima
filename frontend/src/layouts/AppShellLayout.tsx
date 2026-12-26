@@ -60,8 +60,8 @@ const ROLE_NAV: Record<UserRole, NavItem[]> = {
 
 const ROLE_LABELS: Record<UserRole, string> = {
   patient: 'Patient Portal',
-  doctor: 'Physician Portal',
-  manager: 'Clinic Administration',
+  doctor: 'Doctor Portal',
+  manager: 'Hospital Administration',
 };
 
 export function AppShellLayout({

@@ -99,10 +99,10 @@ export function PatientAppointmentsPage() {
     },
     {
       key: 'doctor',
-      header: 'Physician',
+      header: 'Doctor',
       render: (row) => (
         <div>
-          <p className="font-medium text-slate-900">{row.doctor?.user?.name || 'Physician'}</p>
+          <p className="font-medium text-slate-900">{row.doctor?.user?.name || 'Doctor'}</p>
           <p className="text-xs text-slate-500">{row.doctor?.specialty}</p>
         </div>
       ),

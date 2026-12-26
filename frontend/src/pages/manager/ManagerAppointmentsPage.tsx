@@ -170,10 +170,10 @@ export function ManagerAppointmentsPage() {
     },
     {
       key: 'doctor',
-      header: 'Physician',
+      header: 'Doctor',
       render: (row) => (
         <div>
-          <p className="font-medium text-slate-900">{row.doctor?.user?.name || 'Physician'}</p>
+          <p className="font-medium text-slate-900">{row.doctor?.user?.name || 'Doctor'}</p>
           <p className="text-xs text-slate-500">{row.doctor?.specialty}</p>
         </div>
       ),
@@ -268,7 +268,7 @@ export function ManagerAppointmentsPage() {
   return (
     <AppShellLayout
       title="All Clinic Appointments"
-      breadcrumb="Clinic Administration / Appointments"
+      breadcrumb="Hospital Administration / Appointments"
     >
       <div className="space-y-5">
         <Card>
@@ -291,10 +291,10 @@ export function ManagerAppointmentsPage() {
             <select
               value={doctorFilter}
               onChange={(e) => setDoctorFilter(e.target.value)}
-              aria-label="Filter by physician"
+              aria-label="Filter by doctor"
               className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
             >
-              <option value="all">All physicians</option>
+              <option value="all">All doctors</option>
               {doctors.map((d) => (
                 <option key={d.id} value={d.id}>
                   {d.name}

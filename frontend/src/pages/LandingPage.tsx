@@ -202,7 +202,7 @@ export function LandingPage() {
       <section id="physicians" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-teal-700">Attending Physicians</p>
+            <p className="text-xs font-semibold text-teal-700">Attending Doctors</p>
             <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
               Specialists accepting bookings
             </h2>
@@ -338,7 +338,7 @@ export function LandingPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-5">
               <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Portals for patients, physicians, and hospital management
+                Portals for patients, doctors, and hospital management
               </h2>
               <p className="max-w-lg text-sm leading-relaxed text-slate-300">
                 Sign in with your role or create a patient account to get started.
