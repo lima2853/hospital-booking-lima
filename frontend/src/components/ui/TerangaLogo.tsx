@@ -13,13 +13,13 @@ interface TerangaLogoProps {
 }
 
 /**
- * Vector emblem faithfully drawn from the Teranga Hospital mark:
+ * Vector emblem faithfully drawn from the Teranga Clinic mark:
  * royal-blue beveled cross, golden rim, heart framing three family figures,
  * sweeping gold & navy arcs, and stethoscope chest piece.
  */
 export function TerangaLogoMark({
   className = 'h-9 w-auto',
-  title = 'Teranga Hospital',
+  title = 'Teranga Clinic',
 }: {
   className?: string;
   title?: string;
@@ -187,7 +187,7 @@ export function TerangaLogoMark({
 }
 
 /**
- * Full Teranga Hospital brand lockup rendered directly as crisp vector graphics
+ * Full Teranga Clinic brand lockup rendered directly as crisp vector graphics
  * with no boxed/cropped marble background.
  */
 export function TerangaLogo({
@@ -200,7 +200,7 @@ export function TerangaLogo({
   const isDark = theme === 'dark';
 
   const terangaColor = isDark ? 'text-white' : 'text-[#06255F]';
-  const hospitalColor = isDark ? 'text-[#F2C34E]' : 'text-[#B9800E]';
+  const clinicColor = isDark ? 'text-[#F2C34E]' : 'text-[#B9800E]';
   const ruleColor = isDark ? 'bg-[#E6AE30]/75' : 'bg-[#C98C12]/80';
   const taglineColor = isDark ? 'text-slate-300' : 'text-[#092B68]';
 
@@ -208,7 +208,7 @@ export function TerangaLogo({
     return (
       <TerangaLogoMark
         className={markClassName || 'h-10 w-auto shrink-0'}
-        title="Teranga Hospital"
+        title="Teranga Clinic"
       />
     );
   }
@@ -218,7 +218,7 @@ export function TerangaLogo({
       <div className={`inline-flex flex-col items-center text-center select-none ${className}`}>
         <TerangaLogoMark
           className={markClassName || 'h-16 w-auto drop-shadow-sm'}
-          title="Teranga Hospital"
+          title="Teranga Clinic"
         />
         <span
           className={`mt-1.5 font-display text-2xl font-extrabold tracking-[0.06em] leading-none uppercase ${terangaColor}`}
@@ -228,9 +228,9 @@ export function TerangaLogo({
         <span className="mt-1 inline-flex items-center gap-2">
           <span className={`h-[1.5px] w-5 rounded-full ${ruleColor}`} aria-hidden="true" />
           <span
-            className={`text-[11px] font-bold tracking-[0.26em] leading-none uppercase ${hospitalColor}`}
+            className={`text-[11px] font-bold tracking-[0.26em] leading-none uppercase ${clinicColor}`}
           >
-            Hospital
+            Clinic
           </span>
           <span className={`h-[1.5px] w-5 rounded-full ${ruleColor}`} aria-hidden="true" />
         </span>
@@ -247,7 +247,7 @@ export function TerangaLogo({
     <span className={`inline-flex items-center gap-2.5 select-none whitespace-nowrap ${className}`}>
       <TerangaLogoMark
         className={markClassName || 'h-10 w-auto shrink-0'}
-        title="Teranga Hospital logo"
+        title="Teranga Clinic logo"
       />
       <span className="inline-flex flex-col items-start leading-none">
         <span className="inline-flex flex-col items-stretch">
@@ -259,9 +259,9 @@ export function TerangaLogo({
           <span className="mt-1 inline-flex w-full items-center gap-1.5">
             <span className={`h-[1.5px] flex-1 rounded-full ${ruleColor}`} aria-hidden="true" />
             <span
-              className={`text-[9px] font-bold tracking-[0.22em] uppercase ${hospitalColor}`}
+              className={`text-[9px] font-bold tracking-[0.22em] uppercase ${clinicColor}`}
             >
-              Hospital
+              Clinic
             </span>
             <span className={`h-[1.5px] flex-1 rounded-full ${ruleColor}`} aria-hidden="true" />
           </span>

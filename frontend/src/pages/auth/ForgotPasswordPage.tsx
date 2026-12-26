@@ -86,7 +86,7 @@ export function ForgotPasswordPage() {
     <PublicLayout>
       <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-14 sm:px-6">
         <div className="mb-6 text-center">
-          <TerangaLogoMark className="mx-auto mb-3 h-16 w-auto" title="Teranga Hospital" />
+          <TerangaLogoMark className="mx-auto mb-3 h-16 w-auto" title="Teranga Clinic" />
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
             {step === 'request' ? 'Reset your password' : 'Set a new password'}
           </h1>

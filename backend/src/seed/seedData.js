@@ -57,7 +57,7 @@ async function seedDatabase(options = {}) {
       yearsOfExperience: 14,
       duration: 30,
       bio: "Senior cardiologist specializing in preventive cardiovascular consultations, hypertension reviews, and outpatient rhythm follow-ups.",
-      avatarUrl: "/src/assets/images/doctor_fatoumatta_fixed_1798039987788.jpg",
+      avatarUrl: "/src/assets/images/doctor_fatoumatta_clinic_1798246178205.jpg",
       days: [1, 2, 3, 4, 5],
       startTime: "08:30",
       endTime: "16:30",
@@ -71,7 +71,7 @@ async function seedDatabase(options = {}) {
       yearsOfExperience: 11,
       duration: 30,
       bio: "Attending pediatrician focused on child wellness visits, immunization reviews, developmental milestones, and family care.",
-      avatarUrl: "/src/assets/images/doctor_lamin_pediatrics_1798039962136.jpg",
+      avatarUrl: "/src/assets/images/doctor_lamin_clinic_1798246178143.jpg",
       days: [1, 2, 3, 4, 5],
       startTime: "09:00",
       endTime: "17:00",
@@ -242,7 +242,7 @@ async function seedDatabase(options = {}) {
   const existingAppointments = await Appointment.countDocuments({});
   if (existingAppointments > 0) {
     if (seededAny) {
-      logger.info("Seeded missing Teranga Hospital demo accounts and profiles");
+      logger.info("Seeded missing Teranga Clinic demo accounts and profiles");
     }
     return { seeded: seededAny };
   }
@@ -333,7 +333,7 @@ async function seedDatabase(options = {}) {
       endTime: "15:00",
       status: "Rejected",
       reason: "Requested cardiology slot unavailable due to regional clinic rounds",
-      rejectionReason: "Doctor conducting hospital outreach rounds; please rebook next week."
+      rejectionReason: "Doctor conducting clinic outreach rounds; please rebook next week."
     },
     {
       patient: createdPatients[3].id,
@@ -403,7 +403,7 @@ async function seedDatabase(options = {}) {
       });
     }
   }
-  logger.info("Seeded Teranga Hospital demonstration dataset");
+  logger.info("Seeded Teranga Clinic demonstration dataset");
   return { seeded: true };
 }
 export {

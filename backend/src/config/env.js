@@ -31,7 +31,7 @@ const env = {
     secure: process.env.SMTP_SECURE === "true",
     user: process.env.SMTP_USER?.trim() || "",
     pass: process.env.SMTP_PASS?.trim() || "",
-    from: process.env.SMTP_FROM?.trim() || "Teranga Hospital <no-reply@teranga.med>"
+    from: process.env.SMTP_FROM?.trim() || "Teranga Clinic <no-reply@teranga.med>"
   }
 };
 export {

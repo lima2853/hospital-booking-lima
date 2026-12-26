@@ -19,12 +19,12 @@ async function createNotification(input) {
     if (recipient?.email) {
       const emailPayload = {
         to: recipient.email,
-        subject: input.emailSubject || `[Teranga Hospital] ${input.title}`,
+        subject: input.emailSubject || `[Teranga Clinic] ${input.title}`,
         text: input.emailText || `Hello ${recipient.name},
 
 ${input.message}
 
-Teranga Hospital`,
+Teranga Clinic`,
         ...(input.html ? { html: input.html } : {})
       };
       if (input.awaitEmail) {

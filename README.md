@@ -1,14 +1,14 @@
-# Teranga Hospital — Web-Based Medical Appointment & Management System
+# Teranga Clinic — Web-Based Medical Appointment & Management System
 
-A full-stack outpatient medical appointment scheduling, verification, and hospital administration platform built with **React + TypeScript + Vite + Tailwind CSS v4** and **Node.js + Express.js + MongoDB (Mongoose)**.
+A full-stack outpatient medical appointment scheduling, verification, and clinic administration platform built with **React + TypeScript + Vite + Tailwind CSS v4** and **Node.js + Express.js + MongoDB (Mongoose)**.
 
 ---
 
 ## 1. Project Overview & Problem Statement
 
-Outpatient hospital clinics often rely on manual phone queues, spreadsheets, or disconnected booking forms, leading to double-booked physician slots, unverified walk-ins, missed appointments, and delayed status communication.
+Outpatient clinics often rely on manual phone queues, spreadsheets, or disconnected booking forms, leading to double-booked doctor slots, unverified walk-ins, missed appointments, and delayed status communication.
 
-**Teranga Hospital** solves these operational bottlenecks through a unified, role-based web portal that coordinates:
+**Teranga Clinic** solves these operational bottlenecks through a unified, role-based web portal that coordinates:
 - Real-time slot computation derived directly from physician working schedules, break windows, and daily limits
 - Unique, human-readable booking references (`MED-YYYY-XXXXXX`) for check-in verification and audit tracking
 - Strict 6-state appointment lifecycle governance (`Pending`, `Approved`, `Rejected`, `Cancelled`, `Completed`, `No-show`)

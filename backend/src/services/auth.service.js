@@ -124,7 +124,7 @@ async function loginUser(input) {
   if (user.accountStatus !== "active") {
     throw new ApiError(
       403,
-      "Your account is currently inactive. Please contact Teranga Hospital administration."
+      "Your account is currently inactive. Please contact clinic administration."
     );
   }
   const isPasswordValid = await bcrypt.compare(input.password, user.passwordHash);

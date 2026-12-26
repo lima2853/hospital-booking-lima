@@ -137,7 +137,7 @@ export function AppShellLayout({
           <Link
             to="/"
             className="flex items-center whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-            aria-label="Teranga Hospital home"
+            aria-label="Teranga Clinic home"
           >
             <TerangaLogo variant="horizontal" theme="dark" markClassName="h-9 w-auto shrink-0" />
           </Link>

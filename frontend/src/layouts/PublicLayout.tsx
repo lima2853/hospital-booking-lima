@@ -25,7 +25,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           <Link
             to="/"
             className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded"
-            aria-label="Teranga Hospital home"
+            aria-label="Teranga Clinic home"
           >
             <TerangaLogo variant="horizontal" theme="light" markClassName="h-10 w-auto shrink-0" />
           </Link>
@@ -182,7 +182,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                 </li>
                 <li>
                   <Link to="/login" className="hover:text-slate-950">
-                    Manager Administration
+                    Clinic Administration
                   </Link>
                 </li>
                 <li>
@@ -194,7 +194,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} Teranga Hospital. Academic Demonstration System.</p>
+            <p>© {new Date().getFullYear()} Teranga Clinic. Academic Demonstration System.</p>
             <p>Appointment Management Scope Only · Fictional Clinic Records</p>
           </div>
         </div>

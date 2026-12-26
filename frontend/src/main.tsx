@@ -29,7 +29,7 @@ class AppErrorBoundary extends React.Component<
       return (
         <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6 text-slate-900">
           <div className="max-w-md rounded-xl border border-slate-200 bg-white p-6 space-y-3">
-            <h1 className="text-lg font-bold text-slate-950">Teranga Hospital</h1>
+            <h1 className="text-lg font-bold text-slate-950">Teranga Clinic</h1>
             <p className="text-sm text-slate-600">
               The portal encountered a display error: {this.state.message}
             </p>

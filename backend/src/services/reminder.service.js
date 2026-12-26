@@ -55,7 +55,7 @@ function buildReminderEmailHtml({
     : `This is a friendly reminder that your approved appointment with <strong>${escapeHtml(counterpartName)}</strong> (${escapeHtml(specialty)}) is coming up in approximately <strong>${escapeHtml(timeUntilLabel)}</strong>.`;
   const counterpartLabel = role === "doctor" ? "Patient" : "Doctor";
   const footerNote = role === "doctor"
-    ? "Please sign in to your Teranga Hospital Doctor Workspace to review the schedule or update the appointment status after the consultation."
+    ? "Please sign in to your Teranga Clinic Doctor Workspace to review the schedule or update the appointment status after the consultation."
     : "Please arrive 15 minutes before your scheduled slot and bring your booking reference. If you need to cancel or reschedule, please do so through your Patient Portal in line with clinic policy.";
   const reasonRow = reason
     ? `<tr>
@@ -71,7 +71,7 @@ function buildReminderEmailHtml({
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
     <tr>
       <td style="background:#0f766e;padding:20px 24px;color:#ffffff;">
-        <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;">Teranga Hospital</div>
+        <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;">Teranga Clinic</div>
         <h1 style="margin:6px 0 0;font-size:20px;font-weight:700;">${escapeHtml(heading)}</h1>
       </td>
     </tr>
@@ -107,7 +107,7 @@ function buildReminderEmailHtml({
     </tr>
     <tr>
       <td style="padding:14px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
-        Teranga Hospital Outpatient Appointment Scheduling System
+        Teranga Clinic Outpatient Appointment Scheduling System
       </td>
     </tr>
   </table>
@@ -191,8 +191,8 @@ async function sendUpcomingAppointmentReminders(options = {}) {
           title: patientTitle,
           message: patientMessage,
           relatedAppointmentId: appt._id,
-          emailSubject: `[Teranga Hospital] Reminder: Upcoming appointment (${bookingRef})`,
-          emailText: `Hello ${patientName},\n\n${patientMessage}\n\nPlease arrive 15 minutes before your scheduled slot.\n\nTeranga Hospital`,
+          emailSubject: `[Teranga Clinic] Reminder: Upcoming appointment (${bookingRef})`,
+          emailText: `Hello ${patientName},\n\n${patientMessage}\n\nPlease arrive 15 minutes before your scheduled slot.\n\nTeranga Clinic`,
           html: patientHtml,
           awaitEmail: true
         })
@@ -221,8 +221,8 @@ async function sendUpcomingAppointmentReminders(options = {}) {
           title: doctorTitle,
           message: doctorMessage,
           relatedAppointmentId: appt._id,
-          emailSubject: `[Teranga Hospital] Reminder: Upcoming consultation (${bookingRef})`,
-          emailText: `Hello ${doctorName},\n\n${doctorMessage}\n\nPlease sign in to your Doctor Workspace to review the schedule.\n\nTeranga Hospital`,
+          emailSubject: `[Teranga Clinic] Reminder: Upcoming consultation (${bookingRef})`,
+          emailText: `Hello ${doctorName},\n\n${doctorMessage}\n\nPlease sign in to your Doctor Workspace to review the schedule.\n\nTeranga Clinic`,
           html: doctorHtml,
           awaitEmail: true
         })

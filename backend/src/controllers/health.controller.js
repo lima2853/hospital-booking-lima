@@ -7,7 +7,7 @@ function getHealthStatus(_req, res) {
     statusCode: db.connected ? 200 : 503,
     message: db.connected ? "Service is healthy" : "Database connection unavailable",
     data: {
-      service: "Teranga Hospital Appointment API",
+      service: "Teranga Clinic Appointment API",
       apiVersion: "v1",
       environment: env.nodeEnv,
       uptimeSeconds: Math.floor(process.uptime()),

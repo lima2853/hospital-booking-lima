@@ -216,7 +216,7 @@ export function ManagerDashboardPage() {
           </div>
 
           <Card
-            title="Recent Hospital Activity"
+            title="Recent Clinic Activity"
             headerAction={
               <Link
                 to="/manager/appointments"

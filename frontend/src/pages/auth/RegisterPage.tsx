@@ -161,7 +161,7 @@ export function RegisterPage() {
       showToast({
         variant: 'success',
         title: `${createdUser.role.charAt(0).toUpperCase() + createdUser.role.slice(1)} account created`,
-        description: `Welcome to Teranga Hospital, ${createdUser.name}.`,
+        description: `Welcome to Teranga Clinic, ${createdUser.name}.`,
       });
       navigate(getDefaultDashboardRoute(createdUser.role), { replace: true });
     } catch (error) {
@@ -184,7 +184,7 @@ export function RegisterPage() {
     <PublicLayout>
       <div className="mx-auto flex max-w-lg flex-col justify-center px-4 py-12 sm:px-6">
         <div className="mb-6 text-center">
-          <TerangaLogoMark className="mx-auto mb-3 h-16 w-auto" title="Teranga Hospital" />
+          <TerangaLogoMark className="mx-auto mb-3 h-16 w-auto" title="Teranga Clinic" />
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
             {roleTitle}
           </h1>
