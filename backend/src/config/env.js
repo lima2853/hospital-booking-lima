@@ -16,6 +16,15 @@ const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   staffRegistrationCode: process.env.STAFF_REGISTRATION_CODE?.trim() || "",
   cancellationWindowHours: Number(process.env.CANCELLATION_WINDOW_HOURS) || 12,
+  reminderWindowHours: (() => {
+    const val = Number(process.env.REMINDER_WINDOW_HOURS);
+    return Number.isFinite(val) && val > 0 ? val : 24;
+  })(),
+  reminderIntervalMinutes: (() => {
+    const val = Number(process.env.REMINDER_INTERVAL_MINUTES);
+    return Number.isFinite(val) && val >= 1 ? val : 15;
+  })(),
+  enableReminderScheduler: process.env.ENABLE_REMINDER_SCHEDULER !== "false",
   smtp: {
     host: process.env.SMTP_HOST?.trim() || "",
     port: Number(process.env.SMTP_PORT) || 587,

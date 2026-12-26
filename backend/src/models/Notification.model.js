@@ -6,6 +6,7 @@ const NOTIFICATION_TYPES = [
   "appointment_cancelled",
   "appointment_completed",
   "appointment_no_show",
+  "appointment_reminder",
   "schedule_updated"
 ];
 const notificationSchema = new Schema(

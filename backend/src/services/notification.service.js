@@ -13,21 +13,28 @@ async function createNotification(input) {
     relatedAppointment: input.relatedAppointmentId ?? null,
     isRead: false
   });
+  let emailResult = null;
   if (input.sendEmail !== false) {
     const recipient = await User.findById(input.recipientId).select("email name");
     if (recipient?.email) {
-      void dispatchNotificationEmail({
+      const emailPayload = {
         to: recipient.email,
-        subject: `[Teranga Hospital] ${input.title}`,
-        text: `Hello ${recipient.name},
+        subject: input.emailSubject || `[Teranga Hospital] ${input.title}`,
+        text: input.emailText || `Hello ${recipient.name},
 
 ${input.message}
 
-Teranga Hospital`
-      });
+Teranga Hospital`,
+        ...(input.html ? { html: input.html } : {})
+      };
+      if (input.awaitEmail) {
+        emailResult = await dispatchNotificationEmail(emailPayload);
+      } else {
+        void dispatchNotificationEmail(emailPayload);
+      }
     }
   }
-  return notification;
+  return input.awaitEmail ? { notification, emailResult } : notification;
 }
 async function listUserNotifications(userId, options) {
   const page = Math.max(1, options.page || 1);

@@ -6,6 +6,7 @@ import { connectDatabase } from './backend/src/config/db.js';
 import { env } from './backend/src/config/env.js';
 import { attachApiErrorHandler, createApiApp } from './backend/src/app.js';
 import { seedDatabase } from './backend/src/seed/seedData.js';
+import { startReminderScheduler } from './backend/src/services/reminder.service.js';
 import { logger } from './backend/src/utils/logger.js';
 
 async function startServer(): Promise<void> {
@@ -14,11 +15,15 @@ async function startServer(): Promise<void> {
     await seedDatabase();
   })();
 
-  readyPromise.catch((error) => {
-    logger.error('Database initialization failed', {
-      message: error instanceof Error ? error.message : String(error),
+  readyPromise
+    .then(() => {
+      startReminderScheduler();
+    })
+    .catch((error) => {
+      logger.error('Database initialization failed', {
+        message: error instanceof Error ? error.message : String(error),
+      });
     });
-  });
 
   const app = createApiApp(() => readyPromise);
 

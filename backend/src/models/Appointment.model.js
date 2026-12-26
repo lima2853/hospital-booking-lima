@@ -101,6 +101,11 @@ const appointmentSchema = new Schema(
     statusHistory: {
       type: [statusHistorySchema],
       default: []
+    },
+    reminderSentAt: {
+      type: Date,
+      default: null,
+      index: true
     }
   },
   {

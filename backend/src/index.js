@@ -2,17 +2,22 @@ import { connectDatabase } from "./config/db.js";
 import { env } from "./config/env.js";
 import { attachApiErrorHandler, createApiApp } from "./app.js";
 import { seedDatabase } from "./seed/seedData.js";
+import { startReminderScheduler } from "./services/reminder.service.js";
 import { logger } from "./utils/logger.js";
 async function bootstrapStandaloneServer() {
   const readyPromise = (async () => {
     await connectDatabase();
     await seedDatabase();
   })();
-  readyPromise.catch((err) => {
-    logger.error("Database initialization failed", {
-      message: err instanceof Error ? err.message : String(err)
+  readyPromise
+    .then(() => {
+      startReminderScheduler();
+    })
+    .catch((err) => {
+      logger.error("Database initialization failed", {
+        message: err instanceof Error ? err.message : String(err)
+      });
     });
-  });
   const app = createApiApp(() => readyPromise);
   attachApiErrorHandler(app);
   const port = Number(process.env.PORT) || env.standaloneServerPort;

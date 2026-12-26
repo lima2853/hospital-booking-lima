@@ -3,6 +3,7 @@ import {
   markAllNotificationsAsRead,
   markNotificationAsRead
 } from "../services/notification.service.js";
+import { sendUpcomingAppointmentReminders } from "../services/reminder.service.js";
 import { sendSuccess } from "../utils/ApiResponse.js";
 async function getNotifications(req, res, next) {
   try {
@@ -54,8 +55,21 @@ async function readAllNotifications(req, res, next) {
     next(error);
   }
 }
+async function triggerUpcomingReminders(_req, res, next) {
+  try {
+    const result = await sendUpcomingAppointmentReminders();
+    sendSuccess(res, {
+      statusCode: 200,
+      message: "Upcoming appointment reminders processed",
+      data: result
+    });
+  } catch (error) {
+    next(error);
+  }
+}
 export {
   getNotifications,
   readAllNotifications,
-  readNotification
+  readNotification,
+  triggerUpcomingReminders
 };

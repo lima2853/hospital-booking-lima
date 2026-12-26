@@ -214,6 +214,7 @@ export interface NotificationItem {
     | 'appointment_cancelled'
     | 'appointment_completed'
     | 'appointment_no_show'
+    | 'appointment_reminder'
     | 'schedule_updated';
   title: string;
   message: string;
