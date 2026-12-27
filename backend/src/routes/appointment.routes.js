@@ -1,3 +1,4 @@
+//the route handles the http request//
 import { Router } from "express";
 import {
   approve,

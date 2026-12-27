@@ -10,6 +10,7 @@ import {
   verifyAppointmentByReference
 } from "../services/appointment.service.js";
 import { sendSuccess } from "../utils/ApiResponse.js";
+
 async function createAppointment(req, res, next) {
   try {
     const appointment = await createAppointmentRequest(req.user.id, req.body);
