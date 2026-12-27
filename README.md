@@ -1,6 +1,6 @@
 # Teranga Clinic — Web-Based Medical Appointment & Management System
 
-A full-stack outpatient medical appointment scheduling, verification, and clinic administration platform built with **React + TypeScript + Vite + Tailwind CSS v4** and **Node.js + Express.js + MongoDB (Mongoose)**.
+A full-stack outpatient medical appointment scheduling, verification, and clinic administration platform built with **React + JavaScript + Vite + Tailwind CSS v4** and **Node.js + Express.js + MongoDB (Mongoose)**.
 
 ---
 
@@ -44,7 +44,7 @@ Outpatient clinics often rely on manual phone queues, spreadsheets, or disconnec
 
 ## 3. Technology Stack
 
-- **Frontend**: React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7, TanStack Query v5, React Hook Form + Zod, Lucide Icons
+- **Frontend**: React 19, JavaScript (ES Modules / `.jsx`), Vite 8, Tailwind CSS v4, React Router v7, TanStack Query v5, React Hook Form + Zod, Lucide Icons
 - **Backend**: Node.js 22 (ES Modules / JavaScript `.js`), Express.js, Mongoose (MongoDB), Zod validation, `bcryptjs`, `jsonwebtoken` (HttpOnly cookies), Helmet, `express-rate-limit`, Nodemailer
 - **Database**: MongoDB (via `MONGODB_URI`, with automatic embedded `mongodb-memory-server` fallback for local preview and zero-config deployments)
 - **Testing**: Vitest + Supertest
@@ -54,7 +54,7 @@ Outpatient clinics often rely on manual phone queues, spreadsheets, or disconnec
 ## 4. Architecture & Folder Structure
 
 ```text
-├── server.ts                  # Unified dev (Vite middleware) & prod (dist/ static + API) entrypoint
+├── server.js                  # Unified dev (Vite middleware) & prod (dist/ static + API) entrypoint
 ├── frontend/
 │   └── src/
 │       ├── components/        # Reusable UI primitives, RoleToggle, ScheduleEditor, DetailModal
@@ -66,8 +66,7 @@ Outpatient clinics often rely on manual phone queues, spreadsheets, or disconnec
 │       │   ├── doctor/        # Dashboard, Appointments, Schedule, VerifyReference
 │       │   ├── manager/       # Dashboard, Doctors, Appointments, Patients, Reports
 │       │   └── shared/        # NotificationsPage, ProfilePage
-│       ├── services/          # Typed API client modules (/api/v1/*)
-│       └── types/             # Shared frontend TypeScript domain interfaces
+│       └── services/          # JavaScript API client modules (/api/v1/*)
 └── backend/
     └── src/
         ├── config/            # env.js, db.js (external URI or embedded MongoDB fallback)
@@ -177,7 +176,7 @@ One-click **Demo Patient / Demo Doctor / Demo Manager** fill buttons are also pr
 
 ```bash
 npm test      # Run Vitest + Supertest integration suite
-npm run lint  # TypeScript check across frontend & backend
+npm run lint  # JavaScript syntax check across frontend & backend
 npm run build # Production Vite client bundle
 ```
 

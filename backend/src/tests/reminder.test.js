@@ -209,6 +209,10 @@ describe("Upcoming Appointment Email & In-App Reminders", () => {
     const startParts = formatLocalDateTimeParts(soon);
     const endParts = formatLocalDateTimeParts(soonEnd);
 
+    // Clear seeded appointments so the test count does not fluctuate with the current time of day.
+    await Appointment.deleteMany({});
+    await Notification.deleteMany({});
+
     await Appointment.create({
       bookingReference: "MED-2026-MGR005",
       patient: patientUser._id,
